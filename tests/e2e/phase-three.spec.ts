@@ -47,6 +47,7 @@ test('local account keeps a guest bookmark on the original website after sign-in
   await showMobileMenu(page)
   await page.getByRole('button', { name: /Account menu for member_/ }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await expect(page.locator('.topbar')).toHaveAttribute('data-authenticated', 'false')
   await showMobileMenu(page)
   await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeVisible()
 
@@ -170,6 +171,7 @@ test('local password recovery returns to the static app entry', async ({ page, r
   await showMobileMenu(page)
   await page.getByRole('button', { name: `Account menu for ${email.split('@')[0]}` }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await expect(page.locator('.topbar')).toHaveAttribute('data-authenticated', 'false')
   await showMobileMenu(page)
   await page.getByRole('button', { name: 'Log in', exact: true }).click()
   await page.getByRole('button', { name: 'Forgot password?' }).click()
@@ -262,6 +264,7 @@ test('new accounts complete a unique username without losing their discovery', a
   await showMobileMenu(page)
   await page.getByRole('button', { name: `Account menu for ${username}` }).click()
   await page.getByRole('menuitem', { name: 'Log out' }).click()
+  await expect(page.locator('.topbar')).toHaveAttribute('data-authenticated', 'false')
 
   await signUp(secondEmail)
   await page.getByRole('textbox', { name: 'Username' }).fill(username)

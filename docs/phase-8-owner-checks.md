@@ -1,12 +1,12 @@
 # Phase 8 owner checks
 
-The engineering and automated checks are recorded in [Phase 8 progress](phase-8-progress.md). The project owner confirmed that published Google sign-in succeeds in a private browser, **For you** appears, and the guest prompt returns after sign-out. The reload/session-restoration check has not yet been reported. The privacy and cookie decisions below remain open.
+The engineering and automated checks are recorded in [Phase 8 progress](phase-8-progress.md). The project owner confirmed that published Google sign-in succeeds in a private browser, **For you** appears, reloading preserves the signed-in session, and the guest prompt returns after sign-out. The privacy and cookie decisions below remain open.
 
 ## Published Google sign-in
 
 1. In a private browser window, open <https://flukewheel.github.io/> and choose **Log in → Sign in with Google**.
 2. Complete sign-in with your own Google account. Confirm that you return to Flukewheel, the account menu appears, and **For you** shows recommendations. The owner has confirmed sign-in and **For you**.
-3. Reload once to confirm the session restores. Sign out and confirm the guest prompt returns. The owner has confirmed sign-out. Report any error text or unexpected redirect. Do not send passwords, codes or session tokens.
+3. Reload once to confirm the session restores. Sign out and confirm the guest prompt returns. The owner has confirmed both checks. Report any error text or unexpected redirect. Do not send passwords, codes or session tokens.
 
 The automated check verified that the published button reaches `accounts.google.com`. The owner then completed a real account sign-in.
 
@@ -16,7 +16,7 @@ Use the [technical privacy review](phase-8-privacy-review.md) to decide and reco
 
 - Controller name and contact route, purposes and lawful bases, processors/recipients and transfer details.
 - Retention periods or criteria for accounts, guest suggestions, moderation and operational records.
-- Whether embedded external sites may set non-essential cookies before a visitor makes an informed choice, based on a representative cookie audit, and the resulting consent/disclosure flow.
+- The consent/disclosure flow for embedded sites. A 21 November sample found third-party cookies on four of twelve viewer routes before any separate notice; their purposes and behaviour across browsers still need assessment.
 - The public privacy notice and any minors policy.
 
-These are owner decisions because the repository cannot establish legal identity, business purpose or retention rationale. The current UI should not claim that all external sites are cookie-free; one sampled viewer produced no cookies in one Chromium context, but the catalogue contains many independently operated sites.
+These are owner decisions because the repository cannot establish legal identity, business purpose or retention rationale. The current UI should not claim that external sites are cookie-free; the broader sample found third-party cookies, and the catalogue contains many independently operated sites.

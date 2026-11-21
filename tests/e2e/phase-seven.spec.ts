@@ -103,6 +103,8 @@ test('member can export then permanently delete a test account', async ({ page }
   const deletion = page.waitForResponse((response) => response.url().includes('/functions/v1/delete-account'))
   await deleteButton.click()
   expect((await deletion).status()).toBe(200)
+  await expect(page).toHaveURL(/#\/$/)
+  await expect(page.getByRole('region', { name: 'For you' }).getByRole('button', { name: 'Log in / Sign up' })).toBeVisible()
   await showMobileMenu(page)
   await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeVisible()
   await page.reload()

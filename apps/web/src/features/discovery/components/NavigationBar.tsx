@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { House, Menu, Plus, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { paths } from '../../../app/paths'
 import { IconButton } from '../../../components/IconButton'
@@ -8,6 +8,7 @@ import { MenuDismissLayer } from '../../../components/MenuDismissLayer'
 import { catalogueAdapter } from '../../../lib/adapters'
 import type { useWheelSpin } from '../useWheelSpin'
 import { SubmissionModal } from '../../submissions/SubmissionModal'
+import { useAuth } from '../../auth/AuthProvider'
 import { WheelButton } from './WheelButton'
 import { InterestSelector } from './InterestSelector'
 import { ProfileMenu } from './ProfileMenu'
@@ -19,9 +20,19 @@ interface NavigationBarProps {
 }
 
 export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
+  const { user } = useAuth()
+  const location = useLocation()
+  const menuContext = `${location.pathname}:${user?.id ?? ''}`
   const [submissionOpen, setSubmissionOpen] = useState(false)
   const [mobile, setMobile] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 620px)').matches)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileMenuState, setMobileMenuState] = useState({ open: false, context: menuContext })
+  const mobileMenuOpen = mobileMenuState.open && mobileMenuState.context === menuContext
+  const setMobileMenuOpen = useCallback((next: boolean | ((open: boolean) => boolean)) => {
+    setMobileMenuState((previous) => ({
+      open: typeof next === 'function' ? next(previous.open && previous.context === menuContext) : next,
+      context: menuContext,
+    }))
+  }, [menuContext])
   const [secondaryTarget, setSecondaryTarget] = useState<HTMLDivElement | null>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null)
@@ -52,8 +63,7 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [mobileMenuOpen])
-  const location = useLocation()
+  }, [mobileMenuOpen, setMobileMenuOpen])
   const isViewer = location.pathname.startsWith('/viewer/')
   const websiteId = isViewer ? location.pathname.slice('/viewer/'.length) : ''
   const activeWebsite = useQuery({
@@ -64,7 +74,7 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
 
   return (
     <>
-      {mobile ? <header className="topbar topbar--mobile">
+      {mobile ? <header className="topbar topbar--mobile" data-authenticated={Boolean(user)}>
         <WheelButton busy={wheel.bumping} onWheel={() => { setMobileMenuOpen(false); void wheel.bump() }} />
         <ReactionControls
           disabled={!isViewer || !activeWebsite}
@@ -88,7 +98,7 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
             <ProfileMenu onMenuAction={() => setMobileMenuOpen(false)} onOpenAuth={onOpenAuth} />
           </div>}
         </div>
-      </header> : <header className="topbar">
+      </header> : <header className="topbar" data-authenticated={Boolean(user)}>
         <div className="topbar__side topbar__side--left">
           <Link aria-label="flukewheel home" className="wordmark" to={paths.home}>
             <img alt="flukewheel" src={`${import.meta.env.BASE_URL}logo1.png`} />

@@ -17,6 +17,17 @@ The app does not load an analytics SDK or deliberately set a first-party trackin
 
 In one headless guest sample on 8 November 2026, the published homepage and a recently added site's viewer produced no cookies visible to that Chromium context; the viewer did request `picturesofwalls.com`. This is a single-site sample under one browser configuration and cannot establish behavior for every catalogue site or browser.
 
+On 21 November 2026, a broader read-only sample loaded 12 approved viewer routes on the published origin in separate fresh, signed-out headless Chromium contexts. Each route was observed for three seconds after its iframe appeared. Four routes left cookies in the browser context:
+
+| Viewer route | Cookie names and domains observed |
+| --- | --- |
+| Age Geek | `TESTCOOKIESENABLED` on `www.agegeek.com` |
+| Liveable Leicester Redux | `_GRECAPTCHA` on `www.google.com`; partitioned `__cf_bm` on `.ice.org.uk` |
+| School for Poetic Computation | `is_unique` and `is_visitor_unique` on `.statcounter.com` |
+| Skate | Partitioned `cf_clearance` on `.soweme.com` |
+
+The other eight sampled routes had no cookies visible to that Chromium context during the observation window. All 12 made external requests, ranging from one to 78 requests per route. No cookie values were read or recorded. This sample shows that embedded sites can store third-party cookies before Flukewheel displays any separate consent notice. It does not establish each cookie's purpose, lifetime, legal classification, or behaviour in other browsers or later visits. The owner still needs to decide the consent and disclosure approach; the sample is not a complete catalogue audit.
+
 ## External websites
 
 The homepage does not mount an external website. A viewer route mounts the selected site's original URL in a sandboxed iframe with forms, scripts and same-origin behavior allowed, and with a strict-origin-when-cross-origin referrer policy. The external site can receive the visitor's IP address and origin referrer and may set cookies or collect other data. Its behavior is outside the catalogue database and can change after approval. An embedded site's redirects are handled by the browser. Separately, on administrator approval, the server requests the site's page and advertised preview image and stores a copy in the public thumbnail bucket. Card viewers load that stored copy rather than contacting the image host directly.
