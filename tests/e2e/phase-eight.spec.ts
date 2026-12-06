@@ -1,6 +1,52 @@
 import { expect, test } from '@playwright/test'
 import { showMobileMenu } from './mobileMenu'
 
+test('skip link focuses the current route without changing the hash route', async ({ page }) => {
+  for (const route of ['/#/', '/#/viewer/20000000-0000-4000-8000-000000000115']) {
+    await page.goto(route)
+    if (route.includes('/viewer/')) await expect(page.locator('.viewer-shell')).toBeVisible()
+    else await expect(page.locator('.welcome-section')).toBeVisible()
+    const main = page.locator('main#main-content:visible')
+    await expect(main).toBeVisible()
+    const skip = page.getByRole('link', { name: 'Skip to main content' })
+    await skip.focus()
+    await page.keyboard.press('Enter')
+    await expect(main).toBeFocused()
+    expect(new URL(page.url()).hash).toBe(route.slice(1))
+  }
+})
+
+test('an external site is requested only after the visitor chooses to load it', async ({ page }) => {
+  const externalRequests: string[] = []
+  await page.route('https://rainmirage.neocities.org/**', async (route) => {
+    externalRequests.push(route.request().url())
+    await route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>External site</h1>' })
+  })
+  await page.goto('/#/viewer/20000000-0000-4000-8000-000000000115')
+  await expect(page.getByRole('heading', { name: 'Before you visit Rain Mirage' })).toBeVisible()
+  await expect(page.locator('.viewer-shell iframe')).toHaveCount(0)
+  await expect(page.getByText(/may use cookies or other storage/)).toBeVisible()
+  expect(externalRequests).toEqual([])
+  await page.getByRole('button', { name: 'Load this website' }).click()
+  await expect(page.frameLocator('iframe').getByRole('heading', { name: 'External site' })).toBeVisible()
+  expect(externalRequests.length).toBeGreaterThan(0)
+})
+
+test('account entry explains the age limit before email or Google sign-up', async ({ page }) => {
+  await page.goto('/#/')
+  await page.getByRole('button', { name: 'Sign in with Google' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toHaveAttribute('aria-modal', 'true')
+  await expect(dialog.getByRole('button', { name: 'Sign in with Google' })).toBeDisabled()
+  await dialog.getByRole('button', { name: 'Create an account' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Create your account' })).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Sign up', exact: true })).toBeDisabled()
+  await expect(dialog.getByText('Children under 13 can browse without an account.')).toBeVisible()
+  await dialog.getByRole('checkbox', { name: /I am 13 or older/ }).check()
+  await expect(dialog.getByRole('button', { name: 'Sign up', exact: true })).toBeEnabled()
+  await expect(dialog.getByRole('button', { name: 'Sign in with Google' })).toBeEnabled()
+})
+
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {
   await page.route('**/functions/v1/bump-website', async (route) => {
     const requestId = route.request().postDataJSON().request_id as string
@@ -61,6 +107,8 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(await icon.getAttribute('style')).not.toBe(before)
   await largeWheel.click()
   await expect(page).toHaveURL(/#\/viewer\/[0-9a-f-]{36}$/i)
+  await expect(page.locator('.viewer-shell iframe')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Load this website' }).click()
   await expect(page.locator('.viewer-shell iframe')).toHaveAttribute('aria-label', 'Rain Mirage website')
   await expect(page.locator('.viewer-shell iframe')).not.toHaveAttribute('title')
 })
@@ -166,6 +214,7 @@ test('mobile navigation stays on one bottom row and the interest menu closes ove
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 
   await page.goto('/#/viewer/20000000-0000-4000-8000-000000000115')
+  await page.getByRole('button', { name: 'Load this website' }).click()
   await page.locator('.viewer-shell iframe').waitFor()
   await controls[3].click()
   await expect(page.getByRole('button', { name: 'Add a website' })).toBeVisible()

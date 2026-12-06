@@ -7,7 +7,6 @@ import { paths } from '../../app/paths'
 import { EmptyState } from '../../components/RouteState'
 import { GoogleSignInButton } from '../../components/GoogleSignInButton'
 import { catalogueAdapter } from '../../lib/adapters'
-import { authAdapter } from '../../lib/adapters/auth'
 import { getSupabaseClient } from '../../lib/supabase'
 import { useAuth } from '../auth/AuthProvider'
 import { WebsiteCard } from './components/WebsiteCard'
@@ -45,7 +44,6 @@ function CardSkeleton({ count = 3 }: { count?: number }) {
 
 export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedProps) {
   const { user, profile, loading: authLoading } = useAuth()
-  const [googleError, setGoogleError] = useState<string | null>(null)
   const { state, dispatch } = useAppState()
   const recentRef = useRef<HTMLDivElement>(null)
   const restoredRef = useRef(false)
@@ -155,8 +153,9 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <div className="section-heading"><h2 id="for-you-heading">For you</h2></div>
         {authLoading ? <CardSkeleton /> : user ? (
           <>
-            {(selectedCategory || !hasInterests) && <p className="feed-section__intro">{selectedCategory ? `Discoveries in ${selectedCategory.name}, with room for surprises.` : 'A few places to start. Add interests in your profile to make these more yours.'}</p>}
-            {!hasInterests && <p className="feed-section__intro"><Link className="text-link" to={paths.settings}>Choose interests</Link> to shape future discoveries.</p>}
+            {!profile?.personalisation_enabled && <p className="feed-section__intro">General discoveries. <Link className="text-link" to={paths.settings}>Choose whether to personalise</Link> your suggestions.</p>}
+            {profile?.personalisation_enabled && (selectedCategory || !hasInterests) && <p className="feed-section__intro">{selectedCategory ? `Discoveries in ${selectedCategory.name}, with room for surprises.` : 'A few places to start. Add interests in your profile to make these more yours.'}</p>}
+            {profile?.personalisation_enabled && !hasInterests && <p className="feed-section__intro"><Link className="text-link" to={paths.settings}>Choose interests</Link> to shape future discoveries.</p>}
             {!profile?.username && <p className="feed-section__intro"><Link className="text-link" to={paths.settings}>Choose a username</Link> to finish setting up your profile.</p>}
             {interestQuery.isError && <p role="alert">Your interests could not be loaded. <button className="text-button" onClick={() => void interestQuery.refetch()} type="button">Try again</button></p>}
             {categoryQuery.isError && <div className="inline-state" role="alert"><p>Your recommendations could not be loaded because the interests are unavailable.</p><button onClick={() => void categoryQuery.refetch()} type="button">Try again</button></div>}
@@ -171,8 +170,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
             <div><h3>Make every spin a little more yours.</h3><p>Choose interests, remember great finds and shape your future discoveries while keeping the surprises.</p></div>
             <div className="auth-invitation__actions">
               <button className="primary-button" onClick={onOpenAuth} type="button"><LogIn aria-hidden="true" /> Log in / Sign up</button>
-              <GoogleSignInButton onClick={() => { void authAdapter.signInWithGoogle().catch((cause) => setGoogleError(cause instanceof Error ? cause.message : 'Google sign-in could not start.')) }} />
-              {googleError && <p role="alert">{googleError}</p>}
+              <GoogleSignInButton onClick={onOpenAuth} />
             </div>
           </div>
         )}

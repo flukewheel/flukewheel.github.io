@@ -16,6 +16,7 @@ test('member can revisit and clear Wheel history', async ({ page }) => {
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill('FlukewheelTestPassword42!')
+  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   await page.getByRole('button', { name: 'Not now' }).click()
@@ -38,7 +39,10 @@ test('member can revisit and clear Wheel history', async ({ page }) => {
   await expect(page.getByText('History revisit')).toBeVisible()
 
   await page.goto('/#/')
-  await page.locator('.card-carousel .card-link').first().click()
+  await Promise.all([
+    page.waitForResponse((response) => response.url().includes('/rest/v1/bump_history') && response.request().method() === 'POST' && response.ok()),
+    page.locator('.card-carousel .card-link').first().click(),
+  ])
   await expect(page).toHaveURL(/#\/viewer\//)
   await showMobileMenu(page)
   await page.getByRole('button', { name: `Account menu for ${email.split('@')[0]}` }).click()
@@ -87,6 +91,7 @@ test('member can export then permanently delete a test account', async ({ page }
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill(password)
+  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   await page.getByRole('button', { name: 'Not now' }).click()
@@ -134,6 +139,7 @@ test('failed member writes restore the previous website state', async ({ page })
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill('FlukewheelTestPassword42!')
+  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   await page.getByRole('button', { name: 'Not now' }).click()
@@ -180,6 +186,7 @@ test('a reaction in flight stays attached to its original website after a Wheel 
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill('FlukewheelTestPassword42!')
+  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   await page.getByRole('button', { name: 'Not now' }).click()

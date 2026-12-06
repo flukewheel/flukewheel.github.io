@@ -23,7 +23,7 @@ export async function exportAccountData() {
   if (userError || !user || user.is_anonymous) throw new Error('Log in to export your data.')
 
   const [profile, interests, reactions, bookmarks, history, submissions] = await Promise.all([
-    client.from('profiles').select('id,username,created_at,updated_at').eq('id', user.id).maybeSingle(),
+    client.from('profiles').select('id,username,personalisation_enabled,created_at,updated_at').eq('id', user.id).maybeSingle(),
     readBoundedRows(async (from, to) => await client.from('user_interests').select('category_id,created_at').eq('user_id', user.id).order('category_id').range(from, to)),
     readBoundedRows(async (from, to) => await client.from('website_reactions').select('website_id,reaction,reason,created_at,updated_at').eq('user_id', user.id).order('website_id').range(from, to)),
     readBoundedRows(async (from, to) => await client.from('bookmarks').select('website_id,created_at').eq('user_id', user.id).order('website_id').range(from, to)),

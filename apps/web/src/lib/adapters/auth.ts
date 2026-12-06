@@ -19,7 +19,7 @@ export const authAdapter = {
     const { data, error } = await clientOrThrow().auth.signUp({
       email,
       password,
-      options: { emailRedirectTo: appEntryUrl() },
+      options: { emailRedirectTo: appEntryUrl(), data: { age_13_or_over_confirmed: true } },
     })
     if (error) { clearAuthReturn(); throw error }
     if (data.session) clearAuthReturn()

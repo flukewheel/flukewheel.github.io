@@ -35,6 +35,8 @@ test('a catalogue card opens the website inline without the footer', async ({ pa
   await page.locator('.card-carousel .card-link').first().click()
 
   await expect(page).toHaveURL(/#\/viewer\/[0-9a-f-]{36}$/i)
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Load this website' }).click()
   await expect(page.locator('iframe')).toHaveAttribute('src', /^https?:\/\//)
   await showMobileMenu(page)
   await expect(page.getByRole('button', { name: 'Open original website' })).toBeEnabled()
@@ -48,6 +50,8 @@ test('a catalogue card opens the website inline without the footer', async ({ pa
 test('a site that blocks embedding is still attempted in the viewer', async ({ page }) => {
   await page.goto('/#/viewer/20000000-0000-4000-8000-000000000118')
 
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Load this website' }).click()
   await expect(page.locator('iframe')).toHaveAttribute('src', 'https://www.foodnotbombs.net/a.%20Anarchist%20Cookbook%20interior%207-30-15-1.pdf')
   await expect(page.getByText('A discovery to open')).toHaveCount(0)
   await showMobileMenu(page)

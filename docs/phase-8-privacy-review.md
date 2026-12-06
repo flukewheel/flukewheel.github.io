@@ -1,6 +1,6 @@
 # Phase 8 technical privacy review
 
-This is an implementation inventory for the project owner. It does not choose Flukewheel's legal basis, retention schedule or cookie consent policy.
+This is an implementation inventory for the project owner. It does not establish Flukewheel's legal bases, retention schedule or a complete cookie consent policy. On 6 December the owner said the site is suitable for children and chose guest browsing for under-13s. The owner supplied Shaun Schwegler and flukewheel@gmail.com as the publishable controller name and privacy contact.
 
 ## Data currently used
 
@@ -8,12 +8,12 @@ This is an implementation inventory for the project owner. It does not choose Fl
 | --- | --- | --- |
 | Supabase Auth account, email and session | Sign-in, recovery and owner-scoped access | Session persists in browser storage until sign-out, expiry or deletion. Account deletion calls the server function and removes the Auth user. |
 | Profile username and avatar | Account display | Profile is owner-scoped; the avatar is in a private Storage bucket. Account deletion removes avatar objects and the profile. |
-| Interests, reactions, bookmarks and visit history | Personalisation and saved activity | Owner-scoped rows persist while the account exists. Members can clear history, export these collections and delete the account. Recommendation scoring uses interests, reactions, bookmarks and recent visits; there is no automated decision with legal or similarly significant effects identified in this code review. |
+| Interests, reactions, bookmarks and visit history | Saved activity and optional personalisation | Owner-scoped rows persist while the account exists. Members can clear history, export these collections and delete the account. The new `personalisation_enabled` account setting defaults off for new and existing members; when off, recommendation and Wheel scoring ignore these account signals. The member may explicitly enable and later disable scoring. The records themselves still exist for their saved-activity features. |
 | Website suggestions and moderation records | Catalogue review and abuse handling | A guest suggestion has no account ID. A member suggestion is exportable and is deleted with the account. Guest suggestions and moderation events have no general timed purge in the current migrations. The owner must set retention periods or criteria. |
 | Discovery quota counters | Limit costly requests | Member counters use verified Auth IDs; guest Bump calls share one counter. The daily cleanup removes counters older than two days. No guest IP is stored by this code. |
 | Browser session state | Restore interest, recent discovery IDs, scroll position and pending sign-in action | Primarily `sessionStorage`, which is scoped to the tab session. A cross-tab Auth return route is placed in `localStorage` and ignored after one hour. Supabase Auth also persists its session in browser storage. |
 
-The app does not load an analytics SDK or deliberately set a first-party tracking cookie in its source. Supabase Auth and any loaded external website may use their own browser storage or cookies; that requires a real browser cookie audit before a public statement about cookies is final.
+The app does not load an analytics SDK or deliberately set a first-party tracking cookie in its source. Account and activity data are processed by Supabase as the backend; Google receives information during Google OAuth. A loaded external website receives the browser connection and may use storage or cookies. The owner's description that data is used only “internally” should not be published as a claim that no other provider receives data.
 
 In one headless guest sample on 8 November 2026, the published homepage and a recently added site's viewer produced no cookies visible to that Chromium context; the viewer did request `picturesofwalls.com`. This is a single-site sample under one browser configuration and cannot establish behavior for every catalogue site or browser.
 
@@ -30,15 +30,15 @@ The other eight sampled routes had no cookies visible to that Chromium context d
 
 ## External websites
 
-The homepage does not mount an external website. A viewer route mounts the selected site's original URL in a sandboxed iframe with forms, scripts and same-origin behavior allowed, and with a strict-origin-when-cross-origin referrer policy. The external site can receive the visitor's IP address and origin referrer and may set cookies or collect other data. Its behavior is outside the catalogue database and can change after approval. An embedded site's redirects are handled by the browser. Separately, on administrator approval, the server requests the site's page and advertised preview image and stores a copy in the public thumbnail bucket. Card viewers load that stored copy rather than contacting the image host directly.
+The homepage does not mount an external website. A viewer route first presents the site's name, domain and an explanation that loading it will connect to an independent site that may use cookies or other storage. The external iframe is not mounted until the visitor presses **Load this website**. The iframe then uses a sandbox with forms, scripts and same-origin behavior allowed, and a strict-origin-when-cross-origin referrer policy. The external site can receive the visitor's IP address and origin referrer and may set cookies or collect other data. Its behavior is outside the catalogue database and can change after approval. An embedded site's redirects are handled by the browser. Separately, on administrator approval, the server requests the site's page and advertised preview image and stores a copy in the public thumbnail bucket. Card viewers load that stored copy rather than contacting the image host directly.
 
-The [ICO cookie guidance](https://ico.org.uk/media2/for-organisations/guide-to-pecr/guidance-on-the-use-of-cookies-and-similar-technologies-1-0.pdf) discusses embedded third-party content and the responsibility to inform visitors and obtain consent where required. A notice added after the iframe loads would not prevent prior storage access. The owner must decide the cookie audit and consent approach before this aspect can be signed off.
+The [ICO consent guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-we-manage-consent-in-practice/) discusses feature-led consent for embedded content, including information about the relevant technologies and third parties before access. The one-click gate prevents the observed pre-choice iframe loads. It cannot by itself establish valid consent for the catalogue: cookie purposes, third parties, and withdrawal behavior still require review, especially for children.
 
 ## Owner decisions needed before a final privacy notice
 
-1. Controller name and contact method, lawful basis for each purpose, recipients/processors and any international transfer information.
+1. Lawful basis for each purpose, recipients/processors and any international transfer information. The controller name and contact are recorded in the [working notice](phase-8-privacy-notice-draft.md).
 2. Retention periods or criteria for accounts, guest suggestions, moderation and operational records, plus a deletion schedule where appropriate.
 3. Cookie and similar-technology audit of Supabase Auth, Google sign-in and a representative set of embedded sites; then the applicable consent and disclosure flow.
-4. The public contact route for privacy requests and any policy for minors.
+4. Age assurance for the under-13 guest-only policy. The current sign-up interface uses self-declaration, which cannot verify age or stop direct API calls.
 
 The [ICO privacy information guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/) calls for the controller's identity, purposes, lawful basis, recipients, retention periods or criteria, and rights information. Its [storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/) leaves the specific retention period to the organisation to justify. This review records the implementation facts so those decisions can be made without guessing.

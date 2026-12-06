@@ -30,6 +30,7 @@ export default function WebsiteViewer() {
   const [hintForId, setHintForId] = useState<string | null>(null)
   const [helpForId, setHelpForId] = useState<string | null>(null)
   const [frameLoadedForId, setFrameLoadedForId] = useState<string | null>(null)
+  const [loadedForId, setLoadedForId] = useState<string | null>(null)
   const [visitErrorForId, setVisitErrorForId] = useState<string | null>(null)
   const website = useQuery({
     queryKey: ['catalogue', websiteId],
@@ -58,9 +59,10 @@ export default function WebsiteViewer() {
   }, [user, website.data, visitSource, visitRequestId, queryClient])
 
   useEffect(() => {
+    if (loadedForId !== websiteId) return
     const show = window.setTimeout(() => setHintForId(websiteId), 9000)
     return () => window.clearTimeout(show)
-  }, [websiteId])
+  }, [websiteId, loadedForId])
 
   if (website.isPending) {
     return <LoadingWheel />
@@ -68,7 +70,7 @@ export default function WebsiteViewer() {
 
   if (website.isError || !website.data) {
     return (
-      <main className="route-state" role="alert">
+      <main className="route-state" id="main-content" role="alert">
         <p className="eyebrow">Lost link</p>
         <h1>That discovery isn't available.</h1>
         <p>It may have moved, been paused or never belonged to the catalogue.</p>
@@ -81,7 +83,7 @@ export default function WebsiteViewer() {
 
   if (new URL(website.data.originalUrl).origin === window.location.origin) {
     return (
-      <main className="route-state" role="alert">
+      <main className="route-state" id="main-content" role="alert">
         <h1>That discovery isn't available.</h1>
         <Link className="primary-link" to={paths.home}>Return home</Link>
       </main>
@@ -89,30 +91,42 @@ export default function WebsiteViewer() {
   }
 
   return (
-    <main className="viewer-shell">
+    <main className="viewer-shell" id="main-content">
       <div className="viewer-meta">
         <div>
           <strong>{website.data.title}</strong>
           <span>{website.data.displayDomain}</span>
         </div>
-        {frameLoadedForId !== websiteId && <p role="status">Opening website…</p>}
-        {hintForId === websiteId && (
+        {loadedForId === websiteId && frameLoadedForId !== websiteId && <p role="status">Opening website…</p>}
+        {loadedForId === websiteId && hintForId === websiteId && (
           <button className="viewer-help-toggle" onClick={() => setHelpForId(helpForId === websiteId ? null : websiteId)} type="button">
             Trouble viewing?
           </button>
         )}
         {user && visitErrorForId === websiteId && <p role="alert">This visit could not be saved to your history.</p>}
       </div>
-      {helpForId === websiteId && (
+      {loadedForId === websiteId && helpForId === websiteId && (
         <p className="viewer-help" role="status">Choose Broken website from the thumbs-down menu, or spin the Wheel again.</p>
       )}
-      <iframe
-        aria-label={`${website.data.title} website`}
-        onLoad={() => setFrameLoadedForId(websiteId)}
-        referrerPolicy="strict-origin-when-cross-origin"
-        sandbox="allow-forms allow-scripts allow-same-origin"
-        src={website.data.originalUrl}
-      />
+      {loadedForId === websiteId ? (
+        <iframe
+          aria-label={`${website.data.title} website`}
+          onLoad={() => setFrameLoadedForId(websiteId)}
+          referrerPolicy="strict-origin-when-cross-origin"
+          sandbox="allow-forms allow-scripts allow-same-origin"
+          src={website.data.originalUrl}
+        />
+      ) : (
+        <section aria-labelledby="external-site-heading" className="viewer-privacy-choice">
+          <h1 id="external-site-heading">Before you visit {website.data.title}</h1>
+          <p>{website.data.displayDomain} is an independent website. Loading it here will connect your browser to that site. It can see your visit and may use cookies or other storage.</p>
+          <p>Flukewheel does not control that site or its cookie choices.</p>
+          <div className="viewer-privacy-choice__actions">
+            <button className="primary-button" onClick={() => setLoadedForId(websiteId)} type="button">Load this website</button>
+            <Link className="text-link" to={paths.home}>Return home</Link>
+          </div>
+        </section>
+      )}
     </main>
   )
 }

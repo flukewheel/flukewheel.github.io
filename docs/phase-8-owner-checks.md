@@ -1,6 +1,6 @@
 # Phase 8 owner checks
 
-The engineering and automated checks are recorded in [Phase 8 progress](phase-8-progress.md). The project owner confirmed that published Google sign-in succeeds in a private browser, **For you** appears, reloading preserves the signed-in session, and the guest prompt returns after sign-out. The privacy and cookie decisions below remain open.
+The engineering and automated checks are recorded in [Phase 8 progress](phase-8-progress.md). The project owner confirmed that published Google sign-in succeeds in a private browser, **For you** appears, reloading preserves the signed-in session, and the guest prompt returns after sign-out. The privacy and cookie decisions below remain open. The owner has deferred the authenticated hosted preview-fetch check and the manual browser-zoom/screen-reader check; do not treat those checks as passed.
 
 ## Published Google sign-in
 
@@ -14,9 +14,10 @@ The automated check verified that the published button reaches `accounts.google.
 
 Use the [technical privacy review](phase-8-privacy-review.md) to decide and record:
 
-- Controller name and contact route, purposes and lawful bases, processors/recipients and transfer details.
+- Purposes and lawful bases, processors/recipients and transfer details. The owner has supplied Shaun Schwegler and flukewheel@gmail.com for the controller/contact fields.
 - Retention periods or criteria for accounts, guest suggestions, moderation and operational records.
 - The consent/disclosure flow for embedded sites. A 21 November sample found third-party cookies on four of twelve viewer routes before any separate notice; their purposes and behaviour across browsers still need assessment.
 - The public privacy notice and any minors policy.
+- Review the [child privacy and safety assessment](phase-8-children-dpia.md), including account eligibility, external-site suitability and the age-appropriate catalogue review.
 
 These are owner decisions because the repository cannot establish legal identity, business purpose or retention rationale. The current UI should not claim that external sites are cookie-free; the broader sample found third-party cookies, and the catalogue contains many independently operated sites.

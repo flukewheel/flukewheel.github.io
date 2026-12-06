@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useState, type MouseEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Heart } from 'lucide-react'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -42,9 +42,19 @@ export function AppShell() {
 
   function cancelAuth() { clearPendingAction(); setAuthOpen(false); setRecoveryMode(false) }
 
+  function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault()
+    const main = [...document.querySelectorAll<HTMLElement>('main#main-content')]
+      .find((element) => element.getClientRects().length > 0)
+    if (!main) return
+    main.tabIndex = -1
+    main.focus({ preventScroll: true })
+    main.scrollIntoView({ block: 'start' })
+  }
+
   return (
     <div className="app-shell">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={skipToMain}>
         Skip to main content
       </a>
       <NavigationBar onOpenAuth={() => setAuthOpen(true)} wheel={wheel} />

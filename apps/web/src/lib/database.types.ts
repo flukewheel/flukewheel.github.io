@@ -61,14 +61,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"created_at": string,"id": string,"updated_at": string,"username": string | null
+                    "avatar_path": string | null,"created_at": string,"id": string,"personalisation_enabled": boolean,"updated_at": string,"username": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"created_at"?: string,"id": string,"updated_at"?: string,"username"?: string | null
+                    "avatar_path"?: string | null,"created_at"?: string,"id": string,"personalisation_enabled"?: boolean,"updated_at"?: string,"username"?: string | null
                   }
                   Update: {
-                    "avatar_path"?: string | null,"created_at"?: string,"id"?: string,"updated_at"?: string,"username"?: string | null
+                    "avatar_path"?: string | null,"created_at"?: string,"id"?: string,"personalisation_enabled"?: boolean,"updated_at"?: string,"username"?: string | null
                   }
                   Relationships: [
 

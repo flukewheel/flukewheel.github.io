@@ -73,6 +73,7 @@ test('administrator can work through review, catalogue and maintenance screens',
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill('FlukewheelTestPassword42!')
+  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await page.getByRole('button', { name: 'Not now' }).click()
   await showMobileMenu(page)

@@ -23,7 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <main className="route-state" role="alert">
+        <main className="route-state" id="main-content" role="alert">
           <p className="eyebrow">Something went astray</p>
           <h1>Let’s get you back to discovery.</h1>
           <p>The page could not be displayed safely.</p>

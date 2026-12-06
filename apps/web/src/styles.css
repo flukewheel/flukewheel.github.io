@@ -1195,6 +1195,24 @@ main:not(.viewer-shell) {
 .viewer-help-toggle:hover { text-decoration: underline; }
 .viewer-help { margin: 0; padding: 0.4rem 1rem; background: #211a20; color: #e8d8ff; font-size: 0.8rem; }
 
+.viewer-privacy-choice {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: 0;
+  overflow-y: auto;
+  width: min(100%, 44rem);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  color: #f8f5ff;
+}
+.viewer-privacy-choice h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.5rem); }
+.viewer-privacy-choice p { margin: 0; line-height: 1.6; }
+.viewer-privacy-choice__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+
 .viewer-shell iframe {
   width: 100%;
   height: 100%;

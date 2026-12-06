@@ -110,6 +110,7 @@ export function SubmissionModal({ open, onClose, onSubmitted }: SubmissionModalP
             <label>Why is it worth sharing? (optional)
               <textarea maxLength={1000} onChange={(event) => setDescription(event.target.value)} rows={3} value={description} />
             </label>
+            <p>Only describe the website. Do not include your name, address, phone number or other personal details.</p>
             {error && <p className="auth-feedback auth-feedback--error" role="alert">{error}</p>}
             <button className="primary-button" disabled={busy} type="submit">{busy ? 'Sending…' : 'Send suggestion'}</button>
           </form>

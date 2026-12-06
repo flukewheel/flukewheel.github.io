@@ -13,6 +13,7 @@ export function ProfileSettings() {
   const [username, setUsername] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [localInterests, setLocalInterests] = useState<string[] | null>(null)
+  const [personalisationChoice, setPersonalisationChoice] = useState<boolean | null>(null)
   const [confirmationEmail, setConfirmationEmail] = useState('')
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -63,6 +64,20 @@ export function ProfileSettings() {
       await queryClient.invalidateQueries({ queryKey: ['recommendations', user.id] })
       setLocalInterests(null)
     }
+  }
+
+  async function togglePersonalisation(enabled: boolean) {
+    if (!user || !client) return
+    setPersonalisationChoice(enabled)
+    setBusy(true); setError(null); setMessage(null)
+    try {
+      const { error: updateError } = await client.from('profiles').update({ personalisation_enabled: enabled }).eq('id', user.id)
+      if (updateError) throw updateError
+      await refreshProfile()
+      await queryClient.invalidateQueries({ queryKey: ['recommendations', user.id] })
+      setMessage(enabled ? 'Personalisation is on.' : 'Personalisation is off.')
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Personalisation could not be changed.') }
+    finally { setPersonalisationChoice(null); setBusy(false) }
   }
 
   async function sendPasswordReset() {
@@ -127,6 +142,11 @@ export function ProfileSettings() {
       </section>
       <section className="settings-card" aria-labelledby="interests-heading">
         <h2 id="interests-heading">Your interests</h2>
+        <p>Personalisation is off unless you choose to turn it on. When on, Flukewheel uses your interests, reactions, bookmarks and recent discoveries to order suggestions and Wheel results. You can turn it off again at any time.</p>
+        <label className="interest-choice">
+          <input checked={personalisationChoice ?? profile?.personalisation_enabled ?? false} disabled={busy} onChange={(event) => void togglePersonalisation(event.target.checked)} type="checkbox" />
+          <span>Personalise my discoveries</span>
+        </label>
         {categories.isError || interests.isError ? <p>Interests could not be loaded. Refresh to try again.</p> : null}
         {categories.isPending || interests.isPending ? <p>Loading interests…</p> : null}
         {categories.data?.map((category) => (
