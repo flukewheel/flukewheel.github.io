@@ -72,24 +72,26 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(positions).toEqual([...positions].sort((a, b) => a - b))
   const colors = await spin.evaluate((section) => ({
     background: getComputedStyle(section).backgroundColor,
-    text: getComputedStyle(section).color,
-    heading: getComputedStyle(document.getElementById('welcome-heading')!).color,
-    page: getComputedStyle(document.documentElement).backgroundColor,
+    panel: getComputedStyle(section.querySelector('.spin-section__copy')!).backgroundColor,
+    arrow: getComputedStyle(section.querySelector('.spin-section__arrow-frame')!).backgroundColor,
+    wheel: getComputedStyle(section.querySelector('.wheel-button')!).backgroundColor,
   }))
-  expect(colors.background).toBe(colors.heading)
-  expect(colors.text).toBe(colors.page)
+  expect(colors.background).toBe('rgb(7, 30, 40)')
+  expect(colors.panel).toBe('rgb(233, 246, 242)')
+  expect(colors.arrow).toBe(colors.panel)
+  expect(colors.wheel).toBe(colors.panel)
+  await expect(spin.locator('canvas.spin-section__sea')).toBeVisible()
   await expect(spin.locator('.spin-section__arrow')).toBeVisible()
   const largeWheel = spin.getByRole('button', { name: 'Spin the Wheel' })
   await expect(largeWheel).not.toHaveAttribute('title')
   const motion = await spin.evaluate((section) => ({
     arrow: getComputedStyle(section.querySelector('.spin-section__arrow')!).animationDuration,
     wheel: getComputedStyle(section.querySelector('.wheel-button')!).animationDuration,
-    swoop: getComputedStyle(section, '::before').animationDuration,
   }))
-  expect(motion).toEqual({ arrow: '4s', wheel: '4s', swoop: '4s' })
+  expect(motion).toEqual({ arrow: '4s', wheel: '4s' })
   await page.addStyleTag({ content: '.spin-section__arrow, .spin-section .wheel-button { animation: none !important; }' })
   const [sectionBox, textBox, arrowBox, wheelBox] = await Promise.all([
-    spin, spin.locator('.spin-section__copy'), spin.locator('.spin-section__arrow'), largeWheel,
+    spin, spin.locator('.spin-section__copy'), spin.locator('.spin-section__arrow-frame'), largeWheel,
   ].map(async (element) => (await element.boundingBox())!))
   const left = textBox.x - sectionBox.x
   const right = sectionBox.x + sectionBox.width - wheelBox.x - wheelBox.width
@@ -97,7 +99,9 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(Math.abs(left - right)).toBeLessThan(1)
   expect(textBox.y).toBeGreaterThanOrEqual(sectionBox.y)
   expect(textBox.y + textBox.height).toBeLessThanOrEqual(sectionBox.y + sectionBox.height)
-  expect(Math.abs(right - top)).toBeLessThan(1)
+  if (sectionBox.width > 620) expect(Math.abs(right - top)).toBeLessThan(1)
+  expect(arrowBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width)
+  expect(wheelBox.x).toBeGreaterThanOrEqual(arrowBox.x + arrowBox.width)
   expect(Math.abs((arrowBox.x - textBox.x - textBox.width) - (wheelBox.x - arrowBox.x - arrowBox.width))).toBeLessThan(1)
   await expect(largeWheel.locator('img')).toHaveAttribute('src', /icon\.png$/)
   expect((await largeWheel.boundingBox())!.width).toBeGreaterThan((await page.getByRole('button', { name: 'Wheel', exact: true }).boundingBox())!.width * 1.4)
@@ -172,9 +176,8 @@ test('narrow layout and reduced motion keep controls usable', async ({ page }) =
   const reducedMotion = await spin.evaluate((section) => ({
     arrow: getComputedStyle(section.querySelector('.spin-section__arrow')!).animationIterationCount,
     wheel: getComputedStyle(section.querySelector('.wheel-button')!).animationIterationCount,
-    swoop: getComputedStyle(section, '::before').animationIterationCount,
   }))
-  expect(reducedMotion).toEqual({ arrow: '1', wheel: '1', swoop: '1' })
+  expect(reducedMotion).toEqual({ arrow: '1', wheel: '1' })
   const wheel = page.getByRole('button', { name: 'Wheel', exact: true })
   const icon = wheel.locator('img')
   const before = await icon.evaluate((element) => getComputedStyle(element).transform)

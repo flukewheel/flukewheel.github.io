@@ -11,6 +11,7 @@ import { getSupabaseClient } from '../../lib/supabase'
 import { useAuth } from '../auth/AuthProvider'
 import { WebsiteCard } from './components/WebsiteCard'
 import { WheelButton } from './components/WheelButton'
+import { AsciiSea } from './components/AsciiSea'
 
 interface DiscoveryFeedProps {
   onOpenAuth: () => void
@@ -126,11 +127,12 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
       </section>
 
       <section aria-labelledby="spin-heading" className="spin-section">
+        <AsciiSea />
         <div className="spin-section__copy">
           <h2 id="spin-heading">Spin the Wheel!</h2>
           <p>Tap the wheel and be a frontiersman! Just do it you wuss!</p>
         </div>
-        <ArrowRight aria-hidden="true" className="spin-section__arrow" />
+        <span className="spin-section__arrow-frame"><ArrowRight aria-hidden="true" className="spin-section__arrow" /></span>
         <WheelButton busy={spinBusy} label="Spin the Wheel" onWheel={onSpin} />
       </section>
 
