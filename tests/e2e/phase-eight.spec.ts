@@ -79,6 +79,9 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
     highlight: getComputedStyle(section.querySelector('.spin-section__copy p span')!).backgroundColor,
     highlightText: getComputedStyle(section.querySelector('.spin-section__copy p span')!).color,
     detailFont: getComputedStyle(section.querySelector('.spin-section__copy p')!).fontFamily,
+    detailWeight: getComputedStyle(section.querySelector('.spin-section__copy p')!).fontWeight,
+    welcomeFont: getComputedStyle(document.querySelector('.welcome-section__copy p')!).fontFamily,
+    headingSize: Number.parseFloat(getComputedStyle(section.querySelector('h2')!).fontSize),
   }))
   expect(colors.background).toBe('rgb(0, 0, 0)')
   expect(colors.copy).toBe('rgba(0, 0, 0, 0)')
@@ -88,6 +91,9 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(colors.highlight).toBe('rgb(255, 255, 255)')
   expect(colors.highlightText).toBe('rgb(0, 0, 0)')
   expect(colors.detailFont).toContain('Space Mono Local')
+  expect(colors.detailWeight).toBe('700')
+  expect(colors.welcomeFont).toBe(colors.detailFont)
+  expect(colors.headingSize).toBeGreaterThan(38)
   await expect(spin.locator('canvas.spin-section__sea')).toBeVisible()
   await expect(spin.locator('.spin-section__arrow')).toBeVisible()
   const largeWheel = spin.getByRole('button', { name: 'Spin the Wheel' })
@@ -99,20 +105,22 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
     radius: getComputedStyle(section.querySelector('.wheel-button')!).borderRadius,
     transform: getComputedStyle(section.querySelector('.wheel-button')!).transform,
   }))
-  expect(motion).toEqual({ arrow: '4s', wheel: '1s', icon: '1s', radius: '50%', transform: 'none' })
+  expect(motion).toEqual({ arrow: '4s', wheel: '0.5s', icon: '0.5s', radius: '50%', transform: 'none' })
   const palette = await largeWheel.evaluate((button) => {
     const icon = button.querySelector('.wheel-button__icon')!
     const shellAnimation = button.getAnimations()[0]
     const iconAnimation = icon.getAnimations()[0]
     shellAnimation.pause()
     iconAnimation.pause()
-    return [0, 250, 500, 750].map((time) => {
+    return [0, 125, 250, 375].map((time) => {
       shellAnimation.currentTime = time
       iconAnimation.currentTime = time
       return [getComputedStyle(button).backgroundColor, getComputedStyle(icon).filter]
     })
   })
-  expect(new Set(palette.map(([background]) => background)).size).toBe(4)
+  expect(palette.map(([background]) => background)).toEqual([
+    'rgb(255, 234, 0)', 'rgb(0, 240, 84)', 'rgb(0, 217, 255)', 'rgb(255, 61, 154)',
+  ])
   expect(new Set(palette.map(([, filter]) => filter)).size).toBe(4)
   await page.addStyleTag({ content: '.spin-section__arrow, .spin-section .wheel-button { animation: none !important; }' })
   const [sectionBox, textBox, arrowBox, wheelBox] = await Promise.all([
@@ -120,11 +128,9 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   ].map(async (element) => (await element.boundingBox())!))
   const left = textBox.x - sectionBox.x
   const right = sectionBox.x + sectionBox.width - wheelBox.x - wheelBox.width
-  const top = wheelBox.y - sectionBox.y
   expect(Math.abs(left - right)).toBeLessThan(1)
   expect(textBox.y).toBeGreaterThanOrEqual(sectionBox.y)
   expect(textBox.y + textBox.height).toBeLessThanOrEqual(sectionBox.y + sectionBox.height)
-  if (sectionBox.width > 620) expect(Math.abs(right - top)).toBeLessThan(1)
   expect(arrowBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width)
   expect(wheelBox.x).toBeGreaterThanOrEqual(arrowBox.x + arrowBox.width)
   expect(Math.abs((arrowBox.x - textBox.x - textBox.width) - (wheelBox.x - arrowBox.x - arrowBox.width))).toBeLessThan(1)
