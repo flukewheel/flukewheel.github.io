@@ -573,10 +573,9 @@ main:not(.viewer-shell) {
   mix-blend-mode: difference;
   animation: spin-section-arrow 4s ease-in-out infinite;
 }
-.spin-section .wheel-button { position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #fff; border-radius: 1.1rem; background: #fff; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); animation: spin-section-wheel 4s ease-in-out infinite; }
-.spin-section .wheel-button__icon { filter: brightness(0); }
-.spin-section .wheel-button:hover:not(:disabled) { background: #e6e6e6; box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
-.spin-section .wheel-button:is(:hover, :focus-visible) { animation-play-state: paused; }
+.spin-section .wheel-button { position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #ffe08a; border-radius: 50%; background: #ffe08a; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); animation: spin-section-shell-colors 1s steps(1, end) infinite; }
+.spin-section .wheel-button__icon { filter: hue-rotate(0deg) saturate(2) brightness(0.5); animation: spin-section-icon-colors 1s steps(1, end) infinite; }
+.spin-section .wheel-button:hover:not(:disabled) { box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
 
 @keyframes spin-section-arrow {
   0%, 62%, 100% { transform: translateX(0); }
@@ -584,10 +583,20 @@ main:not(.viewer-shell) {
   79%, 94% { transform: translateX(0); }
 }
 
-@keyframes spin-section-wheel {
-  0%, 62%, 100% { transform: rotate(0); }
-  70%, 84% { transform: rotate(-3deg); }
-  77%, 91% { transform: rotate(3deg); }
+@keyframes spin-section-shell-colors {
+  0% { background: #ffe08a; border-color: #ffe08a; }
+  25% { background: #a7efd9; border-color: #a7efd9; }
+  50% { background: #d5b9ff; border-color: #d5b9ff; }
+  75% { background: #ffc0d4; border-color: #ffc0d4; }
+  100% { background: #ffe08a; border-color: #ffe08a; }
+}
+
+@keyframes spin-section-icon-colors {
+  0% { filter: hue-rotate(0deg) saturate(2) brightness(0.5); }
+  25% { filter: hue-rotate(120deg) saturate(2) brightness(0.5); }
+  50% { filter: hue-rotate(240deg) saturate(2) brightness(0.5); }
+  75% { filter: hue-rotate(310deg) saturate(2) brightness(0.5); }
+  100% { filter: hue-rotate(0deg) saturate(2) brightness(0.5); }
 }
 
 .feed-section--first {
@@ -1311,7 +1320,7 @@ main:not(.viewer-shell) {
   .spin-section__copy { min-width: 0; max-width: none; }
   .spin-section__copy p { font-size: 0.68rem; line-height: 1.25; }
   .spin-section__arrow { width: 2.04rem; }
-  .spin-section .wheel-button { border-radius: 0.8rem; padding: 0.4rem; }
+  .spin-section .wheel-button { padding: 0.4rem; }
   .app-shell { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 
   .icon-button[data-tooltip]::after,
