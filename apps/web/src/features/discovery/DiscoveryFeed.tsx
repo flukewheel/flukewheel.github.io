@@ -53,6 +53,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
   const initialRecentScroll = useMemo(() => Number(sessionStorage.getItem(recentScrollKey) ?? 0), [])
   const [carouselPaused, setCarouselPaused] = useState(false)
   const [showAllCategories, setShowAllCategories] = useState(false)
+  const [wheelAnger, setWheelAnger] = useState({ level: 0, trigger: 0 })
   const catalogue = useQuery({ queryKey: ['catalogue', 'recent'], queryFn: catalogueAdapter.listRecent })
   const categoryQuery = useQuery({ queryKey: ['categories'], queryFn: catalogueAdapter.listCategories })
   const selectedCategory = categoryQuery.data?.find((category) => category.id === state.selectedInterest)
@@ -116,6 +117,10 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
     if (recentRef.current) moveCarousel(recentRef.current, direction)
   }
 
+  function angerWheel() {
+    setWheelAnger((current) => ({ level: Math.min(current.level + 1, 5), trigger: current.trigger + 1 }))
+  }
+
   return (
     <main className="discovery-home" id="main-content">
       <section aria-labelledby="welcome-heading" className="welcome-section">
@@ -127,14 +132,14 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <img alt="Animated retro internet collage with skaters over a globe" className="welcome-section__image" decoding="async" height="469" src={`${import.meta.env.BASE_URL}homepage.gif`} width="500" />
       </section>
 
-      <section aria-labelledby="spin-heading" className="spin-section">
+      <section aria-labelledby="spin-heading" className="spin-section" onClick={(event) => { if (!(event.target instanceof Element && event.target.closest('.wheel-button'))) angerWheel() }} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); angerWheel() } }} tabIndex={0}>
         <AsciiSea />
         <div className="spin-section__copy">
           <h2 id="spin-heading">Spin the Wheel!</h2>
           <p><span>Tap the wheel and be a frontiersman! Just do it you wuss!</span></p>
         </div>
         <ArrowRight aria-hidden="true" className="spin-section__arrow" />
-        <WheelButton busy={spinBusy} label="Spin the Wheel" onWheel={onSpin} />
+        <WheelButton anger={wheelAnger} busy={spinBusy} label="Spin the Wheel" onWheel={() => { setWheelAnger({ level: 0, trigger: 0 }); onSpin() }} />
       </section>
 
       <section aria-labelledby="recent-heading" className="feed-section" onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false) }} onFocusCapture={() => setCarouselPaused(true)} onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)}>

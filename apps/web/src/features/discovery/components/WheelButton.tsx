@@ -4,16 +4,79 @@ interface WheelButtonProps {
   busy: boolean
   onWheel: () => void
   label?: string
+  anger?: { level: number; trigger: number }
 }
 
 const idleRpm = 5
 const burstRpm = 135
 const burstDuration = 1500
 
-export function WheelButton({ busy, onWheel, label = 'Wheel' }: WheelButtonProps) {
+const angerColors = ['#ee5555', '#c82929', '#a91313', '#870909', '#680303']
+
+export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
+  const angerRef = useRef<HTMLSpanElement>(null)
   const burstStart = useRef<number | null>(null)
+
+  useEffect(() => {
+    const button = buttonRef.current
+    const image = imageRef.current
+    const overlay = angerRef.current
+    if (!anger?.trigger || !button || !image || !overlay) return
+
+    const level = Math.min(anger.level, 5)
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    const ramp = reducedMotion ? 100 : 700 + level * 100
+    const hold = level === 1 ? 2300 : 4000
+    const fade = reducedMotion ? 300 : 900 + level * 80
+    const duration = ramp + hold + fade
+    const darkRed = angerColors[level - 1]
+    const scale = reducedMotion ? 1 : 1 + level * 0.065
+    const shake = reducedMotion ? 0 : 1.5 + level * 2
+    const redGlow = `0 0 ${1 + level * 0.4}rem rgb(255 50 50 / 0.9), 0 0 ${3 + level}rem rgb(190 0 0 / 0.55), 0 0 ${5 + level * 1.5}rem rgb(120 0 0 / 0.3)`
+
+    button.style.setProperty('animation-play-state', 'paused')
+    button.style.setProperty('box-shadow', 'none', 'important')
+    image.style.setProperty('animation-play-state', 'paused')
+    image.style.setProperty('filter', 'grayscale(1) brightness(0.2)', 'important')
+
+    const shakeFrames: Keyframe[] = []
+    const frameCount = Math.ceil(duration / 80)
+    for (let frame = 0; frame <= frameCount; frame++) {
+      const elapsed = Math.min(frame * 80, duration)
+      const growth = Math.min(elapsed / ramp, 1)
+      const release = elapsed > ramp + hold ? Math.max(0, (duration - elapsed) / fade) : 1
+      const strength = growth * release
+      const x = Math.sin((frame + anger.trigger) * 2.47) * shake * strength
+      const y = Math.sin((frame + anger.trigger) * 4.13) * shake * strength
+      const tilt = Math.sin((frame + anger.trigger) * 3.29) * level * 1.3 * strength
+      shakeFrames.push({ offset: elapsed / duration, transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 + (scale - 1) * strength})` })
+    }
+
+    const wheelAnimation = button.animate(shakeFrames, { duration, easing: 'linear', id: 'wheel-anger-shake' })
+    const redAnimation = overlay.animate([
+      { offset: 0, opacity: 1, backgroundColor: '#ff8989', boxShadow: '0 0 1rem rgb(255 120 120 / 0.8)' },
+      { offset: ramp / duration, opacity: 1, backgroundColor: darkRed, boxShadow: redGlow },
+      { offset: (ramp + hold) / duration, opacity: 1, backgroundColor: darkRed, boxShadow: redGlow },
+      { offset: 1, opacity: 0, backgroundColor: '#b8a6a6', boxShadow: '0 0 0 rgb(120 0 0 / 0)' },
+    ], { duration, easing: 'linear', id: 'wheel-anger-red' })
+
+    let active = true
+    const restore = () => {
+      button.style.removeProperty('animation-play-state')
+      button.style.removeProperty('box-shadow')
+      image.style.removeProperty('animation-play-state')
+      image.style.removeProperty('filter')
+    }
+    void Promise.all([wheelAnimation.finished, redAnimation.finished]).then(() => { if (active) restore() }).catch(() => undefined)
+    return () => {
+      active = false
+      wheelAnimation.cancel()
+      redAnimation.cancel()
+      restore()
+    }
+  }, [anger?.level, anger?.trigger])
 
   useEffect(() => {
     if (!window.requestAnimationFrame) return
@@ -48,11 +111,13 @@ export function WheelButton({ busy, onWheel, label = 'Wheel' }: WheelButtonProps
       aria-busy={busy}
       aria-label={label}
       className="wheel-button"
+      data-anger-level={anger?.level || undefined}
       disabled={busy}
       onClick={handleWheel}
       ref={buttonRef}
       type="button"
     >
+      {anger && <span aria-hidden="true" className="wheel-button__anger" ref={angerRef} />}
       <img alt="" className="wheel-button__icon" ref={imageRef} src={`${import.meta.env.BASE_URL}icon.png`} />
     </button>
   )

@@ -560,6 +560,7 @@ main:not(.viewer-shell) {
   background: #000;
   color: #fff;
   padding-inline: var(--spin-inset);
+  cursor: pointer;
 }
 
 .spin-section__sea {
@@ -603,7 +604,8 @@ main:not(.viewer-shell) {
   animation: spin-section-arrow 4s ease-in-out infinite;
 }
 .spin-section .wheel-button { --spin-glow-near: 1.2rem; --spin-glow-mid: 3rem; --spin-glow-far: 5.5rem; --spin-glow-reach: 9rem; position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #ffea00; border-radius: 50%; background: #ffea00; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 0 var(--spin-glow-near) rgb(255 234 0 / 0.85), 0 0 var(--spin-glow-mid) rgb(255 234 0 / 0.6), 0 0 var(--spin-glow-far) rgb(255 234 0 / 0.32), 0 0 var(--spin-glow-reach) rgb(255 234 0 / 0.14); animation: spin-section-shell-colors 0.5s steps(1, end) infinite; }
-.spin-section .wheel-button__icon { filter: hue-rotate(0deg) saturate(6) brightness(0.32); animation: spin-section-icon-colors 0.5s steps(1, end) infinite; }
+.spin-section .wheel-button__anger { position: absolute; inset: -1px; z-index: 0; border-radius: inherit; opacity: 0; pointer-events: none; }
+.spin-section .wheel-button__icon { position: relative; z-index: 1; filter: hue-rotate(0deg) saturate(6) brightness(0.32); animation: spin-section-icon-colors 0.5s steps(1, end) infinite; }
 
 @keyframes spin-section-arrow {
   0%, 62%, 100% { transform: translateX(0); }

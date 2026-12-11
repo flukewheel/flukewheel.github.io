@@ -182,6 +182,41 @@ test('welcome headline types, pauses, erases, and keeps its cursor', async ({ pa
   expect(await heading.evaluate((element) => getComputedStyle(element, '::after').width)).not.toBe('0px')
 })
 
+test('the Spin section makes the Wheel react more fiercely to five misplaced clicks', async ({ page }) => {
+  await page.goto('/#/')
+  const spin = page.locator('.spin-section')
+  const wheel = spin.getByRole('button', { name: 'Spin the Wheel' })
+  const reactions: { scale: number; red: string; hold: number }[] = []
+
+  for (let level = 1; level <= 5; level++) {
+    await spin.click({ position: { x: 28, y: 28 } })
+    await expect(wheel).toHaveAttribute('data-anger-level', String(level))
+    await expect.poll(() => wheel.evaluate((button) => button.getAnimations().some((animation) => animation.id === 'wheel-anger-shake'))).toBe(true)
+    reactions.push(await wheel.evaluate((button) => {
+      const shake = button.getAnimations().find((animation) => animation.id === 'wheel-anger-shake')!
+      const red = button.querySelector('.wheel-button__anger')!.getAnimations().find((animation) => animation.id === 'wheel-anger-red')!
+      const shakeFrames = (shake.effect as KeyframeEffect).getKeyframes()
+      const redFrames = (red.effect as KeyframeEffect).getKeyframes()
+      const duration = Number(red.effect!.getTiming().duration)
+      return {
+        scale: Math.max(...shakeFrames.map((frame) => Number(String(frame.transform).match(/scale\(([^)]+)\)/)?.[1] ?? 1))),
+        red: String(redFrames[1].backgroundColor),
+        hold: (Number(redFrames[2].offset) - Number(redFrames[1].offset)) * duration,
+      }
+    }))
+  }
+
+  expect(reactions.map(({ scale }) => scale)).toEqual([...reactions.map(({ scale }) => scale)].sort((a, b) => a - b))
+  expect(new Set(reactions.map(({ scale }) => scale)).size).toBe(5)
+  expect(reactions.map(({ red }) => red)).toEqual(['rgb(238, 85, 85)', 'rgb(200, 41, 41)', 'rgb(169, 19, 19)', 'rgb(135, 9, 9)', 'rgb(104, 3, 3)'])
+  expect(reactions[1].hold).toBeCloseTo(4000, 0)
+  await expect.poll(() => wheel.locator('.wheel-button__anger').evaluate((overlay) => getComputedStyle(overlay).opacity), { timeout: 12_000 }).toBe('0')
+  await expect(wheel).toHaveAttribute('data-anger-level', '5')
+  expect(await wheel.evaluate((button) => getComputedStyle(button).animationPlayState)).toBe('running')
+  expect(await wheel.evaluate((button) => getComputedStyle(button).boxShadow)).not.toBe('none')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
+})
+
 test('submission and authentication dialogs trap focus and restore it on Escape', async ({ page }) => {
   await page.goto('/#/')
 
@@ -250,6 +285,10 @@ test('narrow layout and reduced motion keep controls usable', async ({ page }) =
   const before = await icon.evaluate((element) => getComputedStyle(element).transform)
   await page.waitForTimeout(120)
   expect(await icon.evaluate((element) => getComputedStyle(element).transform)).toBe(before)
+
+  await spin.focus()
+  await page.keyboard.press('Enter')
+  await expect(spin.getByRole('button', { name: 'Spin the Wheel' })).toHaveAttribute('data-anger-level', '1')
 
   await showMobileMenu(page)
   await page.getByRole('button', { name: 'Log in', exact: true }).click()
