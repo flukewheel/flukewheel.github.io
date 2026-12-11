@@ -80,7 +80,6 @@ test('members receive cold-start recommendations and guests see the prompt after
   await expect(accountMenu).toHaveCount(0)
   await expect(accountTrigger).toBeFocused()
   await page.goto('/#/viewer/20000000-0000-4000-8000-000000000115')
-  await page.getByRole('button', { name: 'Load this website' }).click()
   await page.locator('.viewer-shell iframe').waitFor()
   await showMobileMenu(page)
   await accountTrigger.click()

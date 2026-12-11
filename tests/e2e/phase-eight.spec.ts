@@ -16,20 +16,17 @@ test('skip link focuses the current route without changing the hash route', asyn
   }
 })
 
-test('an external site is requested only after the visitor chooses to load it', async ({ page }) => {
+test('a viewer route loads the external site without an extra step', async ({ page }) => {
   const externalRequests: string[] = []
   await page.route('https://rainmirage.neocities.org/**', async (route) => {
     externalRequests.push(route.request().url())
     await route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>External site</h1>' })
   })
   await page.goto('/#/viewer/20000000-0000-4000-8000-000000000115')
-  await expect(page.getByRole('heading', { name: 'Before you visit Rain Mirage' })).toBeVisible()
-  await expect(page.locator('.viewer-shell iframe')).toHaveCount(0)
-  await expect(page.getByText(/may use cookies or other storage/)).toBeVisible()
-  expect(externalRequests).toEqual([])
-  await page.getByRole('button', { name: 'Load this website' }).click()
   await expect(page.frameLocator('iframe').getByRole('heading', { name: 'External site' })).toBeVisible()
   expect(externalRequests.length).toBeGreaterThan(0)
+  await expect(page.getByText(/before you visit|loading it here will connect/i)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Load this website' })).toHaveCount(0)
 })
 
 test('account entry explains the age limit before email or Google sign-up', async ({ page }) => {
@@ -142,8 +139,6 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(await icon.getAttribute('style')).not.toBe(before)
   await largeWheel.click()
   await expect(page).toHaveURL(/#\/viewer\/[0-9a-f-]{36}$/i)
-  await expect(page.locator('.viewer-shell iframe')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Load this website' }).click()
   await expect(page.locator('.viewer-shell iframe')).toHaveAttribute('aria-label', 'Rain Mirage website')
   await expect(page.locator('.viewer-shell iframe')).not.toHaveAttribute('title')
 })
@@ -249,7 +244,6 @@ test('mobile navigation stays on one bottom row and the interest menu closes ove
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 
   await page.goto('/#/viewer/20000000-0000-4000-8000-000000000115')
-  await page.getByRole('button', { name: 'Load this website' }).click()
   await page.locator('.viewer-shell iframe').waitFor()
   await controls[3].click()
   await expect(page.getByRole('button', { name: 'Add a website' })).toBeVisible()

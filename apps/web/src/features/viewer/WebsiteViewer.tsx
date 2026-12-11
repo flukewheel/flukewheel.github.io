@@ -30,7 +30,6 @@ export default function WebsiteViewer() {
   const [hintForId, setHintForId] = useState<string | null>(null)
   const [helpForId, setHelpForId] = useState<string | null>(null)
   const [frameLoadedForId, setFrameLoadedForId] = useState<string | null>(null)
-  const [loadedForId, setLoadedForId] = useState<string | null>(null)
   const [visitErrorForId, setVisitErrorForId] = useState<string | null>(null)
   const website = useQuery({
     queryKey: ['catalogue', websiteId],
@@ -59,10 +58,10 @@ export default function WebsiteViewer() {
   }, [user, website.data, visitSource, visitRequestId, queryClient])
 
   useEffect(() => {
-    if (loadedForId !== websiteId) return
+    if (website.data?.id !== websiteId) return
     const show = window.setTimeout(() => setHintForId(websiteId), 9000)
     return () => window.clearTimeout(show)
-  }, [websiteId, loadedForId])
+  }, [websiteId, website.data?.id])
 
   if (website.isPending) {
     return <LoadingWheel />
@@ -97,36 +96,24 @@ export default function WebsiteViewer() {
           <strong>{website.data.title}</strong>
           <span>{website.data.displayDomain}</span>
         </div>
-        {loadedForId === websiteId && frameLoadedForId !== websiteId && <p role="status">Opening website…</p>}
-        {loadedForId === websiteId && hintForId === websiteId && (
+        {frameLoadedForId !== websiteId && <p role="status">Opening website…</p>}
+        {hintForId === websiteId && (
           <button className="viewer-help-toggle" onClick={() => setHelpForId(helpForId === websiteId ? null : websiteId)} type="button">
             Trouble viewing?
           </button>
         )}
         {user && visitErrorForId === websiteId && <p role="alert">This visit could not be saved to your history.</p>}
       </div>
-      {loadedForId === websiteId && helpForId === websiteId && (
+      {helpForId === websiteId && (
         <p className="viewer-help" role="status">Choose Broken website from the thumbs-down menu, or spin the Wheel again.</p>
       )}
-      {loadedForId === websiteId ? (
-        <iframe
-          aria-label={`${website.data.title} website`}
-          onLoad={() => setFrameLoadedForId(websiteId)}
-          referrerPolicy="strict-origin-when-cross-origin"
-          sandbox="allow-forms allow-scripts allow-same-origin"
-          src={website.data.originalUrl}
-        />
-      ) : (
-        <section aria-labelledby="external-site-heading" className="viewer-privacy-choice">
-          <h1 id="external-site-heading">Before you visit {website.data.title}</h1>
-          <p>{website.data.displayDomain} is an independent website. Loading it here will connect your browser to that site. It can see your visit and may use cookies or other storage.</p>
-          <p>Flukewheel does not control that site or its cookie choices.</p>
-          <div className="viewer-privacy-choice__actions">
-            <button className="primary-button" onClick={() => setLoadedForId(websiteId)} type="button">Load this website</button>
-            <Link className="text-link" to={paths.home}>Return home</Link>
-          </div>
-        </section>
-      )}
+      <iframe
+        aria-label={`${website.data.title} website`}
+        onLoad={() => setFrameLoadedForId(websiteId)}
+        referrerPolicy="strict-origin-when-cross-origin"
+        sandbox="allow-forms allow-scripts allow-same-origin"
+        src={website.data.originalUrl}
+      />
     </main>
   )
 }
