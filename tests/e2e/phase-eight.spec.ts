@@ -209,7 +209,7 @@ test('the Spin section makes the Wheel react more fiercely to five misplaced cli
   expect(reactions.map(({ scale }) => scale)).toEqual([...reactions.map(({ scale }) => scale)].sort((a, b) => a - b))
   expect(new Set(reactions.map(({ scale }) => scale)).size).toBe(5)
   expect(reactions.map(({ red }) => red)).toEqual(['rgb(238, 85, 85)', 'rgb(200, 41, 41)', 'rgb(169, 19, 19)', 'rgb(135, 9, 9)', 'rgb(104, 3, 3)'])
-  expect(reactions[1].hold).toBeCloseTo(4000, 0)
+  expect(reactions.every(({ hold }) => Math.abs(hold - 1000) < 1)).toBe(true)
   await expect.poll(() => wheel.locator('.wheel-button__anger').evaluate((overlay) => getComputedStyle(overlay).opacity), { timeout: 12_000 }).toBe('0')
   await expect(wheel).toHaveAttribute('data-anger-level', '5')
   expect(await wheel.evaluate((button) => getComputedStyle(button).animationPlayState)).toBe('running')

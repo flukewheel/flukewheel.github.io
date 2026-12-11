@@ -28,7 +28,7 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButt
     const level = Math.min(anger.level, 5)
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     const ramp = reducedMotion ? 100 : 700 + level * 100
-    const hold = level === 1 ? 2300 : 4000
+    const hold = 1000
     const fade = reducedMotion ? 300 : 900 + level * 80
     const duration = ramp + hold + fade
     const darkRed = angerColors[level - 1]
