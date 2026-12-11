@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, ChevronLeft, ChevronRight, Compass, LogIn } from 'lucide-react'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { useAppState } from '../../app/AppState'
 import { paths } from '../../app/paths'
@@ -53,7 +53,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
   const initialRecentScroll = useMemo(() => Number(sessionStorage.getItem(recentScrollKey) ?? 0), [])
   const [carouselPaused, setCarouselPaused] = useState(false)
   const [showAllCategories, setShowAllCategories] = useState(false)
-  const [wheelAnger, setWheelAnger] = useState({ level: 0, trigger: 0 })
+  const [wheelAnger, setWheelAnger] = useState({ level: 0, trigger: 0, reacting: false })
   const catalogue = useQuery({ queryKey: ['catalogue', 'recent'], queryFn: catalogueAdapter.listRecent })
   const categoryQuery = useQuery({ queryKey: ['categories'], queryFn: catalogueAdapter.listCategories })
   const selectedCategory = categoryQuery.data?.find((category) => category.id === state.selectedInterest)
@@ -118,8 +118,12 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
   }
 
   function angerWheel() {
-    setWheelAnger((current) => ({ level: Math.min(current.level + 1, 12), trigger: current.trigger + 1 }))
+    setWheelAnger((current) => current.reacting ? current : { level: Math.min(current.level + 1, 12), trigger: current.trigger + 1, reacting: true })
   }
+
+  const finishWheelAnger = useCallback((trigger: number) => {
+    setWheelAnger((current) => current.trigger === trigger ? { ...current, reacting: false } : current)
+  }, [])
 
   return (
     <main className="discovery-home" id="main-content">
@@ -139,7 +143,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
           <p><span>Tap the wheel and be a frontiersman! Just do it you wuss!</span></p>
         </div>
         <ArrowRight aria-hidden="true" className="spin-section__arrow" />
-        <WheelButton anger={wheelAnger} busy={spinBusy} label="Spin the Wheel" onWheel={() => { setWheelAnger({ level: 0, trigger: 0 }); onSpin() }} />
+        <WheelButton anger={wheelAnger} busy={spinBusy} label="Spin the Wheel" onAngerComplete={finishWheelAnger} onWheel={() => { setWheelAnger({ level: 0, trigger: 0, reacting: false }); onSpin() }} />
       </section>
 
       <section aria-labelledby="recent-heading" className="feed-section" onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCarouselPaused(false) }} onFocusCapture={() => setCarouselPaused(true)} onMouseEnter={() => setCarouselPaused(true)} onMouseLeave={() => setCarouselPaused(false)}>

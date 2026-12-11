@@ -192,6 +192,7 @@ test('the Spin section makes the Wheel grow across twelve anger stages', async (
     if (level === 1) await spin.click({ position: { x: 28, y: 28 } })
     else await spin.dispatchEvent('click')
     await expect(wheel).toHaveAttribute('data-anger-level', String(level))
+    await expect(wheel).toHaveAttribute('data-anger-reacting', 'true')
     await expect.poll(() => wheel.evaluate((button) => button.getAnimations().some((animation) => animation.id === 'wheel-anger-shake'))).toBe(true)
     reactions.push(await wheel.evaluate((button) => {
       const shake = button.getAnimations().find((animation) => animation.id === 'wheel-anger-shake')!
@@ -207,6 +208,22 @@ test('the Spin section makes the Wheel grow across twelve anger stages', async (
         center: button.offsetLeft + button.offsetWidth / 2 + Number(String(peak.transform).match(/translate\(([^p]+)px/)?.[1] ?? 0),
       }
     }))
+    if (level === 1) await spin.click({ position: { x: 28, y: 28 } })
+    else await spin.dispatchEvent('click')
+    await expect(wheel).toHaveAttribute('data-anger-level', String(level))
+    if (level === 2) {
+      await wheel.evaluate((button) => {
+        const animations = [button.getAnimations().find((animation) => animation.id === 'wheel-anger-shake')!, button.querySelector('.wheel-button__anger')!.getAnimations().find((animation) => animation.id === 'wheel-anger-red')!]
+        for (const animation of animations) { animation.pause(); animation.currentTime = Number(animation.effect!.getTiming().duration) - 100 }
+      })
+      await spin.dispatchEvent('click')
+      await expect(wheel).toHaveAttribute('data-anger-level', '2')
+    }
+    await wheel.evaluate((button) => {
+      button.getAnimations().find((animation) => animation.id === 'wheel-anger-shake')!.finish()
+      button.querySelector('.wheel-button__anger')!.getAnimations().find((animation) => animation.id === 'wheel-anger-red')!.finish()
+    })
+    await expect(wheel).not.toHaveAttribute('data-anger-reacting')
   }
 
   expect(reactions.map(({ scale }) => scale)).toEqual([...reactions.map(({ scale }) => scale)].sort((a, b) => a - b))
@@ -218,7 +235,7 @@ test('the Spin section makes the Wheel grow across twelve anger stages', async (
   const wheelWidth = await wheel.evaluate((button) => button.offsetWidth)
   expect(reactions[11].scale * wheelWidth).toBeCloseTo(sectionWidth, 0)
   expect(Math.abs(reactions[11].center - sectionWidth / 2)).toBeLessThan(30)
-  await expect.poll(() => wheel.locator('.wheel-button__anger').evaluate((overlay) => getComputedStyle(overlay).opacity), { timeout: 12_000 }).toBe('0')
+  expect(await wheel.locator('.wheel-button__anger').evaluate((overlay) => getComputedStyle(overlay).opacity)).toBe('0')
   await expect(wheel).toHaveAttribute('data-anger-level', '12')
   expect(await wheel.evaluate((button) => getComputedStyle(button).animationPlayState)).toBe('running')
   expect(await wheel.evaluate((button) => getComputedStyle(button).boxShadow)).not.toBe('none')

@@ -4,7 +4,8 @@ interface WheelButtonProps {
   busy: boolean
   onWheel: () => void
   label?: string
-  anger?: { level: number; trigger: number }
+  anger?: { level: number; trigger: number; reacting: boolean }
+  onAngerComplete?: (trigger: number) => void
 }
 
 const idleRpm = 5
@@ -13,7 +14,7 @@ const burstDuration = 1500
 
 const angerColors = ['#ee5555', '#c82929', '#a91313', '#870909', '#680303', '#5c0202', '#510202', '#470101', '#3e0101', '#350101', '#2c0000', '#240000']
 
-export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButtonProps) {
+export function WheelButton({ busy, onWheel, label = 'Wheel', anger, onAngerComplete }: WheelButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
   const angerRef = useRef<HTMLSpanElement>(null)
@@ -73,14 +74,19 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButt
       image.style.removeProperty('animation-play-state')
       image.style.removeProperty('filter')
     }
-    void Promise.all([wheelAnimation.finished, redAnimation.finished]).then(() => { if (active) restore() }).catch(() => undefined)
+    void Promise.all([wheelAnimation.finished, redAnimation.finished]).then(() => {
+      if (active) {
+        restore()
+        onAngerComplete?.(anger.trigger)
+      }
+    }).catch(() => undefined)
     return () => {
       active = false
       wheelAnimation.cancel()
       redAnimation.cancel()
       restore()
     }
-  }, [anger?.level, anger?.trigger])
+  }, [anger?.level, anger?.trigger, onAngerComplete])
 
   useEffect(() => {
     if (!window.requestAnimationFrame) return
@@ -116,6 +122,7 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButt
       aria-label={label}
       className="wheel-button"
       data-anger-level={anger?.level || undefined}
+      data-anger-reacting={anger?.reacting || undefined}
       disabled={busy}
       onClick={handleWheel}
       ref={buttonRef}
