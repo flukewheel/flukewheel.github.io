@@ -529,8 +529,8 @@ main:not(.viewer-shell) {
   margin: clamp(2rem, 5vw, 4rem) 0 0;
   overflow: hidden;
   border-radius: 1.5rem;
-  background: #071e28;
-  color: #092733;
+  background: #000;
+  color: #fff;
   padding-inline: var(--spin-inset);
 }
 
@@ -546,42 +546,36 @@ main:not(.viewer-shell) {
   position: relative;
   z-index: 2;
   margin: 0;
+  color: #fff;
   font-size: clamp(1.5rem, 4vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 1;
+  mix-blend-mode: difference;
   text-wrap: balance;
 }
 
 .spin-section__copy {
   position: relative;
-  z-index: 2;
   max-width: clamp(10rem, 34vw, 28rem);
-  padding: clamp(0.5rem, 1.4vw, 1rem);
-  border: 1px solid #adcfcd;
-  border-radius: 0.8rem;
-  background: #e9f6f2;
-  box-shadow: 0 8px 28px rgb(0 12 19 / 0.22);
 }
-.spin-section__copy p { margin: 0.55rem 0 0; font-size: clamp(0.72rem, 1.2vw, 1rem); font-weight: 600; line-height: 1.35; }
+.spin-section__copy p { margin: 0.65rem 0 0; font-family: "Space Mono Local", monospace; font-size: 0.75rem; font-weight: 400; line-height: 1.5; }
+.spin-section__copy p span { background: #fff; color: #000; padding: 0.08rem 0.27rem; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-.spin-section__arrow-frame {
+.spin-section__arrow {
   position: relative;
   z-index: 2;
-  display: grid;
-  place-items: center;
   justify-self: center;
-  width: clamp(2.9rem, 7vw, 5rem);
-  aspect-ratio: 1;
-  border: 1px solid #adcfcd;
-  border-radius: 0.75rem;
-  background: #e9f6f2;
-  box-shadow: 0 8px 28px rgb(0 12 19 / 0.22);
+  width: clamp(2.16rem, 6vw, 4.2rem);
+  height: auto;
+  color: #fff;
+  stroke-width: 2.5;
+  mix-blend-mode: difference;
+  animation: spin-section-arrow 4s ease-in-out infinite;
 }
-.spin-section__arrow { width: clamp(2.16rem, 6vw, 4.2rem); height: auto; stroke-width: 2.5; animation: spin-section-arrow 4s ease-in-out infinite; }
-.spin-section .wheel-button { position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #adcfcd; border-radius: 1.1rem; background: #e9f6f2; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 8px 22px rgb(0 12 19 / 0.3); animation: spin-section-wheel 4s ease-in-out infinite; }
-.spin-section .wheel-button__icon { filter: brightness(0) saturate(100%) invert(12%) sepia(28%) saturate(1237%) hue-rotate(151deg) brightness(93%); }
-.spin-section .wheel-button:hover:not(:disabled) { background: #d2e9e6; box-shadow: 0 10px 28px rgb(0 12 19 / 0.4); }
+.spin-section .wheel-button { position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #fff; border-radius: 1.1rem; background: #fff; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); animation: spin-section-wheel 4s ease-in-out infinite; }
+.spin-section .wheel-button__icon { filter: brightness(0); }
+.spin-section .wheel-button:hover:not(:disabled) { background: #e6e6e6; box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
 .spin-section .wheel-button:is(:hover, :focus-visible) { animation-play-state: paused; }
 
 @keyframes spin-section-arrow {
@@ -594,11 +588,6 @@ main:not(.viewer-shell) {
   0%, 62%, 100% { transform: rotate(0); }
   70%, 84% { transform: rotate(-3deg); }
   77%, 91% { transform: rotate(3deg); }
-}
-
-@keyframes spin-section-swoop {
-  0%, 12% { transform: translateX(-100%) skewX(-18deg); }
-  65%, 100% { transform: translateX(100%) skewX(-18deg); }
 }
 
 .feed-section--first {
@@ -1320,7 +1309,6 @@ main:not(.viewer-shell) {
   .spin-section { --spin-height: 8.75rem; --spin-size: 5.1rem; grid-template-columns: minmax(0, 1fr) 2.5rem var(--spin-size); gap: 0.4rem; width: calc(100% + 2rem); margin-left: -1rem; border-radius: 1rem; padding-inline: 0.75rem; }
   .spin-section h2 { font-size: clamp(1.2rem, 5.8vw, 1.92rem); }
   .spin-section__copy { min-width: 0; max-width: none; }
-  .spin-section__arrow-frame { width: 2.5rem; }
   .spin-section__copy p { font-size: 0.68rem; line-height: 1.25; }
   .spin-section__arrow { width: 2.04rem; }
   .spin-section .wheel-button { border-radius: 0.8rem; padding: 0.4rem; }

@@ -130,9 +130,9 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <AsciiSea />
         <div className="spin-section__copy">
           <h2 id="spin-heading">Spin the Wheel!</h2>
-          <p>Tap the wheel and be a frontiersman! Just do it you wuss!</p>
+          <p><span>Tap the wheel and be a frontiersman! Just do it you wuss!</span></p>
         </div>
-        <span className="spin-section__arrow-frame"><ArrowRight aria-hidden="true" className="spin-section__arrow" /></span>
+        <ArrowRight aria-hidden="true" className="spin-section__arrow" />
         <WheelButton busy={spinBusy} label="Spin the Wheel" onWheel={onSpin} />
       </section>
 

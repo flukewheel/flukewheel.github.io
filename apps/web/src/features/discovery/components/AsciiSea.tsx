@@ -40,7 +40,7 @@ export function AsciiSea() {
       const rows = Math.ceil(height / cellHeight)
       const drift = time * 0.0005
 
-      context.fillStyle = '#071e28'
+      context.fillStyle = '#000'
       context.fillRect(0, 0, width, height)
       context.font = '13px "Space Mono Local", monospace'
       context.textBaseline = 'middle'
@@ -55,7 +55,7 @@ export function AsciiSea() {
           const crossWave = Math.sin(column * 0.075 + row * 0.8 + drift * 3)
           const value = swell * 0.43 + ripple * 0.25 + crossWave * 0.18 + depth * 0.42
           const index = Math.max(0, Math.min(glyphs.length - 1, Math.floor((value + 0.6) * 4)))
-          context.fillStyle = value > 0.56 ? '#9adbd5' : value > 0.2 ? '#58aab3' : '#326b82'
+          context.fillStyle = '#fff'
           context.fillText(glyphs[index], x, y)
         }
       }

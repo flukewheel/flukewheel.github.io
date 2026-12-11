@@ -72,14 +72,24 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(positions).toEqual([...positions].sort((a, b) => a - b))
   const colors = await spin.evaluate((section) => ({
     background: getComputedStyle(section).backgroundColor,
-    panel: getComputedStyle(section.querySelector('.spin-section__copy')!).backgroundColor,
-    arrow: getComputedStyle(section.querySelector('.spin-section__arrow-frame')!).backgroundColor,
+    copy: getComputedStyle(section.querySelector('.spin-section__copy')!).backgroundColor,
+    heading: getComputedStyle(section.querySelector('h2')!).color,
+    headingBlend: getComputedStyle(section.querySelector('h2')!).mixBlendMode,
+    arrowBlend: getComputedStyle(section.querySelector('.spin-section__arrow')!).mixBlendMode,
+    highlight: getComputedStyle(section.querySelector('.spin-section__copy p span')!).backgroundColor,
+    highlightText: getComputedStyle(section.querySelector('.spin-section__copy p span')!).color,
+    detailFont: getComputedStyle(section.querySelector('.spin-section__copy p')!).fontFamily,
     wheel: getComputedStyle(section.querySelector('.wheel-button')!).backgroundColor,
   }))
-  expect(colors.background).toBe('rgb(7, 30, 40)')
-  expect(colors.panel).toBe('rgb(233, 246, 242)')
-  expect(colors.arrow).toBe(colors.panel)
-  expect(colors.wheel).toBe(colors.panel)
+  expect(colors.background).toBe('rgb(0, 0, 0)')
+  expect(colors.copy).toBe('rgba(0, 0, 0, 0)')
+  expect(colors.heading).toBe('rgb(255, 255, 255)')
+  expect(colors.headingBlend).toBe('difference')
+  expect(colors.arrowBlend).toBe('difference')
+  expect(colors.highlight).toBe('rgb(255, 255, 255)')
+  expect(colors.highlightText).toBe('rgb(0, 0, 0)')
+  expect(colors.detailFont).toContain('Space Mono Local')
+  expect(colors.wheel).toBe('rgb(255, 255, 255)')
   await expect(spin.locator('canvas.spin-section__sea')).toBeVisible()
   await expect(spin.locator('.spin-section__arrow')).toBeVisible()
   const largeWheel = spin.getByRole('button', { name: 'Spin the Wheel' })
@@ -91,7 +101,7 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   expect(motion).toEqual({ arrow: '4s', wheel: '4s' })
   await page.addStyleTag({ content: '.spin-section__arrow, .spin-section .wheel-button { animation: none !important; }' })
   const [sectionBox, textBox, arrowBox, wheelBox] = await Promise.all([
-    spin, spin.locator('.spin-section__copy'), spin.locator('.spin-section__arrow-frame'), largeWheel,
+    spin, spin.locator('.spin-section__copy'), spin.locator('.spin-section__arrow'), largeWheel,
   ].map(async (element) => (await element.boundingBox())!))
   const left = textBox.x - sectionBox.x
   const right = sectionBox.x + sectionBox.width - wheelBox.x - wheelBox.width
