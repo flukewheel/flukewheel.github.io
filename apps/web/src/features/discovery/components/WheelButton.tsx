@@ -11,7 +11,7 @@ const idleRpm = 5
 const burstRpm = 135
 const burstDuration = 1500
 
-const angerColors = ['#ee5555', '#c82929', '#a91313', '#870909', '#680303']
+const angerColors = ['#ee5555', '#c82929', '#a91313', '#870909', '#680303', '#5c0202', '#510202', '#470101', '#3e0101', '#350101', '#2c0000', '#240000']
 
 export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -25,21 +25,25 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButt
     const overlay = angerRef.current
     if (!anger?.trigger || !button || !image || !overlay) return
 
-    const level = Math.min(anger.level, 5)
+    const level = Math.min(anger.level, 12)
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     const ramp = reducedMotion ? 100 : 700 + level * 100
     const hold = 1000
     const fade = reducedMotion ? 300 : 900 + level * 80
     const duration = ramp + hold + fade
     const darkRed = angerColors[level - 1]
-    const scale = reducedMotion ? 1 : 1 + level * 0.065
+    const section = button.closest('.spin-section') as HTMLElement | null
+    const sectionWidth = section?.clientWidth ?? button.offsetWidth
+    const growth = (level / 12) ** 2
+    const scale = reducedMotion ? 1 : 1 + (sectionWidth / button.offsetWidth - 1) * growth
+    const centerShift = reducedMotion ? 0 : (sectionWidth / 2 - button.offsetLeft - button.offsetWidth / 2) * growth
     const shake = reducedMotion ? 0 : 1.5 + level * 2
-    const redGlow = `0 0 ${1 + level * 0.4}rem rgb(255 50 50 / 0.9), 0 0 ${3 + level}rem rgb(190 0 0 / 0.55), 0 0 ${5 + level * 1.5}rem rgb(120 0 0 / 0.3)`
+    const redGlow = `0 0 ${(14 + level * 4) / scale}px rgb(255 50 50 / 0.9), 0 0 ${(50 + level * 7) / scale}px rgb(190 0 0 / 0.55), 0 0 ${(80 + level * 9) / scale}px rgb(120 0 0 / 0.3)`
 
     button.style.setProperty('animation-play-state', 'paused')
     button.style.setProperty('box-shadow', 'none', 'important')
     image.style.setProperty('animation-play-state', 'paused')
-    image.style.setProperty('filter', 'grayscale(1) brightness(0.2)', 'important')
+    image.style.setProperty('filter', level >= 8 ? 'grayscale(1) brightness(0) invert(1)' : 'grayscale(1) brightness(0.2)', 'important')
 
     const shakeFrames: Keyframe[] = []
     const frameCount = Math.ceil(duration / 80)
@@ -51,7 +55,7 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger }: WheelButt
       const x = Math.sin((frame + anger.trigger) * 2.47) * shake * strength
       const y = Math.sin((frame + anger.trigger) * 4.13) * shake * strength
       const tilt = Math.sin((frame + anger.trigger) * 3.29) * level * 1.3 * strength
-      shakeFrames.push({ offset: elapsed / duration, transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 + (scale - 1) * strength})` })
+      shakeFrames.push({ offset: elapsed / duration, transform: `translate(${centerShift * strength + x}px, ${y}px) rotate(${tilt}deg) scale(${1 + (scale - 1) * strength})` })
     }
 
     const wheelAnimation = button.animate(shakeFrames, { duration, easing: 'linear', id: 'wheel-anger-shake' })

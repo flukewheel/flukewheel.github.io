@@ -747,6 +747,7 @@ main:not(.viewer-shell) {
 }
 
 .site-footer svg { width: 0.92rem; height: 0.92rem; color: var(--brand); }
+.site-footer a { color: var(--brand); text-decoration: underline; text-underline-offset: 0.15em; }
 
 .loading-wheel {
   display: grid;

@@ -24,6 +24,8 @@ test('homepage reads the public catalogue and keeps the viewer unmounted', async
   expect(Math.abs(imageBounds.height - cardBounds.height)).toBeLessThanOrEqual(2)
   expect(await recentCard.evaluate((card) => getComputedStyle(card).fontFamily)).toContain('Space Mono Local')
   await expect(page.getByText('made with')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Shaun Schwegler' })).toHaveAttribute('href', 'https://shaunschwegler.github.io/')
+  await expect(page.getByText('General discoveries. Choose whether to personalise your suggestions.')).toHaveCount(0)
   await expect(page.getByText('Fresh finds')).toHaveCount(0)
   await expect(page.getByText('The Public Domain Review')).toHaveCount(0)
   await expect(page.locator('iframe')).toHaveCount(0)

@@ -118,7 +118,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
   }
 
   function angerWheel() {
-    setWheelAnger((current) => ({ level: Math.min(current.level + 1, 5), trigger: current.trigger + 1 }))
+    setWheelAnger((current) => ({ level: Math.min(current.level + 1, 12), trigger: current.trigger + 1 }))
   }
 
   return (
@@ -161,7 +161,6 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <div className="section-heading"><h2 id="for-you-heading">For you</h2></div>
         {authLoading ? <CardSkeleton /> : user ? (
           <>
-            {!profile?.personalisation_enabled && <p className="feed-section__intro">General discoveries. <Link className="text-link" to={paths.settings}>Choose whether to personalise</Link> your suggestions.</p>}
             {profile?.personalisation_enabled && (selectedCategory || !hasInterests) && <p className="feed-section__intro">{selectedCategory ? `Discoveries in ${selectedCategory.name}, with room for surprises.` : 'A few places to start. Add interests in your profile to make these more yours.'}</p>}
             {profile?.personalisation_enabled && !hasInterests && <p className="feed-section__intro"><Link className="text-link" to={paths.settings}>Choose interests</Link> to shape future discoveries.</p>}
             {!profile?.username && <p className="feed-section__intro"><Link className="text-link" to={paths.settings}>Choose a username</Link> to finish setting up your profile.</p>}

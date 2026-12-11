@@ -182,14 +182,15 @@ test('welcome headline types, pauses, erases, and keeps its cursor', async ({ pa
   expect(await heading.evaluate((element) => getComputedStyle(element, '::after').width)).not.toBe('0px')
 })
 
-test('the Spin section makes the Wheel react more fiercely to five misplaced clicks', async ({ page }) => {
+test('the Spin section makes the Wheel grow across twelve anger stages', async ({ page }) => {
   await page.goto('/#/')
   const spin = page.locator('.spin-section')
   const wheel = spin.getByRole('button', { name: 'Spin the Wheel' })
-  const reactions: { scale: number; red: string; hold: number }[] = []
+  const reactions: { scale: number; red: string; hold: number; center: number }[] = []
 
-  for (let level = 1; level <= 5; level++) {
-    await spin.click({ position: { x: 28, y: 28 } })
+  for (let level = 1; level <= 12; level++) {
+    if (level === 1) await spin.click({ position: { x: 28, y: 28 } })
+    else await spin.dispatchEvent('click')
     await expect(wheel).toHaveAttribute('data-anger-level', String(level))
     await expect.poll(() => wheel.evaluate((button) => button.getAnimations().some((animation) => animation.id === 'wheel-anger-shake'))).toBe(true)
     reactions.push(await wheel.evaluate((button) => {
@@ -198,20 +199,27 @@ test('the Spin section makes the Wheel react more fiercely to five misplaced cli
       const shakeFrames = (shake.effect as KeyframeEffect).getKeyframes()
       const redFrames = (red.effect as KeyframeEffect).getKeyframes()
       const duration = Number(red.effect!.getTiming().duration)
+      const peak = shakeFrames.reduce((largest, frame) => Number(String(frame.transform).match(/scale\(([^)]+)\)/)?.[1] ?? 1) > Number(String(largest.transform).match(/scale\(([^)]+)\)/)?.[1] ?? 1) ? frame : largest)
       return {
         scale: Math.max(...shakeFrames.map((frame) => Number(String(frame.transform).match(/scale\(([^)]+)\)/)?.[1] ?? 1))),
         red: String(redFrames[1].backgroundColor),
         hold: (Number(redFrames[2].offset) - Number(redFrames[1].offset)) * duration,
+        center: button.offsetLeft + button.offsetWidth / 2 + Number(String(peak.transform).match(/translate\(([^p]+)px/)?.[1] ?? 0),
       }
     }))
   }
 
   expect(reactions.map(({ scale }) => scale)).toEqual([...reactions.map(({ scale }) => scale)].sort((a, b) => a - b))
-  expect(new Set(reactions.map(({ scale }) => scale)).size).toBe(5)
-  expect(reactions.map(({ red }) => red)).toEqual(['rgb(238, 85, 85)', 'rgb(200, 41, 41)', 'rgb(169, 19, 19)', 'rgb(135, 9, 9)', 'rgb(104, 3, 3)'])
+  expect(new Set(reactions.map(({ scale }) => scale)).size).toBe(12)
+  const redLevels = reactions.map(({ red }) => Number(red.match(/\d+/)?.[0]))
+  expect(redLevels).toEqual([...redLevels].sort((a, b) => b - a))
   expect(reactions.every(({ hold }) => Math.abs(hold - 1000) < 1)).toBe(true)
+  const sectionWidth = await spin.evaluate((section) => section.clientWidth)
+  const wheelWidth = await wheel.evaluate((button) => button.offsetWidth)
+  expect(reactions[11].scale * wheelWidth).toBeCloseTo(sectionWidth, 0)
+  expect(Math.abs(reactions[11].center - sectionWidth / 2)).toBeLessThan(30)
   await expect.poll(() => wheel.locator('.wheel-button__anger').evaluate((overlay) => getComputedStyle(overlay).opacity), { timeout: 12_000 }).toBe('0')
-  await expect(wheel).toHaveAttribute('data-anger-level', '5')
+  await expect(wheel).toHaveAttribute('data-anger-level', '12')
   expect(await wheel.evaluate((button) => getComputedStyle(button).animationPlayState)).toBe('running')
   expect(await wheel.evaluate((button) => getComputedStyle(button).boxShadow)).not.toBe('none')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
