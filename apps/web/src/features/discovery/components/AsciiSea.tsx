@@ -53,7 +53,7 @@ export function AsciiSea() {
           const swell = Math.sin(column * 0.16 - drift * 4 + row * 0.48)
           const ripple = Math.sin(column * 0.47 + drift * 7 - row * 0.94)
           const crossWave = Math.sin(column * 0.075 + row * 0.8 + drift * 3)
-          const value = swell * 0.43 + ripple * 0.25 + crossWave * 0.18 + depth * 0.42
+          const value = swell * 0.86 + ripple * 0.25 + crossWave * 0.18 + depth * 0.42
           const index = Math.max(0, Math.min(glyphs.length - 1, Math.floor((value + 0.6) * 4)))
           context.fillStyle = '#fff'
           context.fillText(glyphs[index], x, y)

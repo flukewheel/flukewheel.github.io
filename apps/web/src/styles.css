@@ -455,7 +455,7 @@ button:disabled {
 }
 
 main:not(.viewer-shell) {
-  --home-gap: clamp(3.5rem, 8vw, 7rem);
+  --home-gap: clamp(1.75rem, 4vw, 3.5rem);
   width: min(1180px, calc(100% - 2rem));
   margin-inline: auto;
 }
