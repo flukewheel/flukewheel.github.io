@@ -455,6 +455,7 @@ button:disabled {
 }
 
 main:not(.viewer-shell) {
+  --home-gap: clamp(3.5rem, 8vw, 7rem);
   width: min(1180px, calc(100% - 2rem));
   margin-inline: auto;
 }
@@ -486,7 +487,7 @@ main:not(.viewer-shell) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(3.5rem, 8vw, 7rem) 1rem 1rem;
+  padding: var(--home-gap) 1rem 0;
 }
 
 .welcome-section__copy {
@@ -512,10 +513,10 @@ main:not(.viewer-shell) {
 .welcome-section p {
   max-width: 60ch;
   margin: 0 0 1rem;
+  font-family: "Space Mono Local", monospace;
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   line-height: 1.65;
 }
-.welcome-section__copy p:first-of-type { font-family: "Space Mono Local", monospace; }
 
 .spin-section {
   --spin-height: clamp(20rem, 32vw, 25rem);
@@ -527,7 +528,7 @@ main:not(.viewer-shell) {
   grid-template-columns: max-content minmax(0, 1fr) var(--spin-size);
   align-items: center;
   height: var(--spin-height);
-  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  margin: var(--home-gap) 0 0;
   overflow: hidden;
   border-radius: 1.5rem;
   background: #000;
@@ -577,6 +578,8 @@ main:not(.viewer-shell) {
 .spin-section .wheel-button { position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #ffea00; border-radius: 50%; background: #ffea00; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); animation: spin-section-shell-colors 0.5s steps(1, end) infinite; }
 .spin-section .wheel-button__icon { filter: hue-rotate(0deg) saturate(6) brightness(0.32); animation: spin-section-icon-colors 0.5s steps(1, end) infinite; }
 .spin-section .wheel-button:hover:not(:disabled) { box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
+.spin-section + .feed-section { padding-top: var(--home-gap); }
+.spin-section + .feed-section .section-heading { align-items: flex-start; }
 
 @keyframes spin-section-arrow {
   0%, 62%, 100% { transform: translateX(0); }
@@ -1258,6 +1261,7 @@ main:not(.viewer-shell) {
 
   .welcome-section__image {
     max-width: 500px;
+    order: -1;
   }
   .topbar {
     grid-template-areas:

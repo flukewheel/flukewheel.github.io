@@ -67,6 +67,20 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   await expect(spin.getByText('Tap the wheel and be a frontiersman! Just do it you wuss!')).toBeVisible()
   const positions = await Promise.all([welcome, spin, recent].map(async (section) => (await section.boundingBox())!.y))
   expect(positions).toEqual([...positions].sort((a, b) => a - b))
+  const homeLayout = await page.evaluate(() => {
+    const nav = document.querySelector('.topbar')!.getBoundingClientRect()
+    const welcome = document.querySelector('.welcome-section')!.getBoundingClientRect()
+    const image = document.querySelector('.welcome-section__image')!.getBoundingClientRect()
+    const spin = document.querySelector('.spin-section')!.getBoundingClientRect()
+    const recent = document.getElementById('recent-heading')!.getBoundingClientRect()
+    const paragraphs = document.querySelectorAll('.welcome-section__copy p')
+    return {
+      gaps: [image.top - (nav.top === 0 ? nav.bottom : 0), spin.top - welcome.bottom, recent.top - spin.bottom],
+      fonts: [...paragraphs].map((paragraph) => getComputedStyle(paragraph).fontFamily),
+    }
+  })
+  expect(Math.max(...homeLayout.gaps) - Math.min(...homeLayout.gaps)).toBeLessThan(1)
+  expect(homeLayout.fonts).toEqual(['"Space Mono Local", monospace', '"Space Mono Local", monospace'])
   const colors = await spin.evaluate((section) => ({
     background: getComputedStyle(section).backgroundColor,
     copy: getComputedStyle(section.querySelector('.spin-section__copy')!).backgroundColor,
