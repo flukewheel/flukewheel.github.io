@@ -60,7 +60,7 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
     }) })
   })
   await page.goto('/#/')
-  const welcome = page.getByRole('region', { name: 'internet as an art.' })
+  const welcome = page.locator('.welcome-section')
   const spin = page.getByRole('region', { name: 'Spin the Wheel!' })
   const recent = page.getByRole('region', { name: 'Recently added' })
   await expect(spin).toBeVisible()
@@ -136,7 +136,9 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   for (const [background, , shadow] of palette) {
     const [red, green, blue] = background.match(/\d+/g)!
     expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.85)`)
-    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.55)`)
+    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.6)`)
+    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.32)`)
+    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.14)`)
   }
   await page.addStyleTag({ content: '.spin-section__arrow, .spin-section .wheel-button { animation: none !important; }' })
   const [sectionBox, textBox, arrowBox, wheelBox] = await Promise.all([
@@ -160,6 +162,24 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   await expect(page).toHaveURL(/#\/viewer\/[0-9a-f-]{36}$/i)
   await expect(page.locator('.viewer-shell iframe')).toHaveAttribute('aria-label', 'Rain Mirage website')
   await expect(page.locator('.viewer-shell iframe')).not.toHaveAttribute('title')
+})
+
+test('welcome headline types, pauses, erases, and keeps its cursor', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile')
+  await page.clock.install()
+  await page.goto('/#/')
+  const heading = page.locator('#welcome-heading')
+  await expect(heading).toBeVisible()
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000))
+  await page.clock.runFor(2000)
+  await expect(heading).toHaveText('internet as an art.')
+  await page.clock.runFor(2500)
+  expect((await heading.textContent() ?? '').length).toBeLessThan('internet as an art.'.length)
+  await page.clock.runFor(1200)
+  await expect(heading).toHaveAttribute('aria-label', 'internet as exploration.')
+  await page.clock.runFor(2500)
+  await expect(heading).toHaveText('internet as exploration.')
+  expect(await heading.evaluate((element) => getComputedStyle(element, '::after').width)).not.toBe('0px')
 })
 
 test('submission and authentication dialogs trap focus and restore it on Escape', async ({ page }) => {
@@ -216,6 +236,7 @@ test('narrow layout and reduced motion keep controls usable', async ({ page }) =
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/')
   await page.getByRole('heading', { name: 'Recently added' }).waitFor()
+  await expect(page.locator('#welcome-heading')).toHaveText('internet as an art.')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   const spin = page.locator('.spin-section')
   const reducedMotion = await spin.evaluate((section) => ({

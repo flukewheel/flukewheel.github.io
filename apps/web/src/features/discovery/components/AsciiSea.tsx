@@ -38,7 +38,10 @@ export function AsciiSea() {
       const cellHeight = 15
       const columns = Math.ceil(width / cellWidth)
       const rows = Math.ceil(height / cellHeight)
-      const drift = 2.2 * Math.sin(time * 0.00017) + 0.35 * Math.sin(time * 0.00031)
+      const drift = time * 0.0005
+      const flowAngle = 0.5 * Math.sin(time * 0.000065) + 0.11 * Math.sin(time * 0.000027)
+      const cosine = Math.cos(flowAngle)
+      const sine = Math.sin(flowAngle)
 
       context.fillStyle = '#000'
       context.fillRect(0, 0, width, height)
@@ -50,9 +53,13 @@ export function AsciiSea() {
         for (let column = 0; column < columns; column++) {
           const x = column * cellWidth
           const y = row * cellHeight
-          const swell = Math.sin(column * 0.16 - drift * 4 + row * 0.48)
-          const ripple = Math.sin(column * 0.47 + drift * 7 - row * 0.94)
-          const crossWave = Math.sin(column * 0.075 + row * 0.8 + drift * 3)
+          const centeredColumn = column - columns / 2
+          const centeredRow = row - rows / 2
+          const waveColumn = centeredColumn * cosine - centeredRow * sine + columns / 2
+          const waveRow = centeredColumn * sine + centeredRow * cosine + rows / 2
+          const swell = Math.sin(waveColumn * 0.16 - drift * 4 + waveRow * 0.48)
+          const ripple = Math.sin(waveColumn * 0.47 + drift * 7 - waveRow * 0.94)
+          const crossWave = Math.sin(waveColumn * 0.075 + waveRow * 0.8 + drift * 3)
           const value = swell * 0.86 + ripple * 0.25 + crossWave * 0.18 + depth * 0.42
           const index = Math.max(0, Math.min(glyphs.length - 1, Math.floor((value + 0.6) * 4)))
           context.fillStyle = '#fff'

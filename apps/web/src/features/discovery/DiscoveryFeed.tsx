@@ -12,6 +12,7 @@ import { useAuth } from '../auth/AuthProvider'
 import { WebsiteCard } from './components/WebsiteCard'
 import { WheelButton } from './components/WheelButton'
 import { AsciiSea } from './components/AsciiSea'
+import { TypedWelcomeHeading } from './components/TypedWelcomeHeading'
 
 interface DiscoveryFeedProps {
   onOpenAuth: () => void
@@ -119,7 +120,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
     <main className="discovery-home" id="main-content">
       <section aria-labelledby="welcome-heading" className="welcome-section">
         <div className="welcome-section__copy">
-          <h1 id="welcome-heading">internet as an art.</h1>
+          <TypedWelcomeHeading />
           <p>like reels but for interesting corners of the web. bringing back the wild west of the internet experience with serendipity, tailored to you. Hand picked by humans.</p>
           <p>the web never got smaller or less interesting, we just became held down by the Commerce of Things.</p>
         </div>
