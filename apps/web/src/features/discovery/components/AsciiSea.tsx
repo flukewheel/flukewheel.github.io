@@ -50,9 +50,11 @@ export function AsciiSea() {
         for (let column = 0; column < columns; column++) {
           const x = column * cellWidth
           const y = row * cellHeight
-          const swell = Math.sin(column * 0.16 - drift * 4 + row * 0.48)
-          const ripple = Math.sin(column * 0.47 + drift * 7 - row * 0.94)
-          const crossWave = Math.sin(column * 0.075 + row * 0.8 + drift * 3)
+          const current = Math.sin(row * 0.43 + column * 0.025) * 0.65
+            + Math.sin(row * 0.17 - column * 0.041) * 0.35
+          const swell = Math.sin(column * 0.16 + row * 0.48 - drift * 4 * (0.55 + current))
+          const ripple = Math.sin(column * 0.47 - row * 0.94 + drift * 7 * (0.7 - current * 0.35))
+          const crossWave = Math.sin(column * 0.075 + row * 0.8 + drift * 3 * (0.8 + current * 0.2))
           const value = swell * 0.86 + ripple * 0.25 + crossWave * 0.18 + depth * 0.42
           const index = Math.max(0, Math.min(glyphs.length - 1, Math.floor((value + 0.6) * 4)))
           context.fillStyle = '#fff'

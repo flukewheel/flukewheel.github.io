@@ -65,6 +65,7 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   const recent = page.getByRole('region', { name: 'Recently added' })
   await expect(spin).toBeVisible()
   await expect(spin.getByText('Tap the wheel and be a frontiersman! Just do it you wuss!')).toBeVisible()
+  await expect(welcome.getByText('the web never got smaller or less interesting, we just became held down by the Commerce of Things.')).toBeVisible()
   const positions = await Promise.all([welcome, spin, recent].map(async (section) => (await section.boundingBox())!.y))
   expect(positions).toEqual([...positions].sort((a, b) => a - b))
   const homeLayout = await page.evaluate(() => {
@@ -125,13 +126,18 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
     return [0, 125, 250, 375].map((time) => {
       shellAnimation.currentTime = time
       iconAnimation.currentTime = time
-      return [getComputedStyle(button).backgroundColor, getComputedStyle(icon).filter]
+      return [getComputedStyle(button).backgroundColor, getComputedStyle(icon).filter, getComputedStyle(button).boxShadow]
     })
   })
   expect(palette.map(([background]) => background)).toEqual([
     'rgb(255, 234, 0)', 'rgb(0, 240, 84)', 'rgb(0, 217, 255)', 'rgb(255, 61, 154)',
   ])
   expect(new Set(palette.map(([, filter]) => filter)).size).toBe(4)
+  for (const [background, , shadow] of palette) {
+    const [red, green, blue] = background.match(/\d+/g)!
+    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.85)`)
+    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.55)`)
+  }
   await page.addStyleTag({ content: '.spin-section__arrow, .spin-section .wheel-button { animation: none !important; }' })
   const [sectionBox, textBox, arrowBox, wheelBox] = await Promise.all([
     spin, spin.locator('.spin-section__copy'), spin.locator('.spin-section__arrow'), largeWheel,

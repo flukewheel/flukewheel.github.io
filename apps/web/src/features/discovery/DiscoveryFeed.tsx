@@ -121,7 +121,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <div className="welcome-section__copy">
           <h1 id="welcome-heading">internet as an art.</h1>
           <p>like reels but for interesting corners of the web. bringing back the wild west of the internet experience with serendipity, tailored to you. Hand picked by humans.</p>
-          <p>It never got smaller or less interesting, you just became held down by the commerce of things.</p>
+          <p>the web never got smaller or less interesting, we just became held down by the Commerce of Things.</p>
         </div>
         <img alt="Animated retro internet collage with skaters over a globe" className="welcome-section__image" decoding="async" height="469" src={`${import.meta.env.BASE_URL}homepage.gif`} width="500" />
       </section>

@@ -585,9 +585,8 @@ main:not(.viewer-shell) {
   mix-blend-mode: difference;
   animation: spin-section-arrow 4s ease-in-out infinite;
 }
-.spin-section .wheel-button { position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #ffea00; border-radius: 50%; background: #ffea00; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); animation: spin-section-shell-colors 0.5s steps(1, end) infinite; }
+.spin-section .wheel-button { --spin-glow-near: 0.9rem; --spin-glow-far: 2.1rem; position: relative; z-index: 2; width: var(--spin-size); height: var(--spin-size); flex-basis: var(--spin-size); border-color: #ffea00; border-radius: 50%; background: #ffea00; padding: clamp(0.45rem, 1vw, 0.8rem); box-shadow: 0 0 var(--spin-glow-near) rgb(255 234 0 / 0.85), 0 0 var(--spin-glow-far) rgb(255 234 0 / 0.55); animation: spin-section-shell-colors 0.5s steps(1, end) infinite; }
 .spin-section .wheel-button__icon { filter: hue-rotate(0deg) saturate(6) brightness(0.32); animation: spin-section-icon-colors 0.5s steps(1, end) infinite; }
-.spin-section .wheel-button:hover:not(:disabled) { box-shadow: 0 10px 28px rgb(0 0 0 / 0.4); }
 
 @keyframes spin-section-arrow {
   0%, 62%, 100% { transform: translateX(0); }
@@ -596,11 +595,11 @@ main:not(.viewer-shell) {
 }
 
 @keyframes spin-section-shell-colors {
-  0% { background: #ffea00; border-color: #ffea00; }
-  25% { background: #00f054; border-color: #00f054; }
-  50% { background: #00d9ff; border-color: #00d9ff; }
-  75% { background: #ff3d9a; border-color: #ff3d9a; }
-  100% { background: #ffea00; border-color: #ffea00; }
+  0% { background: #ffea00; border-color: #ffea00; box-shadow: 0 0 var(--spin-glow-near) rgb(255 234 0 / 0.85), 0 0 var(--spin-glow-far) rgb(255 234 0 / 0.55); }
+  25% { background: #00f054; border-color: #00f054; box-shadow: 0 0 var(--spin-glow-near) rgb(0 240 84 / 0.85), 0 0 var(--spin-glow-far) rgb(0 240 84 / 0.55); }
+  50% { background: #00d9ff; border-color: #00d9ff; box-shadow: 0 0 var(--spin-glow-near) rgb(0 217 255 / 0.85), 0 0 var(--spin-glow-far) rgb(0 217 255 / 0.55); }
+  75% { background: #ff3d9a; border-color: #ff3d9a; box-shadow: 0 0 var(--spin-glow-near) rgb(255 61 154 / 0.85), 0 0 var(--spin-glow-far) rgb(255 61 154 / 0.55); }
+  100% { background: #ffea00; border-color: #ffea00; box-shadow: 0 0 var(--spin-glow-near) rgb(255 234 0 / 0.85), 0 0 var(--spin-glow-far) rgb(255 234 0 / 0.55); }
 }
 
 @keyframes spin-section-icon-colors {
@@ -1311,7 +1310,7 @@ main:not(.viewer-shell) {
   .spin-section__copy { min-width: 0; max-width: none; }
   .spin-section__copy p { font-size: 0.68rem; line-height: 1.25; }
   .spin-section__arrow { width: 2.04rem; }
-  .spin-section .wheel-button { padding: 0.4rem; }
+  .spin-section .wheel-button { --spin-glow-near: 0.3rem; --spin-glow-far: 0.7rem; padding: 0.4rem; }
   .app-shell { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 
   .icon-button[data-tooltip]::after,
