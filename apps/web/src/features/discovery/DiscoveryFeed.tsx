@@ -116,7 +116,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
   }
 
   return (
-    <main id="main-content">
+    <main className="discovery-home" id="main-content">
       <section aria-labelledby="welcome-heading" className="welcome-section">
         <div className="welcome-section__copy">
           <h1 id="welcome-heading">internet as an art.</h1>
