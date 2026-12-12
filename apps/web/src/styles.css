@@ -721,8 +721,7 @@ main:not(.viewer-shell) {
   color: rgb(255 255 255 / 0.9);
 }
 
-.website-card__art img,
-.website-card__pizza {
+.website-card__art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
