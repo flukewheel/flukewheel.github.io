@@ -24,12 +24,12 @@
   font-weight: 400;
 }
 
-@font-face { font-family: "Serendipity Bitcount"; src: url("../../../fonts/BitcountGridSingleInk-VariableFont-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
-@font-face { font-family: "Serendipity Hibur"; src: url("../../../fonts/HiburMono-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
-@font-face { font-family: "Serendipity Mouse Memoirs"; src: url("../../../fonts/MouseMemoirs-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
-@font-face { font-family: "Serendipity Playfair"; src: url("../../../fonts/PlayfairDisplay-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
-@font-face { font-family: "Serendipity Rock Salt"; src: url("../../../fonts/RockSalt-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
-@font-face { font-family: "Serendipity Special Elite"; src: url("../../../fonts/SpecialElite-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Footer Bitcount"; src: url("../../../fonts/BitcountGridSingleInk-VariableFont-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Footer Hibur"; src: url("../../../fonts/HiburMono-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Footer Mouse Memoirs"; src: url("../../../fonts/MouseMemoirs-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Footer Playfair"; src: url("../../../fonts/PlayfairDisplay-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Footer Rock Salt"; src: url("../../../fonts/RockSalt-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Footer Special Elite"; src: url("../../../fonts/SpecialElite-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
 
 :root {
   font-family: "Open Sans Local", "Segoe UI", sans-serif;
@@ -773,6 +773,7 @@ main:not(.viewer-shell) {
 
 .site-footer svg { width: 0.92rem; height: 0.92rem; color: var(--brand); }
 .site-footer a { color: var(--brand); text-decoration: underline; text-underline-offset: 0.15em; }
+.site-footer__name { display: inline-block; min-width: 9.5rem; text-align: center; white-space: nowrap; }
 
 .loading-wheel {
   display: grid;

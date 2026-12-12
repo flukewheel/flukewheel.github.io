@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 
-export const serendipityFonts = [
-  'Serendipity Bitcount',
-  'Serendipity Hibur',
-  'Serendipity Mouse Memoirs',
-  'Serendipity Playfair',
-  'Serendipity Rock Salt',
-  'Serendipity Special Elite',
+const footerFonts = [
+  'Footer Bitcount',
+  'Footer Hibur',
+  'Footer Mouse Memoirs',
+  'Footer Playfair',
+  'Footer Rock Salt',
+  'Footer Special Elite',
 ] as const
 
-export function CyclingSerendipity() {
+export function CyclingFooterName() {
   const [fontIndex, setFontIndex] = useState(0)
   const [reduceMotion, setReduceMotion] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
 
@@ -28,14 +28,14 @@ export function CyclingSerendipity() {
     const start = () => {
       if (!active) return
       timer = window.setInterval(() => {
-        if (!document.hidden) setFontIndex((index) => (index + 1) % serendipityFonts.length)
+        if (!document.hidden) setFontIndex((index) => (index + 1) % footerFonts.length)
       }, 1350)
     }
     if (document.fonts?.load) {
-      void Promise.allSettled(serendipityFonts.map((font) => document.fonts.load(`1em "${font}"`))).then(start)
+      void Promise.allSettled(footerFonts.map((font) => document.fonts.load(`1em "${font}"`))).then(start)
     } else start()
     return () => { active = false; if (timer !== undefined) window.clearInterval(timer) }
   }, [reduceMotion])
 
-  return <span className="welcome-section__serendipity" style={{ fontFamily: `"${serendipityFonts[fontIndex]}", monospace` }}>serendipity</span>
+  return <span className="site-footer__name" style={{ fontFamily: `"${footerFonts[fontIndex]}", monospace` }}>Shaun Schwegler</span>
 }

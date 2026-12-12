@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Heart } from 'lucide-react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AuthModal } from '../components/AuthModal'
+import { CyclingFooterName } from '../components/CyclingFooterName'
 import { LoadingWheel } from '../components/LoadingWheel'
 import { NavigationBar } from '../features/discovery/components/NavigationBar'
 import { useWheelSpin } from '../features/discovery/useWheelSpin'
@@ -64,7 +65,7 @@ export function AppShell() {
       </Suspense>
       {!isViewer && (
         <footer className="site-footer">
-          made with <Heart aria-label="love" fill="currentColor" /> by <a href="https://shaunschwegler.github.io/">Shaun Schwegler</a>
+          made with <Heart aria-label="love" fill="currentColor" /> by <a href="https://shaunschwegler.github.io/"><CyclingFooterName /></a>
         </footer>
       )}
       {authOpen && <AuthModal initialError={callbackError} initialMode={recoveryMode ? 'new-password' : 'login'} onAuthenticated={() => { setAuthOpen(false); setRecoveryMode(false) }} onClose={cancelAuth} open />}

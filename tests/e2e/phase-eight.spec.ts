@@ -105,12 +105,14 @@ test('category tabs invert to their own glowing colours and switch to the intro 
   expect(await second.evaluate((card) => getComputedStyle(card).backgroundColor)).not.toBe(hovered.background)
 })
 
-test('serendipity cycles through every supplied homepage font', async ({ page }) => {
+test('footer name cycles through every supplied font while the intro stays unchanged', async ({ page }) => {
   await page.goto('/#/')
-  const word = page.locator('.welcome-section__serendipity')
-  await expect(word).toHaveText('serendipity')
+  const name = page.locator('.site-footer__name')
+  await expect(name).toHaveText('Shaun Schwegler')
+  await expect(page.getByRole('link', { name: 'Shaun Schwegler' })).toHaveAttribute('href', 'https://shaunschwegler.github.io/')
+  await expect(page.locator('.welcome-section__serendipity')).toHaveCount(0)
   await expect(page.locator('.welcome-section__copy p').first()).toContainText('experience with serendipity, tailored to you')
-  const seen = await word.evaluate(async (element) => {
+  const seen = await name.evaluate(async (element) => {
     const families = new Set<string>()
     const started = performance.now()
     while (families.size < 6 && performance.now() - started < 12_000) {
@@ -120,8 +122,8 @@ test('serendipity cycles through every supplied homepage font', async ({ page })
     return [...families]
   })
   expect(seen).toEqual(expect.arrayContaining([
-    'Serendipity Bitcount', 'Serendipity Hibur', 'Serendipity Mouse Memoirs',
-    'Serendipity Playfair', 'Serendipity Rock Salt', 'Serendipity Special Elite',
+    'Footer Bitcount', 'Footer Hibur', 'Footer Mouse Memoirs',
+    'Footer Playfair', 'Footer Rock Salt', 'Footer Special Elite',
   ]))
 })
 
