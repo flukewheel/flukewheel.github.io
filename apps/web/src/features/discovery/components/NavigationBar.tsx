@@ -76,8 +76,8 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
     <>
       <svg aria-hidden="true" className="topbar__lens-filter" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <filter id="topbar-liquid-glass" colorInterpolationFilters="sRGB" x="-5%" y="-25%" width="110%" height="150%">
-          <feTurbulence baseFrequency="0.012 0.035" numOctaves="2" result="surface" seed="8" type="fractalNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="surface" scale="14" xChannelSelector="R" yChannelSelector="G" />
+          <feTurbulence baseFrequency="0.004 0.025" numOctaves="2" result="surface" seed="8" type="fractalNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="surface" scale="58" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
       {mobile ? <header className="topbar topbar--mobile" data-authenticated={Boolean(user)}>
