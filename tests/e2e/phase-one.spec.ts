@@ -135,6 +135,21 @@ test('interest picker shows icons, responds to hover and closes with Escape', as
   await expect(trigger).toContainText('Food, Cooking')
 })
 
+test('shared navigation renders the React Bits glass surface without changing its layout', async ({ page }, testInfo) => {
+  await page.goto('/#/')
+  const header = page.locator('.topbar')
+  const glass = header.locator('.topbar__glass .glass-surface')
+  await expect(glass).toHaveClass(/glass-surface--svg/)
+  await expect(glass.locator('feImage[href]')).toHaveCount(1)
+  const headerBounds = await header.boundingBox()
+  const glassBounds = await glass.boundingBox()
+  expect(headerBounds).not.toBeNull()
+  expect(glassBounds).not.toBeNull()
+  expect(Math.abs(headerBounds!.width - glassBounds!.width)).toBeLessThan(2)
+  expect(Math.abs(headerBounds!.height - glassBounds!.height)).toBeLessThan(2)
+  expect(headerBounds!.height).toBeGreaterThan(testInfo.project.name === 'mobile' ? 70 : 78)
+})
+
 test('an unknown website ID has a safe recovery state', async ({ page }) => {
   await page.goto('/#/viewer/not-a-real-website')
 

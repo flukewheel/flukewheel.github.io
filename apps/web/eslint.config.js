@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results'] },
+  // Keep the upstream React Bits source unmodified; TypeScript still checks it during builds.
+  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results', 'src/components/reactbits/**'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

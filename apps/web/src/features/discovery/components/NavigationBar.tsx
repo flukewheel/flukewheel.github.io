@@ -5,6 +5,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { paths } from '../../../app/paths'
 import { IconButton } from '../../../components/IconButton'
 import { MenuDismissLayer } from '../../../components/MenuDismissLayer'
+import GlassSurface from '../../../components/reactbits/GlassSurface'
 import { catalogueAdapter } from '../../../lib/adapters'
 import type { useWheelSpin } from '../useWheelSpin'
 import { SubmissionModal } from '../../submissions/SubmissionModal'
@@ -17,6 +18,23 @@ import { ReactionControls } from './ReactionControls'
 interface NavigationBarProps {
   onOpenAuth: () => void
   wheel: ReturnType<typeof useWheelSpin>
+}
+
+function HeaderGlass() {
+  return (
+    <div aria-hidden="true" className="topbar__glass">
+      <GlassSurface
+        width="100%"
+        height="100%"
+        borderRadius={0}
+        borderWidth={0.12}
+        blur={10}
+        backgroundOpacity={0.18}
+        saturation={1.55}
+        distortionScale={-220}
+      />
+    </div>
+  )
 }
 
 export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
@@ -74,13 +92,8 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
 
   return (
     <>
-      <svg aria-hidden="true" className="topbar__lens-filter" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <filter id="topbar-liquid-glass" colorInterpolationFilters="sRGB" x="-5%" y="-25%" width="110%" height="150%">
-          <feTurbulence baseFrequency="0.004 0.025" numOctaves="2" result="surface" seed="8" type="fractalNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="surface" scale="58" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
       {mobile ? <header className="topbar topbar--mobile" data-authenticated={Boolean(user)}>
+        <HeaderGlass />
         <WheelButton busy={wheel.bumping} onWheel={() => { setMobileMenuOpen(false); void wheel.bump() }} />
         <ReactionControls
           disabled={!isViewer || !activeWebsite}
@@ -105,6 +118,7 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
           </div>}
         </div>
       </header> : <header className="topbar" data-authenticated={Boolean(user)}>
+        <HeaderGlass />
         <div className="topbar__side topbar__side--left">
           <Link aria-label="flukewheel home" className="wordmark" to={paths.home}>
             <img alt="flukewheel" src={`${import.meta.env.BASE_URL}logo1.png`} />
