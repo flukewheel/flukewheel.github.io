@@ -715,6 +715,7 @@ main:not(.viewer-shell) {
 }
 
 .website-card__art {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 9;
@@ -726,6 +727,21 @@ main:not(.viewer-shell) {
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+.website-card__pizza-label {
+  position: absolute;
+  z-index: 1;
+  top: 0.65rem;
+  left: 0.7rem;
+  max-width: calc(100% - 1.4rem);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  -webkit-text-stroke: 1px #000;
+  paint-order: stroke fill;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
 }
 
 .site-footer {

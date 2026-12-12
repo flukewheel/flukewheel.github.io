@@ -4,6 +4,8 @@ Cards use a site's stored preview image first. The catalogue approval flow tries
 
 The twenty pizza files in `apps/web/public/pizza-fallback` are local crops of [http.pizza](https://http.pizza/) images. The crop removes the HTTP status code and border. The card assigns one photo from a hash of the website ID, which gives varied, stable results without extra network requests or changing photos on rerender.
 
+Each fallback photo carries the text “no thumbnail, so pizza” in Arial Bold. Its text colour is tied to the selected photo; the twenty colours are distinct and fully saturated, with a dark outline for legibility over food photography. The label is shown only for pizza fallback photos.
+
 | Local files | Source codes |
 | --- | --- |
 | 01–05 | [200](https://http.pizza/200.jpg), [201](https://http.pizza/201.jpg), [203](https://http.pizza/203.jpg), [207](https://http.pizza/207.jpg), [208](https://http.pizza/208.jpg) |

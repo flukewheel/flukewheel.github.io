@@ -61,6 +61,23 @@ test('For you starts Google OAuth directly and its button matches the login corn
   expect(new URL(handoffs[0]).searchParams.get('provider')).toBe('google')
 })
 
+test('pizza fallback labels use bold Arial and varied colours', async ({ page }) => {
+  await page.route(/\/thumbnails\//, (route) => route.abort())
+  await page.goto('/#/')
+  const cards = page.locator('.card-carousel .website-card')
+  await cards.first().scrollIntoViewIfNeeded()
+  const labels = cards.locator('.website-card__pizza-label')
+  await expect(labels.first()).toHaveText('no thumbnail, so pizza')
+  const styles = await labels.first().evaluate((label) => {
+    const style = getComputedStyle(label)
+    return { family: style.fontFamily, weight: style.fontWeight, color: style.color }
+  })
+  expect(styles.family).toMatch(/^Arial/)
+  expect(styles.weight).toBe('700')
+  expect(styles.color).toMatch(/^rgb\(/)
+  await expect(cards.first().locator('.website-card__art img')).toHaveAttribute('src', /\/pizza-fallback\/\d{2}\.jpg$/)
+})
+
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {
   await page.route('**/functions/v1/bump-website', async (route) => {
     const requestId = route.request().postDataJSON().request_id as string

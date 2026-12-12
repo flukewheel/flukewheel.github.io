@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { paths } from '../../../app/paths'
 import type { WebsiteSummary } from '../../../lib/types'
-import { pizzaFallbackUrl } from './pizzaFallback'
+import { pizzaFallbackFor } from './pizzaFallback'
 
 interface WebsiteCardProps {
   website: WebsiteSummary
@@ -14,6 +14,7 @@ export function WebsiteCard({ website, imageOverlay = false }: WebsiteCardProps)
   const navigate = useNavigate()
   const [imageFailed, setImageFailed] = useState(false)
   const hasThumbnail = Boolean(website.thumbnailUrl) && !imageFailed
+  const pizza = pizzaFallbackFor(website.id)
   function openWebsite() {
     navigate(paths.viewer(website.id), { state: { historySource: 'card', historyRequestId: crypto.randomUUID() } })
   }
@@ -30,9 +31,10 @@ export function WebsiteCard({ website, imageOverlay = false }: WebsiteCardProps)
           height="360"
           loading="lazy"
           onError={hasThumbnail ? () => setImageFailed(true) : undefined}
-          src={hasThumbnail ? website.thumbnailUrl ?? undefined : pizzaFallbackUrl(website.id)}
+          src={hasThumbnail ? website.thumbnailUrl ?? undefined : pizza.url}
           width="640"
         />
+        {!hasThumbnail && <span className="website-card__pizza-label" style={{ color: pizza.textColor }}>no thumbnail, so pizza</span>}
       </div>
       <div className="website-card__body">
         {!imageOverlay && <div className="website-card__meta">
