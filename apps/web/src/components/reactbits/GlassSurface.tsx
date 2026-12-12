@@ -1472,7 +1472,7 @@ const GlassSurface = ({
     const stamp = () => {
       filter.id = `${filterId}-${++stampRef.current}`;
       if (lensRef.current) {
-        lensRef.current.style.filter = folded ? `url(#${filter.id}) saturate(${saturation})` : 'none';
+        lensRef.current.style.filter = folded ? `url(#${filter.id}) blur(${blur}px) saturate(${saturation})` : 'none';
       }
     };
     stamp();
@@ -1487,6 +1487,7 @@ const GlassSurface = ({
     boxSize,
     kernel?.matrix,
     displace,
+    blur,
     saturation,
     distortionScale,
     redOffset,

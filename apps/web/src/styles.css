@@ -177,6 +177,12 @@ button:disabled {
   box-shadow: none;
 }
 
+.topbar__glass .glass-surface--webgl {
+  /* Firefox mirrors the page in a separate layer; hide the sharp original underneath. */
+  background: rgb(20 18 15);
+  box-shadow: none;
+}
+
 .topbar__glass .glass-surface--fallback,
 .topbar__glass .glass-surface__frame {
   background: rgb(20 18 15 / 0.5);
