@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { paths } from '../../../app/paths'
 import type { WebsiteSummary } from '../../../lib/types'
+import { PizzaFallback } from './PizzaFallback'
 
 interface WebsiteCardProps {
   website: WebsiteSummary
@@ -33,9 +34,7 @@ export function WebsiteCard({ website, imageOverlay = false }: WebsiteCardProps)
             src={website.thumbnailUrl ?? undefined}
             width="640"
           />
-        ) : (
-          <span>{website.displayDomain.slice(0, 1).toUpperCase()}</span>
-        )}
+        ) : <PizzaFallback websiteId={website.id} />}
       </div>
       <div className="website-card__body">
         {!imageOverlay && <div className="website-card__meta">
