@@ -21,7 +21,7 @@ describe('website card thumbnails', () => {
   it('uses a local pizza photo only when a site has no thumbnail', () => {
     const { container } = render(<MemoryRouter><WebsiteCard website={website} /></MemoryRouter>)
     expect(container.querySelector('.website-card__art img')).toHaveAttribute('src', pizzaFallbackFor(website.id).url)
-    expect(container.querySelector('.website-card__pizza-label')).toHaveTextContent('no thumbnail, so pizza')
+    expect(container.querySelector('.website-card__pizza-label')).toHaveTextContent("no thumbnail, so pizza :')")
     expect(container.querySelector('.website-card__pizza-label')).toHaveStyle({ color: pizzaFallbackFor(website.id).textColor })
   })
 
@@ -32,7 +32,7 @@ describe('website card thumbnails', () => {
     expect(container.querySelector('.website-card__pizza-label')).not.toBeInTheDocument()
     fireEvent.error(image!)
     expect(container.querySelector('.website-card__art img')).toHaveAttribute('src', pizzaFallbackFor(website.id).url)
-    expect(container.querySelector('.website-card__pizza-label')).toHaveTextContent('no thumbnail, so pizza')
+    expect(container.querySelector('.website-card__pizza-label')).toHaveTextContent("no thumbnail, so pizza :')")
   })
 
   it('assigns all twenty photos distinct saturated text colours', () => {

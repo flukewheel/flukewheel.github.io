@@ -67,7 +67,7 @@ test('pizza fallback labels use bold Arial and varied positions', async ({ page 
   const cards = page.locator('.card-carousel .website-card')
   await cards.first().scrollIntoViewIfNeeded()
   const labels = cards.locator('.website-card__pizza-label')
-  await expect(labels.first()).toHaveText('no thumbnail, so pizza')
+  await expect(labels.first()).toHaveText("no thumbnail, so pizza :')")
   const styles = await labels.first().evaluate((label) => {
     const style = getComputedStyle(label)
     return { family: style.fontFamily, weight: style.fontWeight, color: style.color }

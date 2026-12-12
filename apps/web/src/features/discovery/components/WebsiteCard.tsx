@@ -34,7 +34,7 @@ export function WebsiteCard({ website, imageOverlay = false }: WebsiteCardProps)
           src={hasThumbnail ? website.thumbnailUrl ?? undefined : pizza.url}
           width="640"
         />
-        {!hasThumbnail && <span className={`website-card__pizza-label${pizza.labelPosition === 'bottom-right' ? ' website-card__pizza-label--bottom-right' : ''}`} style={{ color: pizza.textColor }}>no thumbnail, so pizza</span>}
+        {!hasThumbnail && <span className={`website-card__pizza-label${pizza.labelPosition === 'bottom-right' ? ' website-card__pizza-label--bottom-right' : ''}`} style={{ color: pizza.textColor }}>no thumbnail, so pizza :')</span>}
       </div>
       <div className="website-card__body">
         {!imageOverlay && <div className="website-card__meta">
