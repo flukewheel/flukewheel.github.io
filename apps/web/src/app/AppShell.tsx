@@ -22,7 +22,9 @@ export function AppShell() {
   const { user, profile } = useAuth()
   const userId = user?.id
   const queryClient = useQueryClient()
-  const isViewer = useLocation().pathname.startsWith('/viewer/')
+  const pathname = useLocation().pathname
+  const isViewer = pathname.startsWith('/viewer/')
+  const hasPageGradient = ['/', '/settings', '/bookmarks', '/history', '/admin'].includes(pathname)
   const wheel = useWheelSpin()
 
   useEffect(() => { clearCallbackFlags() }, [])
@@ -54,7 +56,7 @@ export function AppShell() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${hasPageGradient ? ' app-shell--page-gradient' : ''}`}>
       <a className="skip-link" href="#main-content" onClick={skipToMain}>
         Skip to main content
       </a>

@@ -129,6 +129,10 @@ button:disabled {
   animation: shared-wheel-footer-clock 1.5s steps(1, end) infinite;
 }
 
+.app-shell--page-gradient {
+  background: linear-gradient(180deg, #14120f 0%, #0b0a09 55%, #000 100%);
+}
+
 @keyframes shared-wheel-footer-clock {
   0%, 100% { --spin-color: #ffea00; --spin-icon-filter: hue-rotate(0deg) saturate(6) brightness(0.32); --footer-font: "Footer Bitcount"; }
   8.333% { --spin-color: #00f054; --spin-icon-filter: hue-rotate(120deg) saturate(6) brightness(0.32); --footer-font: "Footer Hibur"; }
@@ -144,6 +148,14 @@ button:disabled {
   91.667% { --spin-color: #ff3d9a; --spin-icon-filter: hue-rotate(310deg) saturate(6) brightness(0.32); --footer-font: "Footer Special Elite"; }
 }
 
+.topbar__lens-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .topbar {
   position: sticky;
   z-index: 50;
@@ -153,8 +165,18 @@ button:disabled {
   align-items: center;
   min-height: 78px;
   padding: 0.75rem clamp(1rem, 2.8vw, 2.5rem);
-  border-bottom: 1px solid rgb(60 56 50 / 0.9);
-  background: rgb(20 18 15 / 0.92);
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  background: rgb(20 18 15 / 0.48);
+  -webkit-backdrop-filter: url("#topbar-liquid-glass") blur(4px) saturate(1.35);
+  backdrop-filter: url("#topbar-liquid-glass") blur(4px) saturate(1.35);
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.14), 0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+@supports not (backdrop-filter: url("#topbar-liquid-glass")) {
+  .topbar {
+    -webkit-backdrop-filter: blur(16px) saturate(1.35);
+    backdrop-filter: blur(16px) saturate(1.35);
+  }
 }
 
 .toolbar-error {
@@ -772,6 +794,7 @@ main:not(.viewer-shell) {
   margin-top: auto;
   padding: 2rem 1rem;
   border-top: 1px solid var(--line);
+  background: #000;
   color: var(--muted);
   font-size: 0.88rem;
 }
