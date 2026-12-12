@@ -801,7 +801,9 @@ const createMirror = (glass: HTMLElement, host: HTMLElement, pick: () => HTMLEle
     }
     const node = item as HTMLElement;
     if (node.nodeType !== 1 || SKIPPED.has(node.tagName) || node.hasAttribute('data-glass-lens')) return null;
-    if (node === glass) {
+    // Keep excluded overlays in the mirror's layout, but never capture their contents.
+    // A sticky header otherwise appears again inside its own refracted backdrop.
+    if (node === glass || node.hasAttribute('data-glass-exclude')) {
       const blank = node.cloneNode(false) as HTMLElement;
       blank.style.setProperty('visibility', 'hidden', 'important');
       pairs.set(node, blank);

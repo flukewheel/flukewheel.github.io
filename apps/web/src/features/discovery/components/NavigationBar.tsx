@@ -93,7 +93,7 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
 
   return (
     <>
-      {mobile ? <header className="topbar topbar--mobile" data-authenticated={Boolean(user)}>
+      {mobile ? <header className="topbar topbar--mobile" data-authenticated={Boolean(user)} data-glass-exclude="">
         <HeaderGlass />
         <WheelButton busy={wheel.bumping} onWheel={() => { setMobileMenuOpen(false); void wheel.bump() }} />
         <ReactionControls
@@ -118,7 +118,7 @@ export function NavigationBar({ onOpenAuth, wheel }: NavigationBarProps) {
             <ProfileMenu onMenuAction={() => setMobileMenuOpen(false)} onOpenAuth={onOpenAuth} />
           </div>}
         </div>
-      </header> : <header className="topbar" data-authenticated={Boolean(user)}>
+      </header> : <header className="topbar" data-authenticated={Boolean(user)} data-glass-exclude="">
         <HeaderGlass />
         <div className="topbar__side topbar__side--left">
           <Link aria-label="flukewheel home" className="wordmark" to={paths.home}>
