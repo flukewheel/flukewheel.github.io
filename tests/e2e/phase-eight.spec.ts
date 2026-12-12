@@ -29,19 +29,36 @@ test('a viewer route loads the external site without an extra step', async ({ pa
   await expect(page.getByRole('button', { name: 'Load this website' })).toHaveCount(0)
 })
 
-test('account entry explains the age limit before email or Google sign-up', async ({ page }) => {
+test('account entry offers sign-up and Google sign-in without an age checkbox', async ({ page }) => {
   await page.goto('/#/')
-  await page.getByRole('button', { name: 'Sign in with Google' }).click()
+  await page.locator('.auth-invitation').getByRole('button', { name: 'Log in / Sign up' }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toHaveAttribute('aria-modal', 'true')
-  await expect(dialog.getByRole('button', { name: 'Sign in with Google' })).toBeDisabled()
+  await expect(dialog.getByRole('button', { name: 'Sign in with Google' })).toBeEnabled()
   await dialog.getByRole('button', { name: 'Create an account' }).click()
   await expect(dialog.getByRole('heading', { name: 'Create your account' })).toBeVisible()
-  await expect(dialog.getByRole('button', { name: 'Sign up', exact: true })).toBeDisabled()
-  await expect(dialog.getByText('Children under 13 can browse without an account.')).toBeVisible()
-  await dialog.getByRole('checkbox', { name: /I am 13 or older/ }).check()
+  await expect(dialog.getByRole('checkbox')).toHaveCount(0)
   await expect(dialog.getByRole('button', { name: 'Sign up', exact: true })).toBeEnabled()
   await expect(dialog.getByRole('button', { name: 'Sign in with Google' })).toBeEnabled()
+})
+
+test('For you starts Google OAuth directly and its button matches the login corner radius', async ({ page }) => {
+  const handoffs: string[] = []
+  await page.goto('/#/')
+  const returnUrl = page.url()
+  await page.route('**/auth/v1/authorize**', async (route) => {
+    handoffs.push(route.request().url())
+    await route.fulfill({ status: 302, headers: { location: returnUrl } })
+  })
+  const invitation = page.locator('.auth-invitation')
+  const google = invitation.getByRole('button', { name: 'Sign in with Google' })
+  const login = invitation.getByRole('button', { name: 'Log in / Sign up' })
+  expect(await google.evaluate((button) => getComputedStyle(button).borderRadius)).toBe(await login.evaluate((button) => getComputedStyle(button).borderRadius))
+  await google.click()
+  await expect.poll(() => handoffs.length).toBe(1)
+  await expect(page).toHaveURL(returnUrl)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect(new URL(handoffs[0]).searchParams.get('provider')).toBe('google')
 })
 
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {

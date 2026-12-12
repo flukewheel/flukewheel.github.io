@@ -7,6 +7,7 @@ import { paths } from '../../app/paths'
 import { EmptyState } from '../../components/RouteState'
 import { GoogleSignInButton } from '../../components/GoogleSignInButton'
 import { catalogueAdapter } from '../../lib/adapters'
+import { authAdapter } from '../../lib/adapters/auth'
 import { getSupabaseClient } from '../../lib/supabase'
 import { useAuth } from '../auth/AuthProvider'
 import { WebsiteCard } from './components/WebsiteCard'
@@ -54,6 +55,8 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
   const [carouselPaused, setCarouselPaused] = useState(false)
   const [showAllCategories, setShowAllCategories] = useState(false)
   const [wheelAnger, setWheelAnger] = useState({ level: 0, trigger: 0, reacting: false })
+  const [googleBusy, setGoogleBusy] = useState(false)
+  const [googleError, setGoogleError] = useState<string | null>(null)
   const catalogue = useQuery({ queryKey: ['catalogue', 'recent'], queryFn: catalogueAdapter.listRecent })
   const categoryQuery = useQuery({ queryKey: ['categories'], queryFn: catalogueAdapter.listCategories })
   const selectedCategory = categoryQuery.data?.find((category) => category.id === state.selectedInterest)
@@ -125,6 +128,17 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
     setWheelAnger((current) => current.trigger === trigger ? { ...current, reacting: false } : current)
   }, [])
 
+  async function signInWithGoogle() {
+    if (googleBusy) return
+    setGoogleBusy(true)
+    setGoogleError(null)
+    try { await authAdapter.signInWithGoogle() }
+    catch (cause) {
+      setGoogleError(cause instanceof Error ? cause.message : 'Google sign-in could not start.')
+      setGoogleBusy(false)
+    }
+  }
+
   return (
     <main className="discovery-home" id="main-content">
       <section aria-labelledby="welcome-heading" className="welcome-section">
@@ -181,7 +195,8 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
             <div><h3>Make every spin a little more yours.</h3><p>Choose interests, remember great finds and shape your future discoveries while keeping the surprises.</p></div>
             <div className="auth-invitation__actions">
               <button className="primary-button" onClick={onOpenAuth} type="button"><LogIn aria-hidden="true" /> Log in / Sign up</button>
-              <GoogleSignInButton onClick={onOpenAuth} />
+              <GoogleSignInButton disabled={googleBusy} onClick={() => void signInWithGoogle()} />
+              {googleError && <p className="auth-feedback auth-feedback--error" role="alert">{googleError}</p>}
             </div>
           </div>
         )}

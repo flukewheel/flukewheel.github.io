@@ -17,7 +17,6 @@ test('local account keeps a guest bookmark on the original website after sign-in
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill(password)
-  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   await page.getByRole('button', { name: 'Not now' }).click()
@@ -164,7 +163,6 @@ test('local password recovery returns to the static app entry', async ({ page, r
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill(password)
-  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   await page.getByRole('button', { name: 'Not now' }).click()
@@ -215,7 +213,6 @@ test('email token callback restores the viewer across tabs and completes the pro
   await page.getByRole('textbox', { name: 'Email address' }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill('FlukewheelTestPassword42!')
   const signupResponse = page.waitForResponse((response) => response.url().includes('/auth/v1/signup') && response.ok())
-  await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
   await page.getByRole('button', { name: 'Sign up', exact: true }).click()
   const { access_token, refresh_token } = await (await signupResponse).json() as { access_token: string; refresh_token: string }
   await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
@@ -253,7 +250,6 @@ test('new accounts complete a unique username without losing their discovery', a
     await page.getByRole('button', { name: 'Create an account' }).click()
     await page.getByRole('textbox', { name: 'Email address' }).fill(email)
     await page.getByLabel('Password', { exact: true }).fill(password)
-    await page.getByRole('checkbox', { name: /I am 13 or older/ }).check()
     await page.getByRole('button', { name: 'Sign up', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Choose a username' })).toBeVisible()
   }

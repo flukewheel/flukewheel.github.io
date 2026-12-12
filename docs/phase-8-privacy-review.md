@@ -1,6 +1,6 @@
 # Phase 8 technical privacy review
 
-This is an implementation inventory for the project owner. It does not establish Flukewheel's legal bases, retention schedule or a complete cookie consent policy. On 6 December the owner said the site is suitable for children and chose guest browsing for under-13s. The owner supplied Shaun Schwegler and flukewheel@gmail.com as the publishable controller name and privacy contact.
+This is an implementation inventory for the project owner. It does not establish Flukewheel's legal bases, retention schedule or a complete cookie consent policy. On 6 December the owner said the site is suitable for children and chose guest browsing for under-13s; on 12 December the owner changed the policy to allow under-13 accounts and removed the self-declaration. The owner supplied Shaun Schwegler and flukewheel@gmail.com as the publishable controller name and privacy contact.
 
 ## Data currently used
 
@@ -39,6 +39,6 @@ The [ICO consent guidance](https://ico.org.uk/for-organisations/direct-marketing
 1. Lawful basis for each purpose, recipients/processors and any international transfer information. The controller name and contact are recorded in the [working notice](phase-8-privacy-notice-draft.md).
 2. Retention periods or criteria for accounts, guest suggestions, moderation and operational records, plus a deletion schedule where appropriate.
 3. Cookie and similar-technology audit of Supabase Auth, Google sign-in and a representative set of embedded sites; then the applicable consent and disclosure flow.
-4. Age assurance for the under-13 guest-only policy. The current sign-up interface uses self-declaration, which cannot verify age or stop direct API calls.
+4. Age assurance, lawful bases, child-readable information and any required parent or guardian authorisation for under-13 accounts. The sign-up interface now has no age check or authorisation flow.
 
 The [ICO privacy information guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/) calls for the controller's identity, purposes, lawful basis, recipients, retention periods or criteria, and rights information. Its [storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/) leaves the specific retention period to the organisation to justify. This review records the implementation facts so those decisions can be made without guessing.

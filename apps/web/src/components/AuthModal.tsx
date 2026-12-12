@@ -28,7 +28,6 @@ export function AuthModal({ open, onClose, onAuthenticated, initialError, initia
   const [mode, setMode] = useState<Mode>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [ageConfirmed, setAgeConfirmed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(initialError ?? null)
@@ -59,7 +58,6 @@ export function AuthModal({ open, onClose, onAuthenticated, initialError, initia
         await authAdapter.signIn(email.trim(), password)
         onAuthenticated()
       } else if (mode === 'signup') {
-        if (!ageConfirmed) throw new Error('Accounts are for people aged 13 or older. You can browse without an account.')
         const signedIn = await authAdapter.signUp(email.trim(), password)
         if (signedIn) onAuthenticated()
         else setMessage('Check your email to confirm your account, then return to sign in.')
@@ -78,7 +76,6 @@ export function AuthModal({ open, onClose, onAuthenticated, initialError, initia
   }
 
   async function google() {
-    if (!ageConfirmed) { setError('Accounts are for people aged 13 or older. You can browse without an account.'); return }
     setBusy(true)
     setError(null)
     try { await authAdapter.signInWithGoogle() }
@@ -125,22 +122,15 @@ export function AuthModal({ open, onClose, onAuthenticated, initialError, initia
               <input autoComplete={mode === 'login' ? 'current-password' : 'new-password'} minLength={6} onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
             </label>
           )}
-          {mode === 'signup' && (
-            <label className="interest-choice">
-              <input checked={ageConfirmed} onChange={(event) => setAgeConfirmed(event.target.checked)} required type="checkbox" />
-              <span>I am 13 or older. Children under 13 can browse without an account.</span>
-            </label>
-          )}
           {error && <p className="auth-feedback auth-feedback--error" role="alert">{error}</p>}
           {message && <p className="auth-feedback" role="status">{message}</p>}
-          <button className="primary-button" disabled={busy || mode === 'signup' && !ageConfirmed} type="submit">
+          <button className="primary-button" disabled={busy} type="submit">
             {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : mode === 'signup' ? 'Sign up' : mode === 'reset' ? 'Send reset link' : 'Save new password'}
           </button>
         </form>
         {(mode === 'login' || mode === 'signup') && (
           <div className="auth-modal__alternatives">
-            {mode === 'login' && <label className="interest-choice"><input checked={ageConfirmed} onChange={(event) => setAgeConfirmed(event.target.checked)} type="checkbox" /><span>I am 13 or older to use an account.</span></label>}
-            <GoogleSignInButton disabled={busy || !ageConfirmed} onClick={() => void google()} />
+            <GoogleSignInButton disabled={busy} onClick={() => void google()} />
             <button className="text-button" onClick={() => changeMode(mode === 'login' ? 'signup' : 'login')} type="button">
               {mode === 'login' ? 'Create an account' : 'Already have an account? Log in'}
             </button>

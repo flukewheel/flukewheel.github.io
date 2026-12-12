@@ -22,7 +22,7 @@ Members can export their profile, interests, reactions, bookmarks, discovery his
 
 ## Required decisions before publication
 
-1. The owner chose guest browsing for under-13s and accounts for ages 13+. The UI now says this and asks for a self-declaration before sign-up or Google entry. Determine proportionate age assurance before publishing a claim that accounts cannot be created by under-13s; the public Auth API does not verify age.
+1. The owner now allows under-13 account creation and has removed the 13+ self-declaration. Decide what age assurance and child-readable information are proportionate, choose the lawful basis for each account purpose, and determine whether parent or guardian authorisation is required. No such authorisation flow is currently implemented.
 2. Choose and document a lawful basis for each purpose: account operation, saved activity, optional personalisation, suggestions/moderation and service security. Do not assume that a child's click on the personalisation setting settles every legal requirement.
 3. Set justified retention periods or criteria for active and inactive accounts, guest/member suggestions, moderation records, quota counters, provider logs and backups. Implement deletions where required and verify provider settings. The quota cleanup currently removes counters more than two days old; other periods have not been set.
 4. Verify processor/recipient and international-transfer details for Supabase, Google sign-in and any other production provider. Check which third-party storage technologies are actually used by embedded sites and what information/consent choices are required before loading.
