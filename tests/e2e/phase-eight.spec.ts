@@ -81,7 +81,7 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   const spin = page.getByRole('region', { name: 'Spin the Wheel!' })
   const recent = page.getByRole('region', { name: 'Recently added' })
   await expect(spin).toBeVisible()
-  await expect(spin.getByText('Tap the wheel and be a frontiersman! Just do it you wuss!')).toBeVisible()
+  await expect(spin.getByText('Tap the wheel and be a frontiersman. Just do it you f*king wuss.')).toBeVisible()
   await expect(welcome.getByText('the web never got smaller or less interesting, we just became held down by the Commerce of Things.')).toBeVisible()
   const positions = await Promise.all([welcome, spin, recent].map(async (section) => (await section.boundingBox())!.y))
   expect(positions).toEqual([...positions].sort((a, b) => a - b))

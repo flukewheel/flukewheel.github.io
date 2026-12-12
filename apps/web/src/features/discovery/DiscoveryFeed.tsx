@@ -154,7 +154,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <AsciiSea />
         <div className="spin-section__copy">
           <h2 id="spin-heading">Spin the Wheel!</h2>
-          <p><span>Tap the wheel and be a frontiersman! Just do it you wuss!</span></p>
+          <p><span>Tap the wheel and be a frontiersman. Just do it you f*king wuss.</span></p>
         </div>
         <ArrowRight aria-hidden="true" className="spin-section__arrow" />
         <WheelButton anger={wheelAnger} busy={spinBusy} label="Spin the Wheel" onAngerComplete={finishWheelAnger} onWheel={() => { setWheelAnger({ level: 0, trigger: 0, reacting: false }); onSpin() }} />
