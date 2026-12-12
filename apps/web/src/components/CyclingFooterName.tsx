@@ -29,7 +29,7 @@ export function CyclingFooterName() {
       if (!active) return
       timer = window.setInterval(() => {
         if (!document.hidden) setFontIndex((index) => (index + 1) % footerFonts.length)
-      }, 1350)
+      }, 1350 / 4)
     }
     if (document.fonts?.load) {
       void Promise.allSettled(footerFonts.map((font) => document.fonts.load(`1em "${font}"`))).then(start)
