@@ -772,8 +772,7 @@ main:not(.viewer-shell) {
 }
 
 .site-footer svg { width: 0.92rem; height: 0.92rem; color: var(--brand); }
-.site-footer a { color: var(--brand); text-decoration: underline; text-underline-offset: 0.15em; }
-.site-footer__name { display: inline-block; min-width: 9.5rem; text-align: center; white-space: nowrap; }
+.site-footer a { color: var(--brand); text-decoration: underline; text-underline-offset: 0.15em; white-space: nowrap; }
 
 .loading-wheel {
   display: grid;
@@ -1040,7 +1039,6 @@ main:not(.viewer-shell) {
     0 0 var(--category-glow-mid) color-mix(in srgb, var(--category-hover) 60%, transparent),
     0 0 var(--category-glow-far) color-mix(in srgb, var(--category-hover) 32%, transparent),
     0 0 var(--category-glow-reach) color-mix(in srgb, var(--category-hover) 14%, transparent);
-  font-family: "Space Mono Local", monospace;
 }
 
 .category-card:hover .category-card__number,

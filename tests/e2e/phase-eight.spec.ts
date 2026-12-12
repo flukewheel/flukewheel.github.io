@@ -83,7 +83,7 @@ test('pizza fallback labels use bold Arial and varied positions', async ({ page 
   expect(labelBounds.y).toBeGreaterThan(actionBounds.y + actionBounds.height)
 })
 
-test('category tabs invert to their own glowing colours and switch to the intro font on hover', async ({ page }, testInfo) => {
+test('category tabs keep their font while glowing in opposite colours on hover', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile', 'Mouse hover is a desktop interaction.')
   await page.goto('/#/')
   const categories = page.locator('.category-card')
@@ -91,7 +91,7 @@ test('category tabs invert to their own glowing colours and switch to the intro 
   const second = categories.nth(1)
   const original = await first.evaluate((card) => ({ background: getComputedStyle(card).backgroundColor, font: getComputedStyle(card).fontFamily }))
   await first.hover()
-  await expect.poll(() => first.evaluate((card) => getComputedStyle(card).fontFamily)).toContain('Space Mono Local')
+  expect(await first.evaluate((card) => getComputedStyle(card).fontFamily)).toBe(original.font)
   await expect.poll(() => first.evaluate((card) => getComputedStyle(card).backgroundColor)).not.toBe(original.background)
   const hovered = await first.evaluate((card) => ({
     background: getComputedStyle(card).backgroundColor,
@@ -101,7 +101,7 @@ test('category tabs invert to their own glowing colours and switch to the intro 
   expect(hovered.shadow).not.toBe('none')
   expect(hovered.copy).toBe('rgb(11, 9, 8)')
   await second.hover()
-  await expect.poll(() => second.evaluate((card) => getComputedStyle(card).fontFamily)).toContain('Space Mono Local')
+  expect(await second.evaluate((card) => getComputedStyle(card).fontFamily)).toBe(original.font)
   expect(await second.evaluate((card) => getComputedStyle(card).backgroundColor)).not.toBe(hovered.background)
 })
 
@@ -112,19 +112,29 @@ test('footer name cycles through every supplied font while the intro stays uncha
   await expect(page.getByRole('link', { name: 'Shaun Schwegler' })).toHaveAttribute('href', 'https://shaunschwegler.github.io/')
   await expect(page.locator('.welcome-section__serendipity')).toHaveCount(0)
   await expect(page.locator('.welcome-section__copy p').first()).toContainText('experience with serendipity, tailored to you')
-  const seen = await name.evaluate(async (element) => {
-    const families = new Set<string>()
+  const samples = await name.evaluate(async (element) => {
+    const by = element.closest('.site-footer')!.querySelector('.site-footer__by')!
+    const link = element.closest('a')!
+    const families = new Map<string, { gap: number; width: number }>()
     const started = performance.now()
     while (families.size < 6 && performance.now() - started < 12_000) {
-      families.add(getComputedStyle(element).fontFamily.split(',')[0].replaceAll('"', ''))
+      const family = getComputedStyle(element).fontFamily.split(',')[0].replaceAll('"', '')
+      const byBounds = by.getBoundingClientRect()
+      const linkBounds = link.getBoundingClientRect()
+      families.set(family, { gap: linkBounds.left - byBounds.right, width: linkBounds.width })
       await new Promise((resolve) => setTimeout(resolve, 90))
     }
     return [...families]
   })
+  const seen = samples.map(([family]) => family)
   expect(seen).toEqual(expect.arrayContaining([
     'Footer Bitcount', 'Footer Hibur', 'Footer Mouse Memoirs',
     'Footer Playfair', 'Footer Rock Salt', 'Footer Special Elite',
   ]))
+  const gaps = samples.map(([, dimensions]) => dimensions.gap)
+  const widths = samples.map(([, dimensions]) => dimensions.width)
+  expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(1)
+  expect(Math.max(...widths) - Math.min(...widths)).toBeGreaterThan(20)
 })
 
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {

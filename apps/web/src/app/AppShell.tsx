@@ -65,7 +65,10 @@ export function AppShell() {
       </Suspense>
       {!isViewer && (
         <footer className="site-footer">
-          made with <Heart aria-label="love" fill="currentColor" /> by <a href="https://shaunschwegler.github.io/"><CyclingFooterName /></a>
+          <span>made with</span>
+          <Heart aria-label="love" fill="currentColor" />
+          <span className="site-footer__by">by</span>
+          <a href="https://shaunschwegler.github.io/"><CyclingFooterName /></a>
         </footer>
       )}
       {authOpen && <AuthModal initialError={callbackError} initialMode={recoveryMode ? 'new-password' : 'login'} onAuthenticated={() => { setAuthOpen(false); setRecoveryMode(false) }} onClose={cancelAuth} open />}
