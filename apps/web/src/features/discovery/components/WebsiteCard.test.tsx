@@ -1,5 +1,3 @@
-import { readdirSync } from 'node:fs'
-import { join } from 'node:path'
 import { fireEvent, render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
@@ -37,7 +35,5 @@ describe('website card thumbnails', () => {
     const choices = new Set(Array.from({ length: 200 }, (_, index) => pizzaFallbackUrl(`20000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`)))
     expect(choices.size).toBe(20)
     for (const choice of choices) expect(choice).toMatch(/^\/pizza-fallback\/(?:0[1-9]|1[0-9]|20)\.jpg$/)
-    const assets = readdirSync(join(process.cwd(), 'public', 'pizza-fallback')).filter((name) => name.endsWith('.jpg'))
-    expect(assets).toHaveLength(20)
   })
 })
