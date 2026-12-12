@@ -11,5 +11,9 @@ export function pizzaFallbackFor(websiteId: string) {
   for (const character of websiteId) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0
   const index = hash % pizzaTextColors.length
   const photo = String(index + 1).padStart(2, '0')
-  return { url: `${import.meta.env.BASE_URL}pizza-fallback/${photo}.jpg`, textColor: pizzaTextColors[index] }
+  return {
+    url: `${import.meta.env.BASE_URL}pizza-fallback/${photo}.jpg`,
+    textColor: pizzaTextColors[index],
+    labelPosition: index % 2 === 0 ? 'top-left' : 'bottom-right',
+  }
 }

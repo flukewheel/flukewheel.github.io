@@ -61,7 +61,7 @@ test('For you starts Google OAuth directly and its button matches the login corn
   expect(new URL(handoffs[0]).searchParams.get('provider')).toBe('google')
 })
 
-test('pizza fallback labels use bold Arial and varied colours', async ({ page }) => {
+test('pizza fallback labels use bold Arial and varied positions', async ({ page }) => {
   await page.route(/\/thumbnails\//, (route) => route.abort())
   await page.goto('/#/')
   const cards = page.locator('.card-carousel .website-card')
@@ -76,6 +76,11 @@ test('pizza fallback labels use bold Arial and varied colours', async ({ page })
   expect(styles.weight).toBe('700')
   expect(styles.color).toMatch(/^rgb\(/)
   await expect(cards.first().locator('.website-card__art img')).toHaveAttribute('src', /\/pizza-fallback\/\d{2}\.jpg$/)
+  const bottomRight = cards.locator('.website-card__pizza-label--bottom-right').first()
+  await expect(bottomRight).toBeVisible()
+  const labelBounds = (await bottomRight.boundingBox())!
+  const actionBounds = (await bottomRight.locator('xpath=ancestor::article').locator('.card-link').boundingBox())!
+  expect(labelBounds.y).toBeGreaterThan(actionBounds.y + actionBounds.height)
 })
 
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {

@@ -731,7 +731,7 @@ main:not(.viewer-shell) {
 
 .website-card__pizza-label {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 0.65rem;
   left: 0.7rem;
   max-width: calc(100% - 1.4rem);
@@ -742,6 +742,14 @@ main:not(.viewer-shell) {
   -webkit-text-stroke: 1px #000;
   paint-order: stroke fill;
   text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
+}
+
+.website-card__pizza-label--bottom-right {
+  top: auto;
+  right: 0.7rem;
+  bottom: 0.65rem;
+  left: auto;
+  text-align: right;
 }
 
 .site-footer {
@@ -856,6 +864,10 @@ main:not(.viewer-shell) {
   gap: 0.45rem;
   background: linear-gradient(transparent 35%, rgb(0 0 0 / 0.3));
   padding: 1rem;
+}
+
+.website-card--image-overlay.website-card--pizza-bottom-right .website-card__body {
+  padding-bottom: 3.25rem;
 }
 
 .website-card--image-overlay h3 { margin: 0; color: white; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 400; line-height: 1.35; }

@@ -38,10 +38,19 @@ describe('website card thumbnails', () => {
   it('assigns all twenty photos distinct saturated text colours', () => {
     const choices = new Map(Array.from({ length: 200 }, (_, index) => {
       const pizza = pizzaFallbackFor(`20000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`)
-      return [pizza.url, pizza.textColor]
+      return [pizza.url, { color: pizza.textColor, position: pizza.labelPosition }]
     }))
     expect(choices.size).toBe(20)
-    expect(new Set(choices.values()).size).toBe(20)
+    expect(new Set([...choices.values()].map((choice) => choice.color)).size).toBe(20)
+    expect([...choices.values()].filter((choice) => choice.position === 'top-left')).toHaveLength(10)
+    expect([...choices.values()].filter((choice) => choice.position === 'bottom-right')).toHaveLength(10)
     for (const choice of choices.keys()) expect(choice).toMatch(/^\/pizza-fallback\/(?:0[1-9]|1[0-9]|20)\.jpg$/)
+  })
+
+  it('marks bottom-right pizza cards so the card action can move clear of the label', () => {
+    const id = Array.from({ length: 20 }, (_, index) => `site-${index}`).find((candidate) => pizzaFallbackFor(candidate).labelPosition === 'bottom-right')!
+    const { container } = render(<MemoryRouter><WebsiteCard imageOverlay website={{ ...website, id }} /></MemoryRouter>)
+    expect(container.querySelector('.website-card')).toHaveClass('website-card--pizza-bottom-right')
+    expect(container.querySelector('.website-card__pizza-label')).toHaveClass('website-card__pizza-label--bottom-right')
   })
 })
