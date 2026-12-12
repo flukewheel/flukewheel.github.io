@@ -28,10 +28,11 @@ function HeaderGlass() {
         height="100%"
         borderRadius={0}
         borderWidth={0.12}
-        blur={10}
-        backgroundOpacity={0.18}
-        saturation={1.55}
-        distortionScale={-220}
+        blur={30}
+        opacity={0}
+        backgroundOpacity={0.5}
+        saturation={2.3}
+        distortionScale={40}
       />
     </div>
   )
