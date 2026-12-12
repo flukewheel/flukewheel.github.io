@@ -105,6 +105,26 @@ test('category tabs invert to their own glowing colours and switch to the intro 
   expect(await second.evaluate((card) => getComputedStyle(card).backgroundColor)).not.toBe(hovered.background)
 })
 
+test('serendipity cycles through every supplied homepage font', async ({ page }) => {
+  await page.goto('/#/')
+  const word = page.locator('.welcome-section__serendipity')
+  await expect(word).toHaveText('serendipity')
+  await expect(page.locator('.welcome-section__copy p').first()).toContainText('experience with serendipity, tailored to you')
+  const seen = await word.evaluate(async (element) => {
+    const families = new Set<string>()
+    const started = performance.now()
+    while (families.size < 6 && performance.now() - started < 12_000) {
+      families.add(getComputedStyle(element).fontFamily.split(',')[0].replaceAll('"', ''))
+      await new Promise((resolve) => setTimeout(resolve, 90))
+    }
+    return [...families]
+  })
+  expect(seen).toEqual(expect.arrayContaining([
+    'Serendipity Bitcount', 'Serendipity Hibur', 'Serendipity Mouse Memoirs',
+    'Serendipity Playfair', 'Serendipity Rock Salt', 'Serendipity Special Elite',
+  ]))
+})
+
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {
   await page.route('**/functions/v1/bump-website', async (route) => {
     const requestId = route.request().postDataJSON().request_id as string

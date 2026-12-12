@@ -24,6 +24,13 @@
   font-weight: 400;
 }
 
+@font-face { font-family: "Serendipity Bitcount"; src: url("../../../fonts/BitcountGridSingleInk-VariableFont-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Serendipity Hibur"; src: url("../../../fonts/HiburMono-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Serendipity Mouse Memoirs"; src: url("../../../fonts/MouseMemoirs-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Serendipity Playfair"; src: url("../../../fonts/PlayfairDisplay-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Serendipity Rock Salt"; src: url("../../../fonts/RockSalt-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "Serendipity Special Elite"; src: url("../../../fonts/SpecialElite-A.ttf") format("truetype"); font-display: swap; font-weight: 400; }
+
 :root {
   font-family: "Open Sans Local", "Segoe UI", sans-serif;
   color: #f8f4ec;
