@@ -83,6 +83,28 @@ test('pizza fallback labels use bold Arial and varied positions', async ({ page 
   expect(labelBounds.y).toBeGreaterThan(actionBounds.y + actionBounds.height)
 })
 
+test('category tabs invert to their own glowing colours and switch to the intro font on hover', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Mouse hover is a desktop interaction.')
+  await page.goto('/#/')
+  const categories = page.locator('.category-card')
+  const first = categories.first()
+  const second = categories.nth(1)
+  const original = await first.evaluate((card) => ({ background: getComputedStyle(card).backgroundColor, font: getComputedStyle(card).fontFamily }))
+  await first.hover()
+  await expect.poll(() => first.evaluate((card) => getComputedStyle(card).fontFamily)).toContain('Space Mono Local')
+  await expect.poll(() => first.evaluate((card) => getComputedStyle(card).backgroundColor)).not.toBe(original.background)
+  const hovered = await first.evaluate((card) => ({
+    background: getComputedStyle(card).backgroundColor,
+    shadow: getComputedStyle(card).boxShadow,
+    copy: getComputedStyle(card.querySelector('small')!).color,
+  }))
+  expect(hovered.shadow).not.toBe('none')
+  expect(hovered.copy).toBe('rgb(11, 9, 8)')
+  await second.hover()
+  await expect.poll(() => second.evaluate((card) => getComputedStyle(card).fontFamily)).toContain('Space Mono Local')
+  expect(await second.evaluate((card) => getComputedStyle(card).backgroundColor)).not.toBe(hovered.background)
+})
+
 test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {
   await page.route('**/functions/v1/bump-website', async (route) => {
     const requestId = route.request().postDataJSON().request_id as string

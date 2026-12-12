@@ -993,6 +993,10 @@ main:not(.viewer-shell) {
 }
 
 .category-card {
+  --category-glow-near: 1.2rem;
+  --category-glow-mid: 3rem;
+  --category-glow-far: 5.5rem;
+  --category-glow-reach: 9rem;
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1007,6 +1011,7 @@ main:not(.viewer-shell) {
   text-align: left;
   cursor: pointer;
   text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
 }
 
 .category-card::before {
@@ -1017,8 +1022,26 @@ main:not(.viewer-shell) {
   content: "";
 }
 
-.category-card:hover {
-  border-color: var(--category-accent);
+.category-card:hover,
+.category-card:focus-visible {
+  border-color: var(--category-hover);
+  background: var(--category-hover);
+  color: #0b0908;
+  box-shadow:
+    0 0 var(--category-glow-near) color-mix(in srgb, var(--category-hover) 85%, transparent),
+    0 0 var(--category-glow-mid) color-mix(in srgb, var(--category-hover) 60%, transparent),
+    0 0 var(--category-glow-far) color-mix(in srgb, var(--category-hover) 32%, transparent),
+    0 0 var(--category-glow-reach) color-mix(in srgb, var(--category-hover) 14%, transparent);
+  font-family: "Space Mono Local", monospace;
+}
+
+.category-card:hover .category-card__number,
+.category-card:hover small,
+.category-card:hover svg,
+.category-card:focus-visible .category-card__number,
+.category-card:focus-visible small,
+.category-card:focus-visible svg {
+  color: #0b0908;
 }
 
 .category-card__number {

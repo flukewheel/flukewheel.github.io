@@ -209,7 +209,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         {categoryQuery.isSuccess && categoryQuery.data.length === 0 && <EmptyState><p>No categories are available yet.</p></EmptyState>}
         {categoryQuery.isSuccess && categoryQuery.data.length > 0 && <>
           <div className="category-grid" id="home-category-grid">{(showAllCategories ? categoryQuery.data : categoryQuery.data.slice(0, 6)).map((category, index) => (
-          <Link className="category-card" key={category.id} onClick={() => dispatch({ type: 'interest-selected', interestId: category.id })} style={{ '--category-accent': `hsl(${(28 + index * 18) % 360} 80% 66%)` } as CSSProperties} to={paths.category(category.id)}>
+          <Link className="category-card" key={category.id} onClick={() => dispatch({ type: 'interest-selected', interestId: category.id })} style={{ '--category-accent': `hsl(${(28 + index * 18) % 360} 80% 66%)`, '--category-hover': `hsl(${(208 + index * 18) % 360} 100% 70%)` } as CSSProperties} to={paths.category(category.id)}>
             <span className="category-card__number">{String(index + 1).padStart(2, '0')}</span>
             <span><strong>{category.name}</strong><small>{category.description}</small></span>
             <ArrowRight aria-hidden="true" />
