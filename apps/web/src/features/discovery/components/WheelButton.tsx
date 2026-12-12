@@ -41,9 +41,7 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger, onAngerComp
     const shake = reducedMotion ? 0 : 1.5 + level * 2
     const redGlow = `0 0 ${(14 + level * 4) / scale}px rgb(255 50 50 / 0.9), 0 0 ${(50 + level * 7) / scale}px rgb(190 0 0 / 0.55), 0 0 ${(80 + level * 9) / scale}px rgb(120 0 0 / 0.3)`
 
-    button.style.setProperty('animation-play-state', 'paused')
     button.style.setProperty('box-shadow', 'none', 'important')
-    image.style.setProperty('animation-play-state', 'paused')
     image.style.setProperty('filter', level >= 8 ? 'grayscale(1) brightness(0) invert(1)' : 'grayscale(1) brightness(0.2)', 'important')
 
     const shakeFrames: Keyframe[] = []
@@ -69,9 +67,7 @@ export function WheelButton({ busy, onWheel, label = 'Wheel', anger, onAngerComp
 
     let active = true
     const restore = () => {
-      button.style.removeProperty('animation-play-state')
       button.style.removeProperty('box-shadow')
-      image.style.removeProperty('animation-play-state')
       image.style.removeProperty('filter')
     }
     void Promise.all([wheelAnimation.finished, redAnimation.finished]).then(() => {

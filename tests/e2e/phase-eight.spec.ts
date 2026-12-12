@@ -122,7 +122,7 @@ test('footer name cycles through every supplied font while the intro stays uncha
       const byBounds = by.getBoundingClientRect()
       const linkBounds = link.getBoundingClientRect()
       families.set(family, { gap: linkBounds.left - byBounds.right, width: linkBounds.width })
-      await new Promise((resolve) => setTimeout(resolve, 90))
+      await new Promise((resolve) => setTimeout(resolve, 20))
     }
     return [...families]
   })
@@ -137,7 +137,7 @@ test('footer name cycles through every supplied font while the intro stays uncha
   expect(Math.max(...widths) - Math.min(...widths)).toBeGreaterThan(20)
 })
 
-test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }) => {
+test('home Spin the Wheel callout sits between welcome and recent and opens a discovery', async ({ page }, testInfo) => {
   await page.route('**/functions/v1/bump-website', async (route) => {
     const requestId = route.request().postDataJSON().request_id as string
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
@@ -204,36 +204,45 @@ test('home Spin the Wheel callout sits between welcome and recent and opens a di
   await expect(largeWheel).not.toHaveAttribute('title')
   const motion = await spin.evaluate((section) => ({
     arrow: getComputedStyle(section.querySelector('.spin-section__arrow')!).animationDuration,
-    wheel: getComputedStyle(section.querySelector('.wheel-button')!).animationDuration,
-    icon: getComputedStyle(section.querySelector('.wheel-button__icon')!).animationDuration,
+    clock: getComputedStyle(section.closest('.app-shell')!).animationDuration,
+    wheel: getComputedStyle(section.querySelector('.wheel-button')!).animationName,
+    icon: getComputedStyle(section.querySelector('.wheel-button__icon')!).animationName,
+    clockCount: section.closest('.app-shell')!.getAnimations().length,
     radius: getComputedStyle(section.querySelector('.wheel-button')!).borderRadius,
     transform: getComputedStyle(section.querySelector('.wheel-button')!).transform,
   }))
-  expect(motion).toEqual({ arrow: '4s', wheel: '0.5s', icon: '0.5s', radius: '50%', transform: 'none' })
+  expect(motion).toEqual({ arrow: '4s', clock: '1.5s', wheel: 'none', icon: 'none', clockCount: 1, radius: '50%', transform: 'none' })
   const palette = await largeWheel.evaluate((button) => {
     const icon = button.querySelector('.wheel-button__icon')!
-    const shellAnimation = button.getAnimations()[0]
-    const iconAnimation = icon.getAnimations()[0]
-    shellAnimation.pause()
-    iconAnimation.pause()
-    return [0, 125, 250, 375].map((time) => {
-      shellAnimation.currentTime = time
-      iconAnimation.currentTime = time
-      return [getComputedStyle(button).backgroundColor, getComputedStyle(icon).filter, getComputedStyle(button).boxShadow]
+    const clock = button.closest('.app-shell')!.getAnimations()[0]
+    clock.pause()
+    return Array.from({ length: 12 }, (_, step) => {
+      clock.currentTime = step * 125 + 2
+      return [
+        getComputedStyle(button).backgroundColor,
+        getComputedStyle(icon).filter,
+        getComputedStyle(button).boxShadow,
+        getComputedStyle(document.querySelector('.site-footer__name')!).fontFamily,
+      ]
     })
   })
-  expect(palette.map(([background]) => background)).toEqual([
+  const wheelColors = [
     'rgb(255, 234, 0)', 'rgb(0, 240, 84)', 'rgb(0, 217, 255)', 'rgb(255, 61, 154)',
-  ])
+  ]
+  expect(palette.map(([background]) => background)).toEqual([...wheelColors, ...wheelColors, ...wheelColors])
   expect(new Set(palette.map(([, filter]) => filter)).size).toBe(4)
-  for (const [background, , shadow] of palette) {
-    const [red, green, blue] = background.match(/\d+/g)!
-    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.85)`)
-    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.6)`)
-    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.32)`)
-    expect(shadow).toContain(`rgba(${red}, ${green}, ${blue}, 0.14)`)
+  expect(new Set(palette.map(([, , shadow]) => shadow)).size).toBe(4)
+  expect(palette.every(([, , shadow]) => shadow !== 'none')).toBe(true)
+  expect(palette.map(([, , , font]) => font)).toEqual([
+    ...['Bitcount', 'Hibur', 'Mouse Memoirs', 'Playfair', 'Rock Salt', 'Special Elite'],
+    ...['Bitcount', 'Hibur', 'Mouse Memoirs', 'Playfair', 'Rock Salt', 'Special Elite'],
+  ].map((font) => `"Footer ${font}", monospace`))
+  if (testInfo.project.name === 'chromium') {
+    await largeWheel.hover()
+    expect(await largeWheel.evaluate((button) => getComputedStyle(button).backgroundColor)).toBe(wheelColors[3])
+    await page.mouse.move(0, 0)
   }
-  await page.addStyleTag({ content: '.spin-section__arrow, .spin-section .wheel-button { animation: none !important; }' })
+  await page.addStyleTag({ content: '.spin-section__arrow, .app-shell { animation: none !important; }' })
   const [sectionBox, textBox, arrowBox, wheelBox] = await Promise.all([
     spin, spin.locator('.spin-section__copy'), spin.locator('.spin-section__arrow'), largeWheel,
   ].map(async (element) => (await element.boundingBox())!))
