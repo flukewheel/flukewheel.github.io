@@ -13,6 +13,8 @@ This is an implementation inventory for the project owner. It does not establish
 | Discovery quota counters | Limit costly requests | Member counters use verified Auth IDs; guest Bump calls share one counter. The daily cleanup removes counters older than two days. No guest IP is stored by this code. |
 | Browser session state | Restore interest, recent discovery IDs, scroll position and pending sign-in action | Primarily `sessionStorage`, which is scoped to the tab session. A cross-tab Auth return route is placed in `localStorage` and ignored after one hour. Supabase Auth also persists its session in browser storage. |
 
+On 18 December 2026, the linked hosted database contained one guest suggestion dated 3 December. This confirms the open retention question affects live data. The repository's existing cleanup covers discovery counters but does not establish a general purge for guest suggestions or moderation events. A period and rationale must be chosen before adding a timed job.
+
 The app does not load an analytics SDK or deliberately set a first-party tracking cookie in its source. Account and activity data are processed by Supabase as the backend; Google receives information during Google OAuth. A loaded external website receives the browser connection and may use storage or cookies. The owner's description that data is used only “internally” should not be published as a claim that no other provider receives data.
 
 In one headless guest sample on 8 November 2026, the published homepage and a recently added site's viewer produced no cookies visible to that Chromium context; the viewer did request `picturesofwalls.com`. This is a single-site sample under one browser configuration and cannot establish behavior for every catalogue site or browser.

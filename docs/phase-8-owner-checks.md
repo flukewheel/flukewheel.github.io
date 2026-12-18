@@ -1,6 +1,6 @@
 # Phase 8 owner checks
 
-The engineering and automated checks are recorded in [Phase 8 progress](phase-8-progress.md). The project owner confirmed that published Google sign-in succeeds in a private browser, **For you** appears, reloading preserves the signed-in session, and the guest prompt returns after sign-out. The privacy and cookie decisions below remain open. The owner has deferred the authenticated hosted preview-fetch check and the manual browser-zoom/screen-reader check; do not treat those checks as passed.
+The engineering and automated checks are recorded in [Phase 8 progress](phase-8-progress.md). The project owner confirmed that published Google sign-in succeeds in a private browser, **For you** appears, reloading preserves the signed-in session, and the guest prompt returns after sign-out. The hosted authenticated preview-fetch and automated real browser-zoom checks passed on 18 December. A manual screen-reader listening and interaction check is still open.
 
 ## Published Google sign-in
 
@@ -19,5 +19,10 @@ Use the [technical privacy review](phase-8-privacy-review.md) to decide and reco
 - The consent/disclosure flow for embedded sites. A 21 November sample found third-party cookies on four of twelve viewer routes before any separate notice; their purposes and behaviour across browsers still need assessment.
 - The public privacy notice and any minors policy.
 - Review the [child privacy and safety assessment](phase-8-children-dpia.md), including account eligibility, external-site suitability and the age-appropriate catalogue review.
+- Use the [hosted catalogue inventory](phase-8-catalogue-review.md) to review active sites with blocked or unknown embedding and to establish a child-suitability standard. The database has 567 active approved sites, including 12 marked embedding blocked; metadata cannot decide which external content is appropriate.
 
 These are owner decisions because the repository cannot establish legal identity, business purpose or retention rationale. The current UI should not claim that external sites are cookie-free; the broader sample found third-party cookies, and the catalogue contains many independently operated sites.
+
+## Manual accessibility check
+
+Listen to the published homepage, sign-in, recent catalogue, viewer and settings in a screen reader, including keyboard navigation, announcements after actions and return of focus. The automated checks found no unnamed interactive controls on three published pages, and Firefox 200%/400% zoom plus 320 px reflow found no horizontal overflow, but they cannot judge spoken order or usability. Report the browser and screen reader used and any control where the announcement or focus is confusing.
