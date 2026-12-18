@@ -613,6 +613,26 @@ main:not(.viewer-shell) {
   line-height: 1.65;
 }
 
+.welcome-section__tailored {
+  color: #e9df75;
+  animation: tailored-colour-wheel 32s linear infinite;
+}
+
+@keyframes tailored-colour-wheel {
+  0%, 100% { color: #ff8c87; }
+  12.5% { color: #ffb96e; }
+  25% { color: #e9df75; }
+  37.5% { color: #80e0a0; }
+  50% { color: #7cd9e6; }
+  62.5% { color: #8eacf6; }
+  75% { color: #c69df7; }
+  87.5% { color: #ee9dcb; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-section__tailored { animation: none; }
+}
+
 .spin-section {
   --spin-height: clamp(20rem, 32vw, 25rem);
   --spin-size: clamp(5.4rem, 13.2vw, 9rem);

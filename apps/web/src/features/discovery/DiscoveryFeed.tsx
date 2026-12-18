@@ -144,7 +144,7 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
       <section aria-labelledby="welcome-heading" className="welcome-section">
         <div className="welcome-section__copy">
           <TypedWelcomeHeading />
-          <p>like reels but for interesting corners of the web. bringing back the wild west of the internet experience with serendipity, tailored to you. Hand picked by humans.</p>
+          <p>like reels but for interesting corners of the web. bringing back the wild west of the internet experience with serendipity, <span className="welcome-section__tailored">tailored to you</span>. Hand picked by humans.</p>
           <p>the web never got smaller or less interesting, we just became held down by the Commerce of Things.</p>
         </div>
         <img alt="Animated retro internet collage with skaters over a globe" className="welcome-section__image" decoding="async" height="469" src={`${import.meta.env.BASE_URL}homepage.gif`} width="500" />
