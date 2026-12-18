@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { getSupabaseClient } from '../../lib/supabase'
 import { MfaChallenge } from './MfaChallenge'
@@ -25,11 +25,12 @@ test('enrolls an authenticator only after a valid TOTP code', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Set up authenticator app' }))
   expect(await screen.findByAltText('Authenticator setup QR code')).toHaveAttribute('src', 'data:image/svg+xml;utf-8,<svg></svg>')
   expect(screen.getByText('TESTSECRET')).toBeVisible()
-  const enable = screen.getByRole('button', { name: 'Enable two-factor authentication' })
-  expect(enable).toBeDisabled()
-  fireEvent.change(screen.getByRole('textbox', { name: 'Authenticator code' }), { target: { value: '123456' } })
+  const digits = screen.getByRole('group', { name: 'Authenticator code' }).querySelectorAll('input')
+  expect(digits).toHaveLength(6)
+  fireEvent.change(digits[0], { target: { value: '12345' } })
+  expect(challengeAndVerify).not.toHaveBeenCalled()
   listFactors.mockResolvedValue({ data: { totp: [{ id: 'factor-1', status: 'verified' }] }, error: null })
-  fireEvent.click(enable)
+  fireEvent.change(digits[5], { target: { value: '6' } })
   await waitFor(() => expect(challengeAndVerify).toHaveBeenCalledWith({ factorId: 'factor-1', code: '123456' }))
   expect(await screen.findByText(/Future sign-ins will require its code/)).toBeVisible()
 })
@@ -38,9 +39,22 @@ test('requires a verified code before unlocking a signed-in session', async () =
   listFactors.mockResolvedValue({ data: { totp: [{ id: 'factor-1', status: 'verified' }] }, error: null })
   const onVerified = vi.fn()
   render(<MfaChallenge errorState={false} onRetry={vi.fn()} onSignOut={vi.fn()} onVerified={onVerified} />)
-  fireEvent.change(screen.getByRole('textbox', { name: 'Authenticator code' }), { target: { value: '123456' } })
-  fireEvent.click(await screen.findByRole('button', { name: 'Verify code' }))
+  const firstDigit = await screen.findByRole('textbox', { name: 'Digit 1 of 6' })
+  await waitFor(() => expect(firstDigit).toBeEnabled())
+  fireEvent.change(firstDigit, { target: { value: '123456' } })
   await waitFor(() => expect(onVerified).toHaveBeenCalledOnce())
+})
+
+test('shows verification progress and an error, then clears the boxes for retry', async () => {
+  let finish: ((value: { error: Error }) => void) | undefined
+  challengeAndVerify.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve }))
+  render(<MfaSettings />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Set up authenticator app' }))
+  fireEvent.change(await screen.findByRole('textbox', { name: 'Digit 1 of 6' }), { target: { value: '123456' } })
+  expect(screen.getByRole('status')).toHaveTextContent('Verifying code')
+  await act(async () => { finish?.({ error: new Error('Invalid code') }) })
+  expect(await screen.findByRole('alert')).toHaveTextContent('Invalid code')
+  expect(screen.getByRole('textbox', { name: 'Digit 1 of 6' })).toHaveValue('')
 })
 
 test('discards an incomplete setup left by an interrupted enrollment', async () => {

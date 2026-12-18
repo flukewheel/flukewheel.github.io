@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { showMobileMenu } from './mobileMenu'
 
 function totp(secret: string, offset = 0) {
@@ -16,6 +16,11 @@ function totp(secret: string, offset = 0) {
   counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000) + offset))
   const digest = createHmac('sha1', Buffer.from(bytes)).update(counter).digest()
   return ((digest.readUInt32BE(digest[19] & 15) & 0x7fffffff) % 1_000_000).toString().padStart(6, '0')
+}
+
+async function enterAuthenticatorCode(page: Page, code: string) {
+  await page.getByRole('textbox', { name: 'Digit 1 of 6' }).click()
+  await page.keyboard.type(code)
 }
 
 test('member enrolls an authenticator and completes the next sign-in challenge', async ({ page }) => {
@@ -39,8 +44,7 @@ test('member enrolls an authenticator and completes the next sign-in challenge',
   expect(await qr.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
   const secret = (await page.locator('.mfa-enrollment code').textContent())?.trim()
   expect(secret).toBeTruthy()
-  await page.getByRole('textbox', { name: 'Authenticator code' }).fill(totp(secret!))
-  await page.getByRole('button', { name: 'Enable two-factor authentication' }).click()
+  await enterAuthenticatorCode(page, totp(secret!))
   await expect(page.getByText(/Authenticator app enabled/)).toBeVisible()
 
   await showMobileMenu(page)
@@ -54,8 +58,7 @@ test('member enrolls an authenticator and completes the next sign-in challenge',
   await page.getByRole('button', { name: 'Log in', exact: true }).last().click()
   await expect(page.getByRole('heading', { name: 'Verify it’s you' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Account menu for/ })).toHaveCount(0)
-  await page.getByRole('textbox', { name: 'Authenticator code' }).fill(totp(secret!, 1))
-  await page.getByRole('button', { name: 'Verify code' }).click()
+  await enterAuthenticatorCode(page, totp(secret!, 1))
   await showMobileMenu(page)
   await expect(page.getByRole('button', { name: /Account menu for/ })).toBeVisible()
   const moreOptions = page.getByRole('button', { name: 'More options' })

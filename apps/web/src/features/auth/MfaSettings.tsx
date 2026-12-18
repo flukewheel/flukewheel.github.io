@@ -1,5 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getSupabaseClient } from '../../lib/supabase'
+import { MfaCodeInput } from './MfaCodeInput'
+import { MfaVerificationStatus, type VerificationState } from './MfaVerificationStatus'
 
 type Factor = { id: string; friendly_name?: string | null; status: string }
 type Enrollment = { id: string; qr: string; secret: string }
@@ -9,7 +11,9 @@ export function MfaSettings() {
   const [factors, setFactors] = useState<Factor[]>([])
   const [incomplete, setIncomplete] = useState<Factor[]>([])
   const [enrollment, setEnrollment] = useState<Enrollment | null>(null)
-  const [code, setCode] = useState('')
+  const [codeResetKey, setCodeResetKey] = useState(0)
+  const [verification, setVerification] = useState<VerificationState>(null)
+  const verifying = useRef(false)
   const [busy, setBusy] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -40,7 +44,7 @@ export function MfaSettings() {
 
   async function begin() {
     if (!client) return
-    setBusy(true); setError(null); setMessage(null)
+    setBusy(true); setError(null); setMessage(null); setVerification(null)
     try {
       const { data, error: enrollError } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Authenticator app' })
       if (enrollError) throw enrollError
@@ -51,33 +55,35 @@ export function MfaSettings() {
 
   async function cancel() {
     if (!client || !enrollment) return
-    setBusy(true); setError(null)
+    setBusy(true); setError(null); setVerification(null)
     try {
       const { error: removeError } = await client.auth.mfa.unenroll({ factorId: enrollment.id })
       if (removeError) throw removeError
-      setEnrollment(null); setCode('')
+      setEnrollment(null); setVerification(null)
       await reload()
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Setup could not be cancelled.') }
     finally { setBusy(false) }
   }
 
-  async function verify(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!client || !enrollment || !/^\d{6}$/.test(code)) return
-    setBusy(true); setError(null)
+  async function verify(code: string) {
+    if (!client || !enrollment || !/^\d{6}$/.test(code) || verifying.current) return
+    verifying.current = true
+    setBusy(true); setError(null); setVerification({ kind: 'checking', message: 'Verifying code…' })
     try {
       const { error: verifyError } = await client.auth.mfa.challengeAndVerify({ factorId: enrollment.id, code })
       if (verifyError) throw verifyError
-      setEnrollment(null); setCode('')
+      setEnrollment(null)
       await reload()
-      setMessage('Authenticator app enabled. Future sign-ins will require its code.')
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'The code could not be verified.') }
-    finally { setBusy(false) }
+      setVerification({ kind: 'success', message: 'Authenticator app enabled. Future sign-ins will require its code.' })
+    } catch (cause) {
+      setVerification({ kind: 'error', message: cause instanceof Error ? cause.message : 'The code could not be verified.' })
+      setCodeResetKey((current) => current + 1)
+    } finally { verifying.current = false; setBusy(false) }
   }
 
   async function remove(id: string) {
     if (!client || !window.confirm('Turn off authenticator two-factor authentication?')) return
-    setBusy(true); setError(null); setMessage(null)
+    setBusy(true); setError(null); setMessage(null); setVerification(null)
     try {
       const { data, error: levelError } = await client.auth.mfa.getAuthenticatorAssuranceLevel()
       if (levelError) throw levelError
@@ -92,7 +98,7 @@ export function MfaSettings() {
 
   async function discard(id: string) {
     if (!client) return
-    setBusy(true); setError(null)
+    setBusy(true); setError(null); setVerification(null)
     try {
       const { error: removeError } = await client.auth.mfa.unenroll({ factorId: id })
       if (removeError) throw removeError
@@ -121,14 +127,12 @@ export function MfaSettings() {
         <p>Scan this QR code with your authenticator app, or enter the secret manually. Then enter the current six-digit code.</p>
         <img alt="Authenticator setup QR code" className="mfa-enrollment__qr" src={enrollment.qr} />
         <p>Manual setup secret: <code>{enrollment.secret}</code></p>
-        <form className="auth-form" onSubmit={(event) => void verify(event)}>
-          <label>Authenticator code
-            <input autoComplete="one-time-code" inputMode="numeric" maxLength={6} onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))} pattern="[0-9]{6}" required value={code} />
-          </label>
-          <button className="primary-button" disabled={busy || code.length !== 6} type="submit">Enable two-factor authentication</button>
+        <div className="auth-form">
+          <MfaCodeInput disabled={busy} key={codeResetKey} onComplete={(value) => void verify(value)} onEdit={() => setVerification(null)} />
           <button className="text-button" disabled={busy} onClick={() => void cancel()} type="button">Cancel setup</button>
-        </form>
+        </div>
       </div>}
+      <MfaVerificationStatus state={verification} />
       {error && <p className="auth-feedback auth-feedback--error" role="alert">{error}</p>}
       {message && <p className="auth-feedback" role="status">{message}</p>}
     </div>

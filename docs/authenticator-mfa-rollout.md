@@ -3,7 +3,7 @@
 ## Implemented flow
 
 1. Settings uses five native expandable sections: profile, interests, account security, data, and account deletion. Existing actions remain in their sections.
-2. A signed-in member can enroll one TOTP authenticator in Account security. The QR code and manual secret stay in component memory. A valid six-digit code verifies and activates the factor. Cancelling unenrolls the unverified factor.
+2. A signed-in member can enroll one TOTP authenticator in Account security. The QR code and manual secret stay in component memory. The six digit entry boxes advance focus and submit automatically when full, showing verification progress and the result. A valid code activates the factor. Cancelling unenrolls the unverified factor.
 3. Supabase Auth supplies the sign-in challenge after password, Google, or a restored session. `AuthProvider` checks the current and next assurance levels before exposing the member to account features. The member can verify a code or sign out.
 4. Restrictive RLS policies deny access to private member rows and avatar objects from an AAL1 token when the account has a verified factor. Elevated Edge Functions check assurance before using service-role access for member operations. Guest discovery remains available.
 5. Removing the factor requires an AAL2 session and confirmation. A member who loses the authenticator must contact the site owner for recovery; there is no self-service recovery code flow in this application.

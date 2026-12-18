@@ -1298,6 +1298,20 @@ main:not(.viewer-shell) {
 .mfa-enrollment { margin-top: 1rem; }
 .mfa-enrollment__qr { display: block; width: 180px; height: 180px; margin: 1rem 0; background: white; }
 .mfa-enrollment code { overflow-wrap: anywhere; user-select: all; }
+.mfa-code { margin: 0; padding: 0; border: 0; }
+.mfa-code legend { margin-bottom: 0.6rem; font-size: 0.88rem; font-weight: 650; }
+.mfa-code__digits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.3rem, 1.5vw, 0.6rem); max-width: 24rem; }
+.auth-form input.mfa-code__digit { min-width: 0; aspect-ratio: 1; padding: 0; text-align: center; font-size: clamp(1.1rem, 5vw, 1.5rem); font-weight: 700; }
+.mfa-code:disabled { opacity: 0.65; }
+.mfa-verification { display: flex; align-items: center; gap: 0.65rem; margin: 0.7rem 0; line-height: 1.4; }
+.mfa-verification svg { width: 1.4rem; height: 1.4rem; flex: none; }
+.mfa-verification--checking { color: var(--brand); }
+.mfa-verification--success { color: #8ce0a3; }
+.mfa-verification--error { color: #ff9d91; }
+.mfa-verification__spinner { animation: wheel-spin 800ms linear infinite; }
+.mfa-verification--success svg, .mfa-verification--error svg { animation: mfa-result 250ms ease-out both; }
+@keyframes mfa-result { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mfa-verification__spinner, .mfa-verification--success svg, .mfa-verification--error svg { animation: none; } }
 .mfa-gate { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 1rem; background: var(--page, #171512); }
 .mfa-gate__card { width: min(100%, 480px); max-height: 100%; overflow: auto; padding: 1.5rem; }
 .mfa-actions { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
