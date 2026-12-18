@@ -23,6 +23,7 @@ beforeEach(() => {
 test('enrolls an authenticator only after a valid TOTP code', async () => {
   render(<MfaSettings />)
   fireEvent.click(await screen.findByRole('button', { name: 'Set up authenticator app' }))
+  expect(enroll).toHaveBeenCalledWith({ factorType: 'totp', friendlyName: 'Authenticator app', issuer: 'Flukewheel' })
   expect(await screen.findByAltText('Authenticator setup QR code')).toHaveAttribute('src', 'data:image/svg+xml;utf-8,<svg></svg>')
   expect(screen.getByText('TESTSECRET')).toBeVisible()
   const digits = screen.getByRole('group', { name: 'Authenticator code' }).querySelectorAll('input')

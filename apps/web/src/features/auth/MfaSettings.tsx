@@ -46,7 +46,7 @@ export function MfaSettings() {
     if (!client) return
     setBusy(true); setError(null); setMessage(null); setVerification(null)
     try {
-      const { data, error: enrollError } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Authenticator app' })
+      const { data, error: enrollError } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Authenticator app', issuer: 'Flukewheel' })
       if (enrollError) throw enrollError
       setEnrollment({ id: data.id, qr: data.totp.qr_code, secret: data.totp.secret })
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Setup could not start.') }
