@@ -1,31 +1,77 @@
-# Flukewheel privacy notice — working draft, not for publication
+# Flukewheel privacy policy — working draft
 
-Prepared 6 December 2026. This draft records verified product behavior. It must be completed and reviewed before it appears on the public site. See [the child privacy and safety assessment](phase-8-children-dpia.md).
+**Draft for review, not yet published.** Prepared 18 December 2026. This document separates current behaviour from planned advertising and Premium billing. The retention schedule, legal bases, provider details and cookie choices in the review notes must be settled before publication.
+
+## The short version
+
+Flukewheel helps you discover independent websites. You can browse without an account. If you create one, we keep the information needed for sign-in and the features you choose, such as saved interests and bookmarks. Personalisation starts **off**. When you open a website in our viewer, your browser connects to that website and it may use its own cookies. We do not currently run Google AdSense ads or sell Premium subscriptions. You can ask us about your information at **flukewheel@gmail.com**.
 
 ## Who is responsible
 
-Shaun Schwegler decides how Flukewheel uses personal data. Privacy questions and requests can be sent to **flukewheel@gmail.com**. The owner supplied this publishable name and address on 6 December 2026.
+Shaun Schwegler operates Flukewheel personally in the United Kingdom and is responsible for the personal information Flukewheel itself uses. Contact **flukewheel@gmail.com** for privacy questions and requests. Independent websites opened through Flukewheel are operated by other people or organisations, who are responsible for their own services and privacy practices. Flukewheel still decides which sites it lists and when its viewer loads them.
 
-## What Flukewheel uses
+## Information Flukewheel uses and why
 
-- **Account and sign-in:** Email address, authentication credentials or Google sign-in identifiers, session information, optional username and avatar. Supabase provides the account backend. Google participates if you choose Google sign-in. Flukewheel does not receive your Google password.
-- **Your choices and activity:** Interests, reactions, bookmarks and discovery history support the features you use. Personalisation of Wheel and recommendation order starts **off** for every account. You can turn it on or off in Profile and interests. When off, the recommendation and Wheel scoring functions do not use those account signals.
-- **Suggestions and safety:** A website suggestion includes its URL, optional categories and optional description. Logged-in suggestions are linked to the account; guest suggestions are not linked to a Flukewheel account. Administrators review suggestions, reports and catalogue changes. The description box asks people to avoid personal details.
-- **Service protection:** Short-lived quota counters limit discovery requests. Some backend and hosting providers may also keep operational logs. Their actual fields and retention need verification before this notice can be published.
-- **External websites:** Opening a website in the Flukewheel viewer loads that independent site's iframe directly. The site receives your browser connection and may use cookies or other storage. Opening it in a new tab also connects your browser to it. Flukewheel cannot control that site's content or privacy practices. Site cards use preview images copied to Flukewheel's storage when an administrator approves them.
+| Information | What we use it for | Where it comes from |
+| --- | --- | --- |
+| Account email, sign-in identifiers and session | Sign-in, account recovery and access control | You, Supabase Auth, and Google if you choose Google sign-in |
+| Username and optional avatar | Show and manage your profile | You |
+| Interests, reactions, bookmarks and discovery history | Save your choices and activity; personalise discovery only when you turn that setting on | Your use of Flukewheel |
+| Website suggestions and reports, including a URL and any text you submit | Review the catalogue, respond to reports and prevent abuse | You |
+| Short-lived discovery counters and technical events | Keep the service working and limit misuse | Service requests |
+| Browser session and local storage | Restore your sign-in and some navigation state | Your browser and Supabase Auth |
 
-Flukewheel's source does not include an analytics SDK or a first-party advertising tracker. This does not mean no external provider receives data: Supabase, Google sign-in and sites opened in the viewer have separate roles in the service.
+An account is optional for guest discovery. Email is needed to create an account and recover it. A username, avatar and interests are optional. Please do not put sensitive details about yourself or someone else in a suggestion or report. Flukewheel does not receive your Google password.
 
-## Your controls
+Personalisation is off for new and existing accounts unless the account holder enables it. While off, Flukewheel's recommendation and Wheel scoring do not use your saved interests, reactions, bookmarks or history. Your saved items still remain available for their own features. You can turn personalisation off again in Settings.
 
-Members can export their profile, interests, reactions, bookmarks, discovery history and linked suggestions as JSON. They can clear discovery history, turn personalisation off and delete their account. Account deletion removes the account and its linked activity; an already issued token may remain usable until it expires. Questions about access, correction, deletion or other privacy rights can be sent to the contact above.
+## Independent websites
 
-## Required decisions before publication
+When you open a catalogue site, the viewer loads its page directly. Your browser then contacts that site's operator and may disclose your IP address and the fact that you came from Flukewheel. The site may set cookies, use other browser storage, collect information, or redirect you. Its own terms, privacy and cookie policies apply to its service. Flukewheel does not receive or control all the information that site collects. Four of twelve viewer routes in one browser sample set third-party cookies. This sample does not tell us every cookie's purpose or describe every site.
 
-1. The owner now allows under-13 account creation and has removed the 13+ self-declaration. The owner prefers to leave age assurance to external sites, while Flukewheel itself has no age check. Assess the all-users Children's Code approach for Flukewheel's own account data, choose the lawful basis for each account purpose, and determine whether parent or guardian authorisation is required. No such authorisation flow is currently implemented.
-2. Choose and document a lawful basis for each purpose: account operation, saved activity, optional personalisation, suggestions/moderation and service security. Do not assume that a child's click on the personalisation setting settles every legal requirement.
-3. Set justified retention periods or criteria for active and inactive accounts, guest/member suggestions, moderation records, quota counters, provider logs and backups. Implement deletions where required and verify provider settings. The quota cleanup currently removes counters more than two days old; other periods have not been set.
-4. Verify processor/recipient and international-transfer details for Supabase, Google sign-in and any other production provider. The owner prefers to leave cookie compliance to external sites, but Flukewheel directly embeds them and the sample found third-party cookies. Assess Flukewheel's own information and consent obligations before treating that decision as sufficient.
-5. Add rights details, any complaint route required by applicable law, an effective date and a child-readable summary. Review the finished notice before publication.
+We review catalogue entries and exclude explicit adult content, but independently operated pages can change after approval. Report a concerning site so we can review its listing. Site cards normally use preview images copied to Flukewheel storage by an administrator; viewing a card does not itself load that site's full page.
 
-The [ICO guidance on privacy information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/) describes these required elements. This file deliberately leaves unverified claims unpublished.
+## Cookies and device storage
+
+Flukewheel's current source does not include an analytics SDK, an AdSense tag or a first-party advertising tracker. Supabase Auth stores information in your browser to keep you signed in. The app also uses session storage for navigation state and limited local storage for the return from sign-in. A catalogue site loaded in the viewer can use its own cookies or storage in your browser. We provide this general explanation across the service; we do not currently show a separate prompt for each site.
+
+If we add advertising, we will update this section to identify the advertising providers, purposes and choices before ad technology is enabled. Accepting Flukewheel's general terms is not a cookie-consent choice.
+
+## Who receives information
+
+Supabase provides Flukewheel's account, database, file storage and server functions. If you choose Google sign-in, Google handles that sign-in step. Your chosen catalogue website and any providers it uses receive information through your browser when its page loads. Hosting and email providers may process technical requests or account messages. We need to confirm the final production provider list, their locations and any international transfer safeguards before publication.
+
+## Your choices and rights
+
+You can browse without an account, leave optional profile fields blank, enable or disable personalisation, clear discovery history, export the account data available in Settings and delete your account. The export includes your profile, interests, reactions, bookmarks, history and linked suggestions. Account deletion removes your Auth account and linked app data from the live service; previously issued access tokens may remain valid until expiry, and provider backups may have a separate retention period.
+
+You can ask us to access, correct or delete information, restrict or object to certain uses, or discuss portability by emailing **flukewheel@gmail.com**. Which rights apply depends on the processing and its lawful basis. You can complain to the [UK Information Commissioner's Office](https://ico.org.uk/make-a-complaint/) if you are unhappy with how your information is handled.
+
+## Children
+
+Flukewheel is not designed specifically for children, but it does not restrict under-13 accounts and aims to exclude explicit adult content from its catalogue. It does not currently check a visitor's age. Personalisation is off by default for everyone. Children and their parents or guardians can contact us at **flukewheel@gmail.com** about a site or any information held by Flukewheel. Independent sites may set their own age rules; Flukewheel does not verify those rules for the visitor.
+
+## Advertising and Premium — planned, not active
+
+We plan to use Google AdSense on a Flukewheel transition screen that does not frame external websites. The current intention is an ad after about five to seven Wheel spins, subject to a format that meets Google's policies. AdSense may use cookies, device identifiers, IP addresses and information about visits to serve and measure ads. We will describe the exact format, providers and choices before launch. No AdSense ads currently load from Flukewheel's source.
+
+We also plan a £2.99 per month Premium plan that removes Flukewheel ads and adds features described at purchase. Premium cannot currently be purchased. When it launches, we will update this policy with the payment provider, billing data used, retention, recipients and controls. Premium would not remove ads served by independent catalogue websites.
+
+## How long information is kept
+
+Currently, account information and saved activity stay in the live service until the member deletes the account, subject to specific controls such as clearing history. Discovery quota counters older than two days are removed by a daily job. Guest suggestions and moderation records do not yet have a general timed deletion. We will set and implement a retention schedule before publishing a final policy. Provider logs and backups need separate verification.
+
+## Changes to this policy
+
+We will update the policy when Flukewheel's data use changes, including before advertising or Premium launches. The published version will show an effective date. Material changes will be brought to users' attention.
+
+---
+
+## Publication review notes (not part of the public policy)
+
+1. **Lawful bases:** Confirm and document the basis for account operation, saved activity, optional personalisation, suggestions, moderation, security and future advertising/billing. The [ICO lists lawful basis in required privacy information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/). Do not silently treat the in-app personalisation switch as valid UK GDPR consent for under-13 users. [ICO guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/annex-c-lawful-basis-for-processing/) explains when parental authorisation is needed if consent is the chosen basis.
+2. **Proposed retention schedule for infrastructure work:** account and linked activity until deletion or 24 months of account inactivity, with advance notice; unlinked guest suggestions for up to 180 days from submission; linked suggestions for up to 12 months after a decision or until account deletion, whichever comes first; moderation records for 12 months after closure, with a documented extension for serious unresolved abuse; discovery quota counters for two days as currently implemented. These are proposals, not current promises. Confirm backup and provider-log periods and whether each period meets a real operational need. The [ICO requires justified retention periods or criteria](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/).
+3. **Embeds:** A general notice can cover the overall model, but the cookie sample has not established which third-party technologies are exempt or require consent. The [ICO discusses feature-led consent and information for embedded content](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-we-manage-consent-in-practice/). Review the catalogue and consent approach before claiming the external operators alone discharge every requirement.
+4. **AdSense:** Check the final ad format. Google's [programme policy](https://support.google.com/adsense/answer/48182?hl=en-GB) restricts ads on framed-content and ad-only pages. Its [vignette format](https://support.google.com/adsense/answer/16531962?hl=en) is skippable and frequency-controlled by time. [Google requires specified advertising disclosures](https://support.google.com/adsense/answer/1348695?hl=en) and, for personalised ads to UK users, a [Google-certified CMP](https://support.google.com/adsense/answer/13554116?hl=en-GB). The [ICO says advertising storage technologies require consent](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-the-rules-apply-to-online-advertising). Assess child audience and avoid personalised advertising to users known to be under 13 under [Google Publisher Policies](https://support.google.com/adsense/answer/10502938?hl=en).
+5. **Premium:** Choose a payment provider, confirm tax treatment, invoices, account holder eligibility, cancellation and refunds; then add actual billing data flows. Check the [UK subscription rules applying from 1 January 2027](https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf).
+6. **Other verification:** Confirm all processors and transfer arrangements, the exact hosting and email log periods, a privacy contact that is monitored, and an effective date. Make the public text prominent and understandable to children who may use the site, even though the service is not specifically aimed at them. [ICO Children's Code transparency guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/4-transparency/).
