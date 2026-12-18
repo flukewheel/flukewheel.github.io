@@ -13,7 +13,8 @@ test('guests browse bounded recent cards and paged categories without a viewer o
   expect(externalFrameRequests).toEqual([])
   await expect(page.locator('iframe')).toHaveCount(0)
 
-  await page.getByRole('link', { name: 'See all websites' }).click()
+  await expect(page.getByRole('link', { name: 'See all websites' })).toHaveCount(0)
+  await page.goto('/#/recent')
   await expect(page).toHaveURL(/#\/recent$/)
   await expect(page.locator('.browse-page .website-card')).toHaveCount(24)
   await page.getByRole('button', { name: 'Show more websites' }).click()
@@ -101,7 +102,8 @@ test('members receive cold-start recommendations and guests see the prompt after
   await expect(page.locator('iframe')).toHaveCount(0)
 
   await forYou.getByRole('link', { name: 'Choose whether to personalise' }).click()
-  await expect(page.getByRole('heading', { name: 'Profile and interests' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+  await page.locator('summary').filter({ hasText: 'Your interests' }).click()
   const personalisation = page.getByRole('checkbox', { name: 'Personalise my discoveries' })
   await expect(personalisation).not.toBeChecked()
   await personalisation.check()

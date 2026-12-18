@@ -25,19 +25,23 @@ test('local account keeps a guest bookmark on the original website after sign-in
 
   await showMobileMenu(page)
   await page.getByRole('button', { name: `Account menu for ${email.split('@')[0]}` }).click()
-  await page.getByRole('menuitem', { name: 'Profile and interests' }).click()
-  await expect(page.getByRole('heading', { name: 'Profile and interests' })).toBeVisible()
+  await page.getByRole('menuitem', { name: 'Settings' }).click()
+  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible()
+  await page.locator('summary').filter({ hasText: 'Your profile' }).click()
   await page.getByRole('textbox', { name: 'Username' }).fill(`member_${Date.now()}`)
   await page.getByRole('button', { name: 'Save profile' }).click()
   await expect(page.getByText('Profile saved.')).toBeVisible()
   await expect(page.getByLabel('Change profile picture')).toHaveCount(0)
+  await page.locator('summary').filter({ hasText: 'Your interests' }).click()
   await Promise.all([
     page.waitForResponse((response) => response.url().includes('/rest/v1/user_interests') && response.request().method() === 'POST' && response.ok()),
     page.getByRole('checkbox', { name: /Arts, Design & Crafts/ }).check(),
   ])
   await expect(page.getByRole('checkbox', { name: /Arts, Design & Crafts/ })).toBeChecked()
   await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.locator('summary').filter({ hasText: 'Your interests' }).click()
   await expect(page.getByRole('checkbox', { name: /Arts, Design & Crafts/ })).toBeChecked()
+  await page.locator('summary').filter({ hasText: 'Account security' }).click()
   await Promise.all([
     page.waitForResponse((response) => response.url().includes('/auth/v1/recover') && response.ok()),
     page.getByRole('button', { name: 'Send password reset email' }).click(),

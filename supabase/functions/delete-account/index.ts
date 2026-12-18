@@ -64,6 +64,9 @@ Deno.serve(async (request) => {
   const auth = createClient(url, publishableKey, { auth: { persistSession: false, autoRefreshToken: false } })
   const { data: { user }, error: authError } = await auth.auth.getUser(token)
   if (authError || !user || user.is_anonymous) return respond(request, 401, 'AUTH_REQUIRED', 'Sign in to delete your account.')
+  const { data: assurance, error: assuranceError } = await auth.auth.mfa.getAuthenticatorAssuranceLevel(token)
+  if (assuranceError) return respond(request, 503, 'INTERNAL_ERROR', 'Account security could not be checked.')
+  if (assurance.currentLevel === 'aal1' && assurance.nextLevel === 'aal2') return respond(request, 403, 'MFA_REQUIRED', 'Verify your authenticator before deleting your account.')
   if (!user.email || input.confirm_email.trim().toLowerCase() !== user.email.toLowerCase()) {
     return respond(request, 400, 'INVALID_INPUT', 'The confirmation email does not match this account.')
   }

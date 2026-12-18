@@ -49,7 +49,7 @@ export function ProfileMenu({ onOpenAuth, onMenuAction }: ProfileMenuProps) {
       {open && (
         <div className="profile-menu__panel" role="menu">
           <div className="profile-menu__heading" role="presentation"><strong>Your account</strong><span>{displayName}</span></div>
-          <Link className="interest-option profile-menu__item" onClick={() => { setOpen(false); onMenuAction?.() }} role="menuitem" to={paths.settings}><span aria-hidden="true" className="interest-option__icon"><UserRound /></span><span>Profile and interests</span></Link>
+          <Link className="interest-option profile-menu__item" onClick={() => { setOpen(false); onMenuAction?.() }} role="menuitem" to={paths.settings}><span aria-hidden="true" className="interest-option__icon"><UserRound /></span><span>Settings</span></Link>
           <Link className="interest-option profile-menu__item" onClick={() => { setOpen(false); onMenuAction?.() }} role="menuitem" to={paths.bookmarks}><span aria-hidden="true" className="interest-option__icon"><Bookmark /></span><span>Bookmarks</span></Link>
           <Link className="interest-option profile-menu__item" onClick={() => { setOpen(false); onMenuAction?.() }} role="menuitem" to={paths.history}><span aria-hidden="true" className="interest-option__icon"><History /></span><span>Browsing history</span></Link>
           {admin.data && <Link className="interest-option profile-menu__item" onClick={() => { setOpen(false); onMenuAction?.() }} role="menuitem" to={paths.admin}><span aria-hidden="true" className="interest-option__icon"><ShieldCheck /></span><span>Administration</span></Link>}

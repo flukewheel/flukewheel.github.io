@@ -36,7 +36,14 @@ export function AppShell() {
     const run = async () => {
       if (pending.kind === 'bookmark') await interactionAdapter.saveBookmark(pending.websiteId)
       else await interactionAdapter.setReaction(pending.websiteId, pending.kind, pending.reason ?? null)
-      await queryClient.invalidateQueries({ queryKey: ['interaction', userId, pending.websiteId] })
+      const interactionKey = ['interaction', userId, pending.websiteId] as const
+      await queryClient.cancelQueries({ queryKey: interactionKey })
+      queryClient.setQueryData(interactionKey, (current: { reaction: 'love' | 'dislike' | null; reason: string | null; bookmarked: boolean } | undefined) => ({
+        reaction: pending.kind === 'bookmark' ? current?.reaction ?? null : pending.kind,
+        reason: pending.kind === 'dislike' ? pending.reason ?? null : pending.kind === 'bookmark' ? current?.reason ?? null : null,
+        bookmarked: pending.kind === 'bookmark' ? true : current?.bookmarked ?? false,
+      }))
+      await queryClient.invalidateQueries({ queryKey: interactionKey })
       if (pending.kind === 'bookmark') await queryClient.invalidateQueries({ queryKey: ['bookmarks', userId] })
       await queryClient.invalidateQueries({ queryKey: ['recommendations', userId] })
     }

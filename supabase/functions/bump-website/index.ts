@@ -77,6 +77,9 @@ Deno.serve(async (request) => {
     const auth = createClient(url, publishableKey, { auth: { persistSession: false, autoRefreshToken: false } })
     const { data: { user }, error } = await auth.auth.getUser(token)
     if (error || !user || user.is_anonymous) return respond(request, 401, { code: 'AUTH_REQUIRED', request_id: input.request_id })
+    const { data: assurance, error: assuranceError } = await auth.auth.mfa.getAuthenticatorAssuranceLevel(token)
+    if (assuranceError) return respond(request, 503, { code: 'INTERNAL_ERROR', request_id: input.request_id })
+    if (assurance.currentLevel === 'aal1' && assurance.nextLevel === 'aal2') return respond(request, 403, { code: 'MFA_REQUIRED', request_id: input.request_id })
     userId = user.id
   }
 

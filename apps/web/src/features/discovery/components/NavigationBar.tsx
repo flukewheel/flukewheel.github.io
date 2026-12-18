@@ -27,7 +27,7 @@ function HeaderGlass() {
         width="100%"
         height="100%"
         borderRadius={0}
-        borderWidth={0.12}
+        borderWidth={0}
         blur={30}
         opacity={0}
         backgroundOpacity={0.5}

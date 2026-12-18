@@ -164,7 +164,6 @@ export function DiscoveryFeed({ onOpenAuth, onSpin, spinBusy }: DiscoveryFeedPro
         <div className="section-heading">
           <h2 id="recent-heading">Recently added</h2>
           <div className="section-heading__actions">
-            <Link className="text-link" to={paths.recent}>See all websites</Link>
             <button aria-label="Previous recent websites" className="carousel-button" onClick={() => scrollRecent(-1)} type="button"><ChevronLeft aria-hidden="true" /></button>
             <button aria-label="Next recent websites" className="carousel-button" onClick={() => scrollRecent(1)} type="button"><ChevronRight aria-hidden="true" /></button>
           </div>

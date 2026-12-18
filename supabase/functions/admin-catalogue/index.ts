@@ -137,6 +137,9 @@ Deno.serve(async (request) => {
   const auth = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } })
   const { data: { user }, error: authError } = await auth.auth.getUser(token)
   if (authError || !user || user.is_anonymous) return reply(request, 401, 'AUTH_REQUIRED', 'Sign in to use administration.')
+  const { data: assurance, error: assuranceError } = await auth.auth.mfa.getAuthenticatorAssuranceLevel(token)
+  if (assuranceError) return reply(request, 503, 'INTERNAL_ERROR', 'Account security could not be checked.')
+  if (assurance.currentLevel === 'aal1' && assurance.nextLevel === 'aal2') return reply(request, 403, 'MFA_REQUIRED', 'Verify your authenticator to use administration.')
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } })
   const { data: allowed, error: roleError } = await admin.rpc('catalogue_admin', { p_actor_id: user.id })

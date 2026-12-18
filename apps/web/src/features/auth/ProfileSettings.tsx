@@ -7,6 +7,7 @@ import { authAdapter } from '../../lib/adapters/auth'
 import { exportAccountData } from '../../lib/adapters/accountData'
 import { getSupabaseClient } from '../../lib/supabase'
 import { useAuth } from './AuthProvider'
+import { MfaSettings } from './MfaSettings'
 
 export function ProfileSettings() {
   const { user, profile, refreshProfile } = useAuth()
@@ -125,13 +126,14 @@ export function ProfileSettings() {
     <main id="main-content" className="settings-page">
       <div className="settings-heading">
         <Link className="text-link" to={paths.home}>← Back to discovery</Link>
-        <h1>Profile and interests</h1>
-        <p>Choose your username and which corners of the web you enjoy.</p>
+        <h1>Settings</h1>
+        <p>Manage your profile, interests, security and account data.</p>
       </div>
       {error && <p className="auth-feedback auth-feedback--error" role="alert">{error}</p>}
       {message && <p className="auth-feedback" role="status">{message}</p>}
-      <section className="settings-card" aria-labelledby="profile-heading">
-        <h2 id="profile-heading">Your profile</h2>
+      <details className="settings-card">
+        <summary>Your profile</summary>
+        <div className="settings-card__body">
         <p>{user.email}</p>
         <form className="auth-form" onSubmit={(event) => void saveUsername(event)}>
           <label>Username
@@ -139,9 +141,11 @@ export function ProfileSettings() {
           </label>
           <button className="primary-button" disabled={busy} type="submit">Save profile</button>
         </form>
-      </section>
-      <section className="settings-card" aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Your interests</h2>
+        </div>
+      </details>
+      <details className="settings-card">
+        <summary>Your interests</summary>
+        <div className="settings-card__body">
         <p>Personalisation is off unless you choose to turn it on. When on, Flukewheel uses your interests, reactions, bookmarks and recent discoveries to order suggestions and Wheel results. You can turn it off again at any time.</p>
         <label className="interest-choice">
           <input checked={personalisationChoice ?? profile?.personalisation_enabled ?? false} disabled={busy} onChange={(event) => void togglePersonalisation(event.target.checked)} type="checkbox" />
@@ -155,21 +159,28 @@ export function ProfileSettings() {
             <span>{category.name}</span>
           </label>
         ))}
-      </section>
+        </div>
+      </details>
       {user.email && (
-        <section className="settings-card" aria-labelledby="security-heading">
-          <h2 id="security-heading">Account security</h2>
+        <details className="settings-card">
+          <summary>Account security</summary>
+          <div className="settings-card__body">
           <p>Reset your password using a link sent to {user.email}.</p>
           <button className="secondary-button" disabled={busy} onClick={() => void sendPasswordReset()} type="button">Send password reset email</button>
-        </section>
+          <MfaSettings />
+          </div>
+        </details>
       )}
-      <section className="settings-card" aria-labelledby="data-heading">
-        <h2 id="data-heading">Your data</h2>
+      <details className="settings-card">
+        <summary>Your data</summary>
+        <div className="settings-card__body">
         <p>Download your profile, interests, reactions, bookmarks, discovery history and website suggestions as JSON.</p>
         <button className="secondary-button" disabled={busy} onClick={() => void downloadData()} type="button">Export my data</button>
-      </section>
-      <section className="settings-card" aria-labelledby="delete-heading">
-        <h2 id="delete-heading">Delete account</h2>
+        </div>
+      </details>
+      <details className="settings-card">
+        <summary>Delete account</summary>
+        <div className="settings-card__body">
         <p>This permanently removes your account, profile, interests, reactions, bookmarks, history and suggestions. Approved websites remain in the public catalogue.</p>
         <p>Your sessions are removed. An access token already issued to a device may remain valid until it expires, but your personal records will be gone.</p>
         <form className="auth-form" onSubmit={(event) => void deleteAccount(event)}>
@@ -178,7 +189,8 @@ export function ProfileSettings() {
           </label>
           <button className="secondary-button" disabled={busy || confirmationEmail.trim().toLowerCase() !== user.email?.toLowerCase()} type="submit">Permanently delete account</button>
         </form>
-      </section>
+        </div>
+      </details>
     </main>
   )
 }

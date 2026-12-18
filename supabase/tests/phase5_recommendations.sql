@@ -17,6 +17,7 @@ $$;
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '30000000-0000-4000-8000-000000000005', true);
+insert into public.profiles (id) values ('30000000-0000-4000-8000-000000000005');
 
 do $$
 declare
@@ -50,6 +51,8 @@ $$;
 
 insert into public.user_interests (user_id, category_id)
 values ('30000000-0000-4000-8000-000000000005', '10000000-0000-4000-8000-000000000003');
+update public.profiles set personalisation_enabled = true
+where id = '30000000-0000-4000-8000-000000000005';
 
 do $$
 declare

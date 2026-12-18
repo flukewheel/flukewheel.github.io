@@ -61,6 +61,7 @@ test('member can revisit and clear Wheel history', async ({ page }) => {
   await expect(page.getByText('Bookmark', { exact: true })).toBeVisible()
 
   await page.goto('/#/settings')
+  await page.locator('summary').filter({ hasText: 'Your data' }).click()
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export my data' }).click()
   const download = await downloadPromise
@@ -95,6 +96,7 @@ test('member can export then permanently delete a test account', async ({ page }
   await page.getByRole('button', { name: 'Not now' }).click()
 
   await page.goto('/#/settings')
+  await page.locator('summary').filter({ hasText: 'Delete account' }).click()
   const deleteButton = page.getByRole('button', { name: 'Permanently delete account' })
   await expect(deleteButton).toBeDisabled()
   await page.getByRole('textbox', { name: 'Type your account email to confirm' }).fill('someone-else@example.test')
