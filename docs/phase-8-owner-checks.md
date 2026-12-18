@@ -23,7 +23,7 @@ Use the [technical privacy review](phase-8-privacy-review.md) to decide and reco
 
 These are owner decisions because the repository cannot establish legal identity, business purpose or retention rationale. The current UI should not claim that external sites are cookie-free; the broader sample found third-party cookies, and the catalogue contains many independently operated sites.
 
-The owner has since confirmed that Shaun Schwegler operates Flukewheel personally in the UK and plans Google AdSense ads between discovery journeys plus a £2.99/month Premium plan. The [terms draft](terms-and-conditions-draft.md) and [privacy draft](phase-8-privacy-notice-draft.md) contain publication notes for the remaining legal, provider and retention decisions. Ads and Premium are not live. In particular, an ad-only interruption page needs review against AdSense placement rules before the planned five-to-seven-spin experience is built.
+The owner has since confirmed that Shaun Schwegler operates Flukewheel personally in the UK and plans a Google AdSense ad alongside a Flukewheel Premium promotion on a separate transition screen after about five to seven Wheel spins, plus a £2.99/month Premium plan. The [terms draft](terms-and-conditions-draft.md) and [privacy draft](phase-8-privacy-notice-draft.md) contain publication notes for the remaining legal, provider and retention decisions. Ads and Premium are not live. The proposed transition screen still needs review against AdSense placement rules before it is built.
 
 ## Manual accessibility check
 
