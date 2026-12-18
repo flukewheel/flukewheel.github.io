@@ -119,7 +119,7 @@ export function MfaSettings() {
       {!loading && !enrollment && factors.length === 0 && incomplete.length === 0 && <button className="secondary-button" disabled={busy} onClick={() => void begin()} type="button">Set up authenticator app</button>}
       {enrollment && <div className="mfa-enrollment">
         <p>Scan this QR code with your authenticator app, or enter the secret manually. Then enter the current six-digit code.</p>
-        <img alt="Authenticator setup QR code" className="mfa-enrollment__qr" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(enrollment.qr)}`} />
+        <img alt="Authenticator setup QR code" className="mfa-enrollment__qr" src={enrollment.qr} />
         <p>Manual setup secret: <code>{enrollment.secret}</code></p>
         <form className="auth-form" onSubmit={(event) => void verify(event)}>
           <label>Authenticator code

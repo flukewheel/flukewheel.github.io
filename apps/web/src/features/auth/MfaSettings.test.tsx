@@ -14,7 +14,7 @@ const unenroll = vi.fn()
 beforeEach(() => {
   vi.clearAllMocks()
   listFactors.mockResolvedValue({ data: { totp: [] }, error: null })
-  enroll.mockResolvedValue({ data: { id: 'factor-1', totp: { qr_code: '<svg></svg>', secret: 'TESTSECRET' } }, error: null })
+  enroll.mockResolvedValue({ data: { id: 'factor-1', totp: { qr_code: 'data:image/svg+xml;utf-8,<svg></svg>', secret: 'TESTSECRET' } }, error: null })
   challengeAndVerify.mockResolvedValue({ data: {}, error: null })
   unenroll.mockResolvedValue({ data: {}, error: null })
   vi.mocked(getSupabaseClient).mockReturnValue({ auth: { mfa: { listFactors, enroll, challengeAndVerify, unenroll } } } as unknown as ReturnType<typeof getSupabaseClient>)
@@ -23,7 +23,7 @@ beforeEach(() => {
 test('enrolls an authenticator only after a valid TOTP code', async () => {
   render(<MfaSettings />)
   fireEvent.click(await screen.findByRole('button', { name: 'Set up authenticator app' }))
-  expect(await screen.findByAltText('Authenticator setup QR code')).toHaveAttribute('src', expect.stringContaining('data:image/svg+xml'))
+  expect(await screen.findByAltText('Authenticator setup QR code')).toHaveAttribute('src', 'data:image/svg+xml;utf-8,<svg></svg>')
   expect(screen.getByText('TESTSECRET')).toBeVisible()
   const enable = screen.getByRole('button', { name: 'Enable two-factor authentication' })
   expect(enable).toBeDisabled()
