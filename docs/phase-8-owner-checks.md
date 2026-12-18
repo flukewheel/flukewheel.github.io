@@ -10,16 +10,16 @@ The engineering and automated checks are recorded in [Phase 8 progress](phase-8-
 
 The automated check verified that the published button reaches `accounts.google.com`. The owner then completed a real account sign-in.
 
-## Privacy and cookie decisions
+## Privacy and catalogue decisions
 
 Use the [technical privacy review](phase-8-privacy-review.md) to decide and record:
 
 - Purposes and lawful bases, processors/recipients and transfer details. The owner has supplied Shaun Schwegler and flukewheel@gmail.com for the controller/contact fields.
 - Retention periods or criteria for accounts, guest suggestions, moderation and operational records.
-- The consent/disclosure flow for embedded sites. A 21 November sample found third-party cookies on four of twelve viewer routes before any separate notice; their purposes and behaviour across browsers still need assessment.
+- The owner has chosen to leave cookie and age checks to external sites. The viewer still embeds them directly. The [ICO guidance on third-party cookies](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/) indicates the embedding service can also have responsibilities; this approach needs a legal assessment rather than being treated as resolved by the external site's policy.
 - The public privacy notice and any minors policy.
 - Review the [child privacy and safety assessment](phase-8-children-dpia.md), including account eligibility, external-site suitability and the age-appropriate catalogue review.
-- Use the [hosted catalogue inventory](phase-8-catalogue-review.md) to review active sites with blocked or unknown embedding and to establish a child-suitability standard. The database has 567 active approved sites, including 12 marked embedding blocked; metadata cannot decide which external content is appropriate.
+- Use the [hosted catalogue inventory](phase-8-catalogue-review.md) to enforce the owner's no-adult-content policy and review active sites with blocked or unknown embedding. After deactivating one conflicting entry, the database has 566 active approved sites, including 11 marked embedding blocked; metadata cannot decide which external content is appropriate.
 
 These are owner decisions because the repository cannot establish legal identity, business purpose or retention rationale. The current UI should not claim that external sites are cookie-free; the broader sample found third-party cookies, and the catalogue contains many independently operated sites.
 
