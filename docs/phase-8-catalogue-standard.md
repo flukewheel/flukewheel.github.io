@@ -1,19 +1,19 @@
 # Flukewheel catalogue review standard
 
-Working moderation rule for Phase 8, based on the owner's choice to exclude explicit adult content while allowing under-13 accounts. It governs Flukewheel's own listing decisions; each independent site remains responsible for its own service. A reviewer must inspect the current page and the site's relevant audience/content rules. Names, descriptions, embedding status and a successful HTTP response alone are insufficient.
+Working moderation rule for Phase 8. The owner bans **pornography from Flukewheel's own catalogue**: do not list a pornographic website as a Flukewheel discovery or accept pornographic material in a submission. A general-interest site is not excluded just because some pages it independently offers are 18+ or change after listing. The operator of each external site controls and is responsible for its own content and age rules. Flukewheel remains responsible for its own listing decisions and data handling; this document does not make a blanket legal-liability determination.
 
-## Keep or approve a listing only when
+## Listing checks
 
-1. The destination and redirects are the intended website and do not expose explicit sexual content or clearly adult-only material through the selected landing page or its ordinary navigation. Do not list a broad user-generated catalogue that permits 18+/NSFW content unless a stable, genuinely restricted child-suitable destination is verified.
-2. Record the destination's stated age rules and do not describe access as available to everyone where the site sets restrictions. The external operator remains responsible for applying its own access rules. A restriction alone does not decide whether Flukewheel lists the site; the actual content and landing page determine whether it conflicts with the no-adult-content rule.
-3. The page is useful in Flukewheel's viewer, or an explicit product decision records why a blocked embedding remains listed. A technical recheck is separate from a content decision.
-4. The reviewer records the page checked, date, content/audience finding, embedding result, and decision in the existing administrator recheck note. Mark a report as handled only after resolving the listing decision. Do not include visitors' personal details in review notes.
+1. Check the intended landing URL and redirects. Reject a destination that is itself pornographic or redirects to a pornographic page. Do not classify a broad site as pornographic solely because it permits some 18+ material elsewhere.
+2. Record the destination's stated age rules without attempting to enforce those rules for the external operator. Do not describe restricted content as freely available to all visitors.
+3. Check whether the landing page works usefully in Flukewheel's viewer. A blocked embed is a technical issue for review, separate from the pornography rule.
+4. Record the page checked, date, finding, embedding result and decision in the administrator recheck note. Do not include visitors' personal details in review notes.
 
 ## Review order and response
 
-- **Immediate pause:** A credible report or direct observation of explicit adult content, an unexpected redirect to such content, malware or a serious privacy/safety issue. Deactivate the listing while it is investigated; restore only after a documented review.
-- **Priority review:** The 10 active entries marked embedding blocked, then the 195 marked unknown, sites with open user-generated content, changing news/current events, external accounts, and any site with a report. The [inventory](phase-8-catalogue-review.md) records current counts.
-- **Routine review:** Work through the existing 30-day recheck queue. Its daily cron job enqueues up to 25 stale or never-validated active sites; **it does not inspect or approve content automatically**. A completed technical recheck is not proof of ongoing suitability.
-- **Storage review:** If an embedded site sets analytics or advertising storage before an informed choice, flag the entry for the [privacy review](phase-8-privacy-review.md). Do not label the storage necessary from a cookie name alone. Resolve by a compliant embed choice or a different destination before treating the privacy issue as closed.
+- **Immediate pause:** A credible report or direct observation that Flukewheel itself lists pornography, that a listing redirects to it, or that a destination is malicious. Deactivate pending investigation; restore only after a documented review. Encyclopedia Dramatica remains removed by the owner's specific decision.
+- **Priority review:** The 11 active entries marked embedding blocked, then the 195 marked unknown, sites with reports and rapidly changing destinations. The [inventory](phase-8-catalogue-review.md) records current counts.
+- **Routine review:** The existing daily cron job enqueues up to 25 stale or never-validated active sites for human review. It does not inspect content or decide suitability automatically.
+- **Storage review:** If an embedded site sets analytics or advertising storage before an informed choice, flag it for the [privacy review](phase-8-privacy-review.md). Do not label storage necessary from a cookie name alone.
 
-The GlobalComix and Encyclopedia Dramatica deactivations illustrate the immediate-pause rule. This standard establishes review criteria; it does not claim that all 565 currently active websites have passed the review.
+GlobalComix was briefly deactivated under an overbroad rule and restored after the owner clarified this policy. The standard supplies review criteria; it does not claim that all 566 currently active websites have been reviewed.

@@ -44,7 +44,7 @@ We have weighed these interests against users' privacy, giving extra weight to c
 
 When you open a catalogue site, the viewer loads its page directly. Your browser then contacts that site's operator and may disclose your IP address and the fact that you came from Flukewheel. The site may set cookies, use other browser storage, collect information, or redirect you. Its own terms, privacy and cookie policies apply to its service. Flukewheel does not receive or control all the information that site collects. Four of twelve viewer routes in one browser sample set third-party cookies. This sample does not tell us every cookie's purpose or describe every site.
 
-We review catalogue entries and exclude explicit adult content, but independently operated pages can change after approval. Report a concerning site so we can review its listing. Site cards normally use preview images copied to Flukewheel storage by an administrator; viewing a card does not itself load that site's full page.
+We do not list pornography as a Flukewheel discovery, but an independently operated site may offer 18+ material elsewhere or change after listing. Report a pornographic or concerning listing so we can review it. Site cards normally use preview images copied to Flukewheel storage by an administrator; viewing a card does not itself load that site's full page.
 
 ## Cookies and device storage
 
@@ -64,7 +64,7 @@ You can ask us to access, correct or delete information, restrict or object to c
 
 ## Children
 
-Flukewheel is not designed specifically for children, but it does not restrict under-13 accounts and aims to exclude explicit adult content from its catalogue. It does not currently check a visitor's age. Personalisation is off by default for everyone. Children and their parents or guardians can contact us at **flukewheel@gmail.com** about a site or any information held by Flukewheel. Independent sites may set their own age rules; Flukewheel does not verify those rules for the visitor.
+Flukewheel is not designed specifically for children, but it does not restrict under-13 accounts and does not list pornography as a Flukewheel discovery. It does not currently check a visitor's age. Personalisation is off by default for everyone. Children and their parents or guardians can contact us at **flukewheel@gmail.com** about a site or any information held by Flukewheel. Independent sites may set their own age rules; Flukewheel does not verify those rules for the visitor.
 
 ## Advertising and Premium — planned, not active
 

@@ -10,7 +10,7 @@ Flukewheel is operated in the United Kingdom by Shaun Schwegler personally. Ques
 
 Flukewheel helps you discover websites chosen for its catalogue. You can browse as a guest. An account lets you save interests and activity, react to sites, suggest sites, and use account features. We may change or remove catalogue entries and features to keep the service useful and safe.
 
-Flukewheel is not designed specifically for children. We do not allow explicit adult content in our catalogue. This does not guarantee that every independently operated site will always remain suitable for every visitor. Please report a site that appears inappropriate, broken or unsafe.
+Flukewheel is not designed specifically for children. We do not list pornography as a Flukewheel discovery. Independently operated websites may offer 18+ material elsewhere or change after listing; their operators control their content and age rules. Please report a listing that is pornographic, broken or unsafe.
 
 ## 3. Your account
 
@@ -26,7 +26,7 @@ We review sites before adding them, but websites can change, redirect, become un
 
 ## 5. Suggestions, reports and acceptable use
 
-You may suggest a website or report an existing listing. Please provide accurate information, do not include another person's private information, and do not submit explicit adult content, malware, scams, unlawful material or spam. We may review, edit or reject a suggestion and remove a listing. A suggestion does not guarantee publication.
+You may suggest a website or report an existing listing. Please provide accurate information, do not include another person's private information, and do not submit pornography, malware, scams, unlawful material or spam. We may review, edit or reject a suggestion and remove a listing. A suggestion does not guarantee publication.
 
 You must not try to bypass access controls, disrupt the service, automate requests in a way that harms it, impersonate others or use Flukewheel to harass anyone. You remain responsible for material you submit. You permit us to store, review, edit and display the URL, description and categories you submit for the purposes of running the catalogue; this permission ends when we no longer need the submission, subject to lawful record keeping. You keep any rights you have in your material.
 
