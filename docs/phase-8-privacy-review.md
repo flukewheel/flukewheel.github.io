@@ -13,7 +13,7 @@ This is an implementation inventory for the project owner. It does not establish
 | Discovery quota counters | Limit costly requests | Member counters use verified Auth IDs; guest Bump calls share one counter. The daily cleanup removes counters older than two days. No guest IP is stored by this code. |
 | Browser session state | Restore interest, recent discovery IDs, scroll position and pending sign-in action | Primarily `sessionStorage`, which is scoped to the tab session. A cross-tab Auth return route is placed in `localStorage` and ignored after one hour. Supabase Auth also persists its session in browser storage. |
 
-On 18 December 2026, the linked hosted database contained one guest suggestion dated 3 December. The [retention schedule](phase-8-retention-schedule.md) records the new lightweight daily cleanup, including the report throttle and finished validation jobs. The account-inactivity proposal and provider log/backup periods remain unimplemented or unverified.
+On 18 December 2026, the linked hosted database contained one guest suggestion dated 3 December. The [retention schedule](phase-8-retention-schedule.md) records the new lightweight daily cleanup, including the report throttle and finished validation jobs. The owner chose to keep inactive accounts until user deletion. Supabase Free-plan log and backup terms are documented; any manual exports and other providers' periods remain to be verified.
 
 The app does not load an analytics SDK or deliberately set a first-party tracking cookie in its source. Account and activity data are processed by Supabase as the backend; Google receives information during Google OAuth. A loaded external website receives the browser connection and may use storage or cookies. The owner's description that data is used only “internally” should not be published as a claim that no other provider receives data.
 
@@ -41,7 +41,7 @@ The [ICO consent guidance](https://ico.org.uk/for-organisations/direct-marketing
 ## Owner decisions needed before a final privacy notice
 
 1. Lawful basis for each purpose, recipients/processors and any international transfer information. The controller name and contact are recorded in the [working notice](phase-8-privacy-notice-draft.md).
-2. Confirm and review the implemented [database retention periods](phase-8-retention-schedule.md), decide whether to add a notified inactive-account purge, and verify provider log and backup periods.
+2. Confirm and review the implemented [database retention periods](phase-8-retention-schedule.md), document the rationale for retaining accounts until user deletion, and verify provider log and backup periods.
 3. Cookie and similar-technology audit of Supabase Auth, Google sign-in and a representative set of embedded sites; then the applicable consent and disclosure flow.
 4. Age assurance, lawful bases, child-readable information and any required parent or guardian authorisation for under-13 accounts. The sign-up interface now has no age check or authorisation flow.
 

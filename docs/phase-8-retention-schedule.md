@@ -11,7 +11,7 @@ The owner authorised a lightweight automated implementation of the proposed sche
 | Finished validation job for a decided submission | Delete 90 days after last update | Removes stored request and response details. Jobs for pending submissions remain. |
 | Per-user report throttle record | Delete after two days | Throttling only needs one hour; two days allows a margin. |
 | Discovery quota counter | Existing daily cleanup removes records older than two days | Existing Phase 8 job remains in place. |
-| Account, saved interests, bookmarks, reactions and history | Kept until member deletion, subject to history clearing | A proposed 24-month inactivity purge requires reliable last-activity tracking, advance notice and safe Auth deletion. It is **not implemented** and should not be claimed in the public notice. |
+| Account, saved interests, bookmarks, reactions and history | Kept until member deletion, subject to history clearing | The owner chose not to delete accounts automatically for inactivity. Review periodically whether continued retention serves the account and saved-feature purposes. |
 | Supabase API and database logs | Current organisation is on the Free plan; Supabase documents one-day log retention for this plan | This is provider-managed, not controlled by the database cleanup. Verify any separately exported logs before stating a complete period. |
 | Database backups and other hosting/email logs | Supabase documents no automatic daily database backups on the Free plan | Manual exports, GitHub Pages logs and email-provider records have not been inventoried; do not claim a deletion period for them yet. |
 

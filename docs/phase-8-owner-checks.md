@@ -15,7 +15,7 @@ The automated check verified that the published button reaches `accounts.google.
 Use the [technical privacy review](phase-8-privacy-review.md) to decide and record:
 
 - Purposes and lawful bases, processors/recipients and transfer details. The owner has supplied Shaun Schwegler and flukewheel@gmail.com for the controller/contact fields.
-- The [database retention schedule](phase-8-retention-schedule.md) now automates guest suggestions, reviewed member suggestions, moderation records and short-lived operational records. Confirm the chosen periods and separately verify provider logs and backups. The proposed notified inactive-account deletion is not built.
+- The [database retention schedule](phase-8-retention-schedule.md) now automates guest suggestions, reviewed member suggestions, moderation records and short-lived operational records. The owner chose to leave inactive accounts until account deletion. Confirm the chosen periods and separately verify provider logs and backups.
 - The owner has chosen to leave cookie and age checks to external sites. The viewer still embeds them directly. The [ICO guidance on third-party cookies](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/) indicates the embedding service can also have responsibilities; this approach needs a legal assessment rather than being treated as resolved by the external site's policy.
 - The public privacy notice and any minors policy.
 - Review the [child privacy and safety assessment](phase-8-children-dpia.md), including account eligibility, external-site suitability and the age-appropriate catalogue review.
