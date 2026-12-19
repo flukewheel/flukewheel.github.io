@@ -5,7 +5,7 @@ try {
   const page = await browser.newPage()
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('Accessibility.enable')
-  const roles = new Set(['button', 'link', 'textBox', 'comboBox', 'checkBox', 'radioButton'])
+  const roles = new Set(['button', 'link', 'textBox', 'comboBox', 'checkBox', 'radioButton', 'Iframe'])
   async function inspect(label) {
     const { nodes } = await cdp.send('Accessibility.getFullAXTree')
     const unnamed = nodes.filter((node) => !node.ignored && roles.has(node.role?.value)
@@ -23,4 +23,7 @@ try {
   await page.goto('https://flukewheel.github.io/#/recent')
   await page.locator('main.browse-page').first().waitFor()
   await inspect('recent catalogue')
+  await page.getByRole('link', { name: /^Discover / }).first().click()
+  await page.locator('main.viewer-shell iframe').waitFor()
+  await inspect('viewer')
 } finally { await browser.close() }

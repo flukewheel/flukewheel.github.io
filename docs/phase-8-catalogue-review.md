@@ -14,6 +14,8 @@ Linked hosted catalogue snapshot on 18 December 2026, after deactivating one kno
 
 The 104 live records with a validation timestamp were last validated between 30 and 31 October 2026. The `last_validated_at` field is not a child-suitability decision. Category counts in the earlier snapshot overlap because sites can have multiple categories.
 
+On 19 December, a read-only scan of the active catalogue's titles, descriptions and URLs for explicit-content terms returned nine candidate matches. Inspection found no new clear explicit-content conflict: the matches were benign names or substring matches, including **SNES Graphics**, **School for Poetic Computation** and **Nuclear Weapon Archive**. There were no active sites with a recorded `inappropriate` reaction. This is only a metadata and report check, not a review of the live pages or their later content. No additional site was deactivated on that evidence.
+
 ## Review queue
 
 1. Review the 11 remaining active records whose embedding status is `blocked`. The status suggests the in-app viewer may not show the intended page. An administrator should verify each and decide whether to keep it active, update it, or deactivate it. Examples include **Liveuamap UK**, **GlobalComix**, and **Bad Kids Jokes**. The names alone cannot settle child suitability.
