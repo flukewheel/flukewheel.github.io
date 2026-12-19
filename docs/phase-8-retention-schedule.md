@@ -1,0 +1,18 @@
+# Phase 8 retention schedule and implementation
+
+The owner authorised a lightweight automated implementation of the proposed schedule on 19 December 2026. Migration `20261219041000_retention_cleanup.sql` runs one private database cleanup each day at 04:37 UTC. Each pass selects at most 500 expired rows per class, plus moderation events attached to the selected submissions; remaining expired rows are handled on later days. The function returns counts when run directly; pg_cron records job status. Guests and members cannot execute it. It is not a substitute for verifying provider backups and logs.
+
+| Record | Live database rule | Why and limits |
+| --- | --- | --- |
+| Guest website suggestion | Delete 180 days after submission, whether pending or reviewed | Bounds unlinked text and URLs. A time-limited moderation hold prevents deletion while a case needs it. |
+| Member website suggestion | Delete 12 months after review decision; account deletion removes it sooner | Leaves a period for catalogue disputes. Pending member suggestions remain until reviewed or the account is deleted. |
+| Moderation event | Delete 12 months after creation | Keeps a limited audit trail. A trusted operator can set `retention_hold_until` for a specific investigation; the hold expires on that date. |
+| Report review note and reviewer ID | Scrub after 12 months | Preserve the review timestamp and marker so old reports do not reappear in the administrator queue. The member's own reaction/report record remains account-scoped until they change it or delete the account. |
+| Finished validation job for a decided submission | Delete 90 days after last update | Removes stored request and response details. Jobs for pending submissions remain. |
+| Per-user report throttle record | Delete after two days | Throttling only needs one hour; two days allows a margin. |
+| Discovery quota counter | Existing daily cleanup removes records older than two days | Existing Phase 8 job remains in place. |
+| Account, saved interests, bookmarks, reactions and history | Kept until member deletion, subject to history clearing | A proposed 24-month inactivity purge requires reliable last-activity tracking, advance notice and safe Auth deletion. It is **not implemented** and should not be claimed in the public notice. |
+| Supabase API and database logs | Current organisation is on the Free plan; Supabase documents one-day log retention for this plan | This is provider-managed, not controlled by the database cleanup. Verify any separately exported logs before stating a complete period. |
+| Database backups and other hosting/email logs | Supabase documents no automatic daily database backups on the Free plan | Manual exports, GitHub Pages logs and email-provider records have not been inventoried; do not claim a deletion period for them yet. |
+
+The cleanup runs inside Postgres, with no external worker, API key or paid scheduler. A rollback-only SQL test, `supabase/tests/phase8_retention_cleanup.sql`, checks expired and unexpired records, the moderation hold, marker preservation, job registration and access control. Provider facts above come from the linked organisation's Free-plan status and Supabase's [log retention](https://supabase.com/docs/guides/observability/logs) and [backup](https://supabase.com/docs/guides/platform/backups) documentation. The [ICO's storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/) requires the controller to justify and review the periods; these are operational choices, not periods fixed by law.
