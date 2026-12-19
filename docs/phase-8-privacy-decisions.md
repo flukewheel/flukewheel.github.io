@@ -1,6 +1,6 @@
 # Phase 8 privacy decisions for final notice
 
-Technical findings and proposed legal questions as of 19 December 2026. This sheet is for review; it does not choose a lawful basis on the controller's behalf or establish that an external site complies with its own law.
+Technical findings and proposed legal questions as of 19 December 2026. The current-purpose lawful bases have since been selected and documented in the [legitimate interests assessment](phase-8-legitimate-interests-assessment.md); the candidate table below records the alternatives considered. This sheet does not establish that an external site complies with its own law.
 
 ## Current recipient and data-flow inventory
 
@@ -14,7 +14,7 @@ Technical findings and proposed legal questions as of 19 December 2026. This she
 
 ## Purpose and lawful-basis review
 
-The [ICO requires a lawful basis for each purpose in privacy information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/). Candidate bases below need a UK legal review, particularly because under-13 accounts are allowed and no age check exists. A settings toggle is a product choice and does not by itself settle the legal basis.
+The [ICO requires a lawful basis for each purpose in privacy information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/). The assessment selects legitimate interests for current app purposes and legal obligation for handling privacy-rights requests. Candidate bases below show what was considered, particularly because under-13 accounts are allowed and no age check exists. A settings toggle is a product choice and does not by itself constitute UK GDPR consent.
 
 | Purpose and current data | Candidate to assess | Specific decision needed |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ The [ICO's Children's Code lawful-basis guidance](https://ico.org.uk/for-organis
 
 ## Decisions before publishing the current-service notice
 
-1. Select and record a lawful basis for each current purpose, with a child-sensitive assessment for optional personalisation and moderation. Obtain legal advice where the under-13 account basis or external embed treatment is uncertain.
+1. Review the recorded [lawful-basis assessment](phase-8-legitimate-interests-assessment.md) against any actual changes in profiling, child safety or data use. The account and optional-feature bases are documented; the external embed's separate PECR treatment remains uncertain.
 2. Check the actual Supabase agreement/subprocessors, Google OAuth disclosure and GitHub Pages hosting details. The database's London region is verified; complete processing locations are not.
 3. Decide whether the current site-wide external-site explanation plus the deliberate click into a viewer is sufficient for any strictly necessary storage, and identify how non-essential third-party storage would be handled. Do not label every observed cookie necessary based on its name alone. See the [technical cookie sample](phase-8-privacy-review.md) and [ICO feature-led consent guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-we-manage-consent-in-practice/).
 4. Review and publish the [terms draft](terms-and-conditions-draft.md) and [privacy draft](phase-8-privacy-notice-draft.md) with an effective date after the above claims are settled. Ads and Premium are future changes and need their own launch review.

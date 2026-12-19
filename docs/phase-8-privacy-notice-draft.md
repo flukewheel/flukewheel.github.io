@@ -1,6 +1,6 @@
 # Flukewheel privacy policy — working draft
 
-**Draft for review, not yet published.** Prepared 18 December 2026. This document separates current behaviour from planned advertising and Premium billing. The retention schedule, legal bases, provider details and cookie choices in the review notes must be settled before publication.
+**Draft for review, not yet published.** Prepared 18 December 2026; lawful-basis wording updated 19 December. This document separates current behaviour from planned advertising and Premium billing. Provider details, embedded-site cookie choices and the other review notes must be settled before publication.
 
 ## The short version
 
@@ -24,6 +24,21 @@ Shaun Schwegler operates Flukewheel personally in the United Kingdom and is resp
 An account is optional for guest discovery. Email is needed to create an account and recover it. A username, avatar and interests are optional. Please do not put sensitive details about yourself or someone else in a suggestion or report. Flukewheel does not receive your Google password.
 
 Personalisation is off for new and existing accounts unless the account holder enables it. While off, Flukewheel's recommendation and Wheel scoring do not use your saved interests, reactions, bookmarks or history. Your saved items still remain available for their own features. You can turn personalisation off again in Settings.
+
+## Our lawful bases
+
+For the current service, we rely on **legitimate interests** under UK data-protection law for the following limited purposes:
+
+| Purpose | Interest we rely on |
+| --- | --- |
+| Account sign-in, recovery, sessions and profile | Providing and protecting the optional account you request. |
+| Interests, reactions, bookmarks and history | Providing the saved features you choose to use. |
+| Personalised recommendations and Wheel results, only while you have switched personalisation on | Providing the tailored discovery you specifically choose. You can use generic discovery with it off. This information is not used to target Flukewheel advertising. |
+| Suggestions, reports, catalogue review and abuse prevention | Keeping the catalogue useful and safe, including for children. |
+| Short-lived discovery limits and account security | Preventing misuse and keeping Flukewheel available. |
+| Loading a catalogue site you select | Opening the independently operated page you asked to see. The site's own collection is explained separately below. |
+
+We have weighed these interests against users' privacy, giving extra weight to children. You can browse without an account, personalisation starts off, saved information is access-controlled, and you can use the controls and rights described below. Our [assessment](phase-8-legitimate-interests-assessment.md) explains the limits of this basis. We use **legal obligation** only for information needed to handle a privacy-rights request under UK data-protection law. Neither basis replaces any separate consent required for non-essential cookies or similar storage.
 
 ## Independent websites
 
@@ -69,7 +84,7 @@ We will update the policy when Flukewheel's data use changes, including before a
 
 ## Publication review notes (not part of the public policy)
 
-1. **Lawful bases:** Review the [purpose-by-purpose decision sheet](phase-8-privacy-decisions.md) and confirm the basis for account operation, saved activity, optional personalisation, suggestions, moderation and security. The [ICO lists lawful basis in required privacy information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/). Do not silently treat the in-app personalisation switch as valid UK GDPR consent for under-13 users. [ICO guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/annex-c-lawful-basis-for-processing/) explains when parental authorisation is needed if consent is the chosen basis.
+1. **Lawful bases:** The current-purpose bases are recorded in the [legitimate interests assessment](phase-8-legitimate-interests-assessment.md) and the notice above. This choice does not settle PECR storage/access consent or future ads and billing. Review the child-specific balance and catalogue safeguards before publication. [ICO guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/annex-c-lawful-basis-for-processing/) distinguishes legitimate interests from consent requiring parental authorisation for under-13s.
 2. **Retention verification:** The database rules are implemented in the [retention schedule](phase-8-retention-schedule.md). The owner chose to keep inactive accounts until their holder deletes them; document why the account and saved data are still needed and review that need periodically. Confirm provider backup and log periods and whether every chosen period meets a real operational need. The [ICO requires justified retention periods or criteria](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/).
 3. **Embeds:** A general notice can cover the overall model, but the cookie sample has not established which third-party technologies are exempt or require consent. The [ICO discusses feature-led consent and information for embedded content](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-we-manage-consent-in-practice/). Review the catalogue and consent approach before claiming the external operators alone discharge every requirement.
 4. **AdSense:** Check the final ad format. Google's [programme policy](https://support.google.com/adsense/answer/48182?hl=en-GB) restricts ads on framed-content pages and pages published primarily to show ads. Adding a Flukewheel Premium promotion may not resolve the latter restriction. Its [vignette format](https://support.google.com/adsense/answer/16531962?hl=en) is skippable and frequency-controlled by time. [Google requires specified advertising disclosures](https://support.google.com/adsense/answer/1348695?hl=en) and, for personalised ads to UK users, a [Google-certified CMP](https://support.google.com/adsense/answer/13554116?hl=en-GB). The [ICO says advertising storage technologies require consent](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-the-rules-apply-to-online-advertising). Assess child audience and avoid personalised advertising to users known to be under 13 under [Google Publisher Policies](https://support.google.com/adsense/answer/10502938?hl=en).

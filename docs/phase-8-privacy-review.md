@@ -40,9 +40,9 @@ The [ICO consent guidance](https://ico.org.uk/for-organisations/direct-marketing
 
 ## Owner decisions needed before a final privacy notice
 
-1. Lawful basis for each purpose, recipients/processors and any international transfer information. The controller name and contact are recorded in the [working notice](phase-8-privacy-notice-draft.md).
+1. The current-purpose lawful bases and balancing analysis are recorded in the [legitimate interests assessment](phase-8-legitimate-interests-assessment.md). Verify recipients/processors and international transfers. The controller name and contact are recorded in the [working notice](phase-8-privacy-notice-draft.md).
 2. Confirm and review the implemented [database retention periods](phase-8-retention-schedule.md), document the rationale for retaining accounts until user deletion, and verify provider log and backup periods.
 3. Cookie and similar-technology audit of Supabase Auth, Google sign-in and a representative set of embedded sites; then the applicable consent and disclosure flow.
-4. Age assurance, lawful bases, child-readable information and any required parent or guardian authorisation for under-13 accounts. The sign-up interface now has no age check or authorisation flow.
+4. Age assurance, child-readable information and the remaining Children's Code safeguards for under-13 accounts. The chosen bases do not rely on GDPR consent for current app purposes, so the Article 8 parental-consent route is not used for those purposes. This does not settle any consent required under PECR or for future processing. The sign-up interface has no age check or authorisation flow.
 
 The [ICO privacy information guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/) calls for the controller's identity, purposes, lawful basis, recipients, retention periods or criteria, and rights information. Its [storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/) leaves the specific retention period to the organisation to justify. This review records the implementation facts so those decisions can be made without guessing.
